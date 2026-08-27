@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Architecture Study Guide - NKUA DIT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Computer Architecture Study Guide</h1>
+            <p>NKUA Department of Informatics and Telecommunications</p>
+        </header>
+
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#roadmap" class="nav-link">Course Roadmap</a></li>
+                <li><a href="#theory" class="nav-link">Complete Theory</a></li>
+                <li><a href="#problem-solving" class="nav-link">Problem-Solving Methods</a></li>
+                <li><a href="#formulas" class="nav-link">Formula Sheet</a></li>
+                <li><a href="#unit-conversion" class="nav-link">Unit Conversion</a></li>
+                <li><a href="#common-mistakes" class="nav-link">Common Mistakes</a></li>
+                <li><a href="#exam-patterns" class="nav-link">Past Exam Patterns</a></li>
+                <li><a href="#practice" class="nav-link">Practice Problems</a></li>
+                <li><a href="#exam-strategy" class="nav-link">Exam Strategy</a></li>
+                <li><a href="#study-plan" class="nav-link">Study Plan</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section id="dashboard" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="progress-card">
+                        <h3>Overall Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overall-progress"></div>
+                        </div>
+                        <p id="progress-text">0% Complete</p>
+                    </div>
+
+                    <div class="priority-card">
+                        <h3>Critical Topics</h3>
+                        <div id="critical-topics"></div>
+                    </div>
+
+                    <div class="priority-card">
+                        <h3>High Priority Topics</h3>
+                        <div id="high-priority-topics"></div>
+                    </div>
+
+                    <div class="quick-access-card">
+                        <h3>Quick Access</h3>
+                        <div class="quick-links">
+                            <button class="quick-btn" onclick="showSection('formulas')">Formulas</button>
+                            <button class="quick-btn" onclick="showSection('problem-solving')">Problem Types</button>
+                            <button class="quick-btn" onclick="showSection('unit-conversion')">Unit Conversion</button>
+                            <button class="quick-btn" onclick="showSection('common-mistakes')">Common Mistakes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-study">
+                    <h3>Recently Studied</h3>
+                    <div id="recent-study-list"></div>
+                </div>
+            </section>
+
+            <section id="roadmap" class="tab-content">
+                <h2>Course Roadmap</h2>
+                <div class="roadmap-timeline">
+                    <!-- Roadmap content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="theory" class="tab-content">
+                <h2>Complete Theory</h2>
+                <div class="theory-contents">
+                    <!-- Theory content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="problem-solving" class="tab-content">
+                <h2>Problem-Solving Methods</h2>
+                <div class="problem-methods">
+                    <!-- Problem-solving content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="formulas" class="tab-content">
+                <h2>Formula Sheet</h2>
+                <div class="formula-sheet">
+                    <!-- Formula content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="unit-conversion" class="tab-content">
+                <h2>Unit Conversion Cheat Sheet</h2>
+                <div class="unit-conversion-content">
+                    <!-- Unit conversion content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="common-mistakes" class="tab-content">
+                <h2>Common Mistakes and Traps</h2>
+                <div class="mistakes-content">
+                    <!-- Common mistakes content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="exam-patterns" class="tab-content">
+                <h2>Past Exam Patterns</h2>
+                <div class="exam-patterns-content">
+                    <!-- Exam patterns content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="practice" class="tab-content">
+                <h2>Practice Problems</h2>
+                <div class="practice-content">
+                    <!-- Practice problems content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="exam-strategy" class="tab-content">
+                <h2>Exam Strategy</h2>
+                <div class="exam-strategy-content">
+                    <!-- Exam strategy content will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section id="study-plan" class="tab-content">
+                <h2>Study Plan</h2>
+                <div class="study-plan-content">
+                    <!-- Study plan content will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
