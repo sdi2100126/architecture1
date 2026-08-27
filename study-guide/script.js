@@ -402,116 +402,90 @@ function loadTheoryContent() {
     const theoryContainer = document.querySelector('#theory .theory-contents');
     if (!theoryContainer) return;
 
-    // Load theory content based on syllabus
+    // Load theory content based on syllabus (in Greek)
     theoryContainer.innerHTML = `
         <div class="content-section">
-            <h3>Introduction to Computer Architecture</h3>
-            <p><strong>Abstraction Layers:</strong> Application, Algorithm, Programming Language, OS/Virtual Machines, ISA, Microarchitecture, Gates/RTL, Circuits, Devices, Physics</p>
-            <p><strong>Technology Trends:</strong> Moore's Law, technology scaling and their impact on performance, power, and cost</p>
-            <p><strong>Performance Metrics:</strong> Execution time, clock frequency, CPI, MIPS, MFLOPS, Speedup</p>
-            <p><strong>Power and Energy:</strong> Dynamic power (P = αCV²f), static power, energy consumption</p>
-            <p><strong>Cost Analysis:</strong> Dies per wafer, yield modeling, cost per die calculations</p>
+            <h3>Εισαγωγή στην Μηχανική Υπολογιστών</h3>
+            <p><strong>Αν τάξεις αφαίρεσης:</strong> Εφαρμογή, Αλγόριθμος, Γλώσσα Προγραμματισμού, OS/Εικείς Μηχανές, ISA, Μικροαρχιτεκτονική, Gates/RTL, Κυκλώματα, Συσκευές, Φυσική</p>
+            <p><strong>Τεχνολογικές τάσεις:</strong> Νόμος του Moore, κλιμάκωση τεχνολογίας και η επίδρασή της στην απόδοση, δύναμη και κόστος</p>
+            <p><strong>Μετρικές απόδοσης:</strong> Χρόνος εκτέλεσης, συχνότητα ρολογιού, CPI, MIPS, MFLOPS, Ταχύπωθηση</p>
+            <p><strong>Δύναμα και Ενέρα:</strong> Δυναμική δύναμη (P = αCV²f), στατική δύναμη, κατανάλωση ενέργειας</p>
+            <p><strong>Αnalysis κόστους:</strong> Dies per wafer, yield modeling, cost per die calculations</p>
         </div>
 
         <div class="content-section">
-            <h3>Performance Analysis</h3>
-            <p><strong>CPU Execution Time:</strong> T = IC × CPI / f</p>
-            <p><strong>CPI Calculation:</strong> Weighted average of CPI by instruction type</p>
-            <p><strong>MIPS/MFLOPS:</strong> Millions of Instructions/Floating Point Operations Per Second</p>
-            <p><strong>Speedup:</strong> Ratio of performance improvement (T_old/T_new)</p>
-            <p><strong>Amdahl's Law:</strong> Speedup = 1 / [(1-f) + f/k] for parallel enhancement</p>
-            <p><strong>Energy per Instruction:</strong> Total energy consumed divided by instruction count</p>
+            <h3>Αnalysis Απόδοσης</h3>
+            <p><strong>Χρόνος εκτέλεσης CPU:</strong> T = IC × CPI / f</p>
+            <p><strong>Υπολόγισμα CPI:</strong> Βαρυμέσος CPI ανά τύπο εντολής</p>
+            <p><strong>MIPS/MFLOPS:</strong> Εκατομμύριες οδηγίες/υ den λειτουργίες κινητής υποκρίσης ανά δευτερόλεπτο</p>
+            <p><strong>Ταχύπωθηση:</strong> Αναλογία βελτίωσης απόδοσης (T_old/T_new)</p>
+            <p><strong>Νόμος του Amdahl:</strong> Ταχύπωθηση = 1 / [(1-f) + f/k] για βελτιωμένη παράλληλη ενότητα</p>
+            <p><strong>Ενέργεια ανά εντολή:</strong> Συνολική κατανάλωση ενέργειας διαιρείται με τον αριθμό των εντολών</p>
         </div>
 
         <div class="content-section">
-            <h3>Instruction Set Architecture (RISC-V)</h3>
-            <p><strong>Instruction Formats:</strong> R-type, I-type, S-type, B-type, U-type, J-type with specific bit field layouts</p>
-            <p><strong>Registers:</strong> x0-x31 (zero, ra, sp, gp, tp, t0-t6, s0-s11, a0-a7) with specific usage conventions</p>
-            <p><strong>Instruction Categories:</strong> Arithmetic, Logical, Load/Store, Branches, Jal/Jalr, System instructions</p>
-            <p><strong>Immediate Values:</strong> Sign extension rules for I-type, S-type, B-type, J-type instructions</p>
-            <p><strong>PC-relative Addressing:</strong> Branch and jump target calculation based on PC+4 + offset</p>
+            <h3>Οδηγierungs ISA (RISC-V)</h3>
+            <p><strong>Τύποι οδηγιών:</strong> R-type, I-type, S-type, B-type, U-type, J-type με συγκεκριμένη διάταξη bit πεδίων</p>
+            <p><strong>Καταχωρητές:</strong> x0-x31 (zero, ra, sp, gp, tp, t0-t6, s0-s11, a0-a7) με συγκεκριμένες συνυπηρεσίες χρήσης</p>
+            <p><strong>Κατηγορίες οδηγιών:</strong> Αριθμητικές, λογικές, φόρτωμα/αποθήκευμα, κλαδώσεις, Jal/Jalr, système εντολές</p>
+            <p><strong>Αμεσοδιές τιμές:</strong> Κανόνες sign extension για I-type, S-type, B-type, J-type οδηγίες</p>
+            <p><strong>PC-relative διεύθυνση:</strong> Υπολογισμός στόχου κλάδωσης και salto βάσει PC+4 + offset</p>
         </div>
 
         <div class="content-section">
-            <h3>RISC-V Assembly Language Programming</h3>
-            <p><strong>Basic Structure:</strong> .text, .data sections, .globl _start, system calls via ecall</p>
-            <p><strong>Data Transfer:</strong> Load/store instructions (lw, sw, lb, lbu, sb, etc.) with addressing modes</p>
-            <p><strong>Arithmetic/Logical:</strong> add, sub, and, or, xor, shift operations (sll, srl, sra)</p>
-            <p><strong>Control Flow:</strong> Branch instructions (beq, bne, blt, bge, bltu, bgeu) for loops and conditionals</p>
-            <p><strong>Function Calls:</strong> Stack management, register conventions (saving ra and s-registers)</p>
-            <p><strong>Arrays/Strings:</strong> Iteration techniques, character manipulation, ASCII conversions</p>
+            <h3>Προγραμματισμός Assembly RISC-V</h3>
+            <p><strong>Βασική δομή:</strong> ενότητες .text, .data, .globl _start, κλήσεις συστήματος μέσω ecall</p>
+            <p><strong>Μεταφορά δεδομένων:</strong> Οδηγίες φόρτωμα/αποθήκευμα (lw, sw, lb, lbu, sb κ.λπ.) με τρόπους διευθύνσεων</p>
+            <p><strong>Αριθμητικό/λογικό:</strong> add, sub, and, or, xor, μετατοπίσεις (sll, srl, sra)</p>
+            <p><strong>Έλεγχος ροής:</strong> Οδηγίες κλάδωσης (beq, bne, blt, bge, bltu, bgeu) για βρόχους και συνθήκες</p>
+            <p><strong>Κλήσεις συναρτήσεων:</strong> Διαχείριση zásobunas, conventions καταχωρητών (αποθήκευση ra και s-registers)</p>
+            <p><strong>Πίνακες/Σirinles:</strong> Τεχνικές διαίρεσης, διαχείριση χαρακτήρων, μετατροπές ASCII</p>
         </div>
 
         <div class="content-section">
-            <h3>Pipelining</h3>
-            <p><strong>Pipeline Stages:</strong> IF (Instruction Fetch), ID (Instruction Decode), EX (Execute), MEM (Memory Access), WB (Write Back)</p>
-            <p><strong>Pipeline Hazards:</strong> Structural (resource conflicts), Data (RAW dependencies), Control (branch decisions)</p>
-            <p><strong>Hazard Resolution:</strong> Forwarding/bypassing for data hazards, stall insertion when forwarding not possible</p>
-            <p><strong>Load-Use Hazard:</strong> Requires 1 stall cycle even with forwarding from MEM to EX stage</p>
-            <p><strong>Branch Prediction:</strong> Techniques to reduce control hazard penalties</p>
-            <p><strong>Performance Calculation:</strong> CPI_pipeline = 1 + average stalls per instruction</p>
+            <h3>Βλοχκόπωση</h3>
+            <p><strong>Ενστάδια βλοχκόπησης:</strong> IF (Instruction Fetch), ID (Instruction Decode), EX (Execute), MEM (Memory Access), WB (Write Back)</p>
+            <p><strong>Κίνδυνοι βλοχκόπησης:</strong> Δομgebäude (συγκρούσεις πόρων), Δεδομένων (RAW εξαρτήσεις), Ελέγχου (αποφάσεις κλάδωσης)</p>
+            <p><strong>Απόλυση κινδύνων:</strong> Πρόοδος/περ Chance για δεδομένους κινδύνους, εισαγωγή πα যখন η πρόοδος ις είναι δυνατή</p>
+            <p><strong>Kindos Load-Use:</strong> Απαιτεί 1 κύκλον φυλακής ακόμα και με πρόοδο από MEM σε EX στάδιο</p>
+            <p><strong>Πρόβλεψη κλάδωσης:</strong> Τεχνικές για την ελαχιστοποίηση των ποινών κινδύνου κλάδωσης</p>
+            <p><strong>Υπολόγισμα απόδοσης βλοχκόπησης:</strong> CPI_pipeline = 1 + μέσος αριθμός stall ανά εντολή</p>
         </div>
 
         <div class="content-section">
-            <h3>Memory Hierarchy</h3>
-            <p><strong>Cache Organization:</strong> Hierarchy (L1, L2, L3), block size, associativity, replacement policies</p>
-            <p><strong>AMAT:</strong> Average Memory Access Time = Hit_time + Miss_rate × Miss_penalty</p>
-            <p><strong>Hit/Miss Rates:</strong> Calculating cache effectiveness from access patterns</p>
-            <p><strong>Main Memory:</strong> DRAM technology, access timing, burst transfers</p>
-            <p><strong>Virtual Memory:</strong> Page tables, TLB (Translation Lookaside Buffer), page faults</p>
+            <h3>Δύναμα και Ενέργεια</h3>
+            <p><strong>Δυναμική δύναμη:</strong> P = α × C × V² × f (αρδ attività factor, κάπαซิਤੇसी, τετράγωνο τάσης, συχνότητα)</p>
+            <p><strong>Στατική δύναμη:</strong> Ροή διαρροής (υπολεπτό) εξαρτάται από τη θερμοκρασία, την τεχνολογία διεργασίας, τη τάση</p>
+            <p><strong>Ενέργεια:</strong> E = P × T (πολλαπλασιασμός δύναμης με χρονικό διάστημα)</p>
+            <p><strong>Βελτιστοποίηση δύναμης:</strong> Κλιμάκωση τάσης/συχνότητας, clock gating, power gating τεχνικές</p>
+            <p><strong>Ενέργεια ανά εντολή:</strong> Συνολική ενέργεια διαιρείται με τον αριθμό των εντολών</p>
         </div>
 
         <div class="content-section">
-            <h3>I/O Systems</h3>
-            <p><strong>Programmed I/O:</strong> CPU directly manages data transfer to/from peripherals</p>
-            <p><strong>Interrupt-Driven I/O:</strong> Peripherals signal CPU when ready for data transfer</p>
-            <p><strong>DMA:</strong> Direct Memory Access allows peripherals to access memory without CPU intervention</p>
-            <p><strong>Buses/Interfaces:</strong> Communication pathways between components (system bus, memory bus, I/O buses)</p>
-        </div>
-
-        <div class="content-section">
-            <h3>Multiprocessing</h3>
-            <p><strong>Flynn's Taxonomy:</strong> SISD, SIMD, MISD, MIMD classifications of parallel architectures</p>
-            <p><strong>Multicore Processors:</strong> Multiple processing cores on single die with shared resources</p>
-            <p><strong>Cache Coherence:</strong> Protocols (MESI, MOESI) to maintain consistency across cores</p>
-            <p><strong>Synchronization:</strong> Primitives (locks, semaphores, barriers) for coordinating parallel execution</p>
-            <p><strong>Memory Consistency:</strong> Models defining ordering constraints on memory operations</p>
-        </div>
-
-        <div class="content-section">
-            <h3>Power and Energy</h3>
-            <p><strong>Dynamic Power:</strong> P = α × C × V² × f (activity factor, capacitance, voltage squared, frequency)</p>
-            <p><strong>Static Power:</strong> Leakage current dependent on temperature, process technology, voltage</p>
-            <p><strong>Energy:</strong> E = P × T (power multiplied by time duration)</p>
-            <p><strong>Power Optimization:</strong> Voltage/frequency scaling, clock gating, power gating techniques</p>
-            <p><strong>Energy per Instruction:</strong> Total energy divided by instruction count for efficiency measurement</p>
-        </div>
-
-        <div class="content-section">
-            <h3>Cost Analysis</h3>
-            <p><strong>Dies Per Wafer:</strong> Approximate calculation using wafer area and die area (π × R² / A_die)</p>
-            <p><strong>Yield Modeling:</strong> Fraction of functional dies accounting for defects</p>
-            <p><strong>Cost Per Die:</strong> Wafer cost divided by number of good dies</p>
-            <p><strong>Cost-Performance Analysis:</strong> Evaluating trade-offs between manufacturing cost and performance</p>
+            <h3>Αnalysis κόστους</h3>
+            <p><strong>Dies Per Wafer:</strong> Υπολογισμός με τον εμβαδόν του wafer και του die (π × R² / A_die)</p>
+            <p><strong>Yield:</strong> Ποσοστό οvoer functioning dies</p>
+            <p><strong>Cost Per Die:</strong> Κόστος wafer διαιρεμένο με τον αριθμό των καλών dies</p>
+            <p><strong>Cost-Performance Analysis:</strong> Αξιολόγηση των ανταλλαγών μεταξύ κατασκευαστικού κόστους και απόδοσης</p>
         </div>
 
         <div class="content-section">
             <h3>IEEE 754 Floating Point</h3>
-            <p><strong>Format:</strong> 1-bit sign, 8-bit exponent, 23-bit fraction (single-precision)</p>
-            <p><strong>Value Calculation:</strong> (-1)^s × (1 + fraction) × 2^(exponent-127) for normal numbers</p>
-            <p><strong>Special Values:</strong> Zero (±0), Infinity (±∞), NaN (Not a Number)</p>
-            <p><strong>Denormal Numbers:</strong> Exponent field = 0, fraction ≠ 0, value = (-1)^s × (0 + fraction) × 2^(-126)</p>
-            <p><strong>Spacing:</strong> Gap between representable numbers = 2^(exponent-23) for value ≈ 2^exponent</p>
-            <p><strong>Conversion Procedures:</strong> Hex ↔ Binary ↔ Decimal with proper normal/denormal/special handling</p>
+            <p><strong>Μορφή:</strong> 1-bit sign, 8-bit εκθέτης, 23-bit fraction (μονα 띄وضι précision)</p>
+            <p><strong>Υπολογισμός τιμής:</strong> (-1)^s × (1 + fraction) × 2^(exponent-127) για αριθμούς κανονικών</p>
+            <p><strong>Ειδικές τιμές:</strong> Μηδέν (±0), Άπειρο (±∞), NaN (Not a Number)</p>
+            <p><strong>Ακανονικοί αριθμοί:</strong> Έκθεση = 0, fraction ≠ 0, τιμή = (-1)^s × (0 + fraction) × 2^(-126)</p>
+            <p><strong>Διαστήματα:</strong> Διαστήματα μεταξύ αναπα erupting αριθμών = 2^(exponent-23) για τιμή ≈ 2^exponent</p>
+            <p><strong>Διαδικασίες μετατροπής:</strong> Hex ↔ Binary ↔ Decimal με σωστή χειρισμό normal/denormal/eidiko</p>
         </div>
 
         <div class="content-section">
-            <h3>SPEC Ratios and Benchmarking</h3>
-            <p><strong>SPEC Ratio:</strong> Reference Time / Execution Time (higher = better performance)</p>
-            <p><strong>Reference Machine:</strong> Standardized system for fair comparisons across different architectures</p>
-            <p><strong>SPECint/SPECfp:</strong> Integer vs floating-point focused benchmarks</p>
-            <p><strong>Performance Comparison:</strong> Using SPEC ratios to compare different systems/configurations</p>
-            <p><strong>Combining with Formulas:</strong> Using SPEC ratios alongside execution time calculations</p>
+            <h3>SPEC Ratios και Βασιμετρι</h3>
+            <p><strong>SPEC Ratio:</strong> Χρόνος αναφοράς / Χρόνος εκτέλεσης (υψηλότερο = καλύτερη απόδοση)</p>
+            <p><strong>Μηχανή αναφοράς:</strong> Τυποποιημένο σύστημα για δίκαιες συγκρίσεις μεταξύ διαφορετικών αρχιτεκτονικών</p>
+            <p><strong>SPECint/SPECfp:</strong> Κριτήρια για ακέραιους vs κινητής υποκρίσης τεστ</p>
+            <p><strong>Σύγκριση απόδοσης:</strong> Χρήση SPEC ratios για σύγκριση διαφορετικών συστημάτων/διαμορφώσεων</p>
+            <p><strong>Συνδυασμός με τύπους:</strong> Χρήση SPEC ratios παράλληλα με υπολογισμούς χρόνου εκτέλεσης</p>
         </div>
     `;
 }
