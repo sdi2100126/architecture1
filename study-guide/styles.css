@@ -1,5 +1,128 @@
 /* Computer Architecture Study Guide - CSS */
+:root {
+    --color-primary: #2c3e50;
+    --color-primary-dark: #1a252f;
+    --color-primary-light: #34495e;
+    --color-accent: #3498db;
+    --color-accent-dark: #2980b9;
+    --color-accent-light: #5dade2;
+    --color-success: #27ae60;
+    --color-success-dark: #1e8449;
+    --color-success-light: #2ecc71;
+    --color-warning: #f39c12;
+    --color-warning-dark: #d35400;
+    --color-warning-light: #f8c471;
+    --color-danger: #e74c3c;
+    --color-danger-dark: #c0392b;
+    --color-danger-light: #ec7063;
+    --color-light: #ecf0f1;
+    --color-lighter: #bdc3c7;
+    --color-dark: #2c3e50;
+    --color-darker: #1a252f;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-gray: #95a5a6;
+    --color-gray-light: #ecf0f1;
+    --color-gray-dark: #7f8c8d;
 
+    --color-bg: var(--color-white);
+    --color-bg-alt: var(--color-gray-light);
+    --color-text: var(--color-dark);
+    --color-text-light: var(--color-gray);
+    --color-border: var(--color-lighter);
+
+    --color-sidebar-bg: var(--color-primary);
+    --color-sidebar-text: var(--color-light);
+    --color-sidebar-hover: var(--color-accent);
+    --color-sidebar-active: var(--color-accent);
+
+    --color-header-bg: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    --color-header-text: var(--color-white);
+
+    --color-card-bg: var(--color-white);
+    --color-card-border: var(--color-border);
+    --color-card-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+    --color-formula-bg: var(--color-gray-light);
+    --color-formula-border: var(--color-accent);
+
+    --color-tab-active: var(--color-accent);
+    --color-tab-inactive: var(--color-light);
+
+    --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-family-mono: 'Courier New', monospace;
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+    --font-size-xl: 20px;
+    --font-size-xxl: 24px;
+
+    --border-radius: 8px;
+    --border-radius-sm: 4px;
+    --border-radius-lg: 12px;
+
+    --transition-fast: 0.2s ease;
+    --transition: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    --sidebar-width: 280px;
+    --sidebar-width-collapsed: 80px;
+
+    --z-index-fixed: 1000;
+    --z-index-modal: 2000;
+}
+
+.dark-theme {
+    --color-primary: #34495e;
+    --color-primary-dark: #2c3e50;
+    --color-primary-light: #3498db;
+    --color-accent: #3498db;
+    --color-accent-dark: #2980b9;
+    --color-accent-light: #5dade2;
+    --color-success: #2ecc71;
+    --color-success-dark: #27ae60;
+    --color-success-light: #58d68d;
+    --color-warning: #f39c12;
+    --color-warning-dark: #e67e22;
+    --color-warning-light: #f8c471;
+    --color-danger: #e74c3c;
+    --color-danger-dark: #c0392b;
+    --color-danger-light: #ec7063;
+    --color-light: #7f8c8d;
+    --color-lighter: #95a5a6;
+    --color-dark: #ecf0f1;
+    --color-darker: #bdc3c7;
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-gray: #bdc3c7;
+    --color-gray-light: #95a5a6;
+    --color-gray-dark: #7f8c8d;
+
+    --color-bg: var(--color-dark);
+    --color-bg-alt: var(--color-darker);
+    --color-text: var(--color-light);
+    --color-text-light: var(--color-gray);
+    --color-border: var(--color-gray-dark);
+
+    --color-sidebar-bg: var(--color-primary);
+    --color-sidebar-text: var(--color-light);
+    --color-sidebar-hover: var(--color-accent);
+    --color-sidebar-active: var(--color-accent);
+
+    --color-header-bg: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    --color-header-text: var(--color-white);
+
+    --color-card-bg: var(--color-bg-alt);
+    --color-card-border: var(--color-border);
+    --color-card-shadow: 0 2px 10px rgba(0,0,0,0.3);
+
+    --color-formula-bg: var(--color-bg);
+    --color-formula-border: var(--color-accent);
+
+    --color-tab-active: var(--color-accent);
+    --color-tab-inactive: var(--color-bg-alt);
+}
+
+/* Reset and base styles */
 * {
     margin: 0;
     padding: 0;
@@ -7,10 +130,11 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-family-base);
     line-height: 1.6;
-    color: #333;
-    background-color: #f5f5f5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .container {
@@ -19,31 +143,37 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, #2c3e50, #3498db);
-    color: white;
+    background: var(--color-header-bg);
+    color: var(--color-header-text);
     padding: 2rem;
     text-align: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 header h1 {
-    font-size: 2.5rem;
+    font-size: var(--font-size-xxl);
     margin-bottom: 0.5rem;
 }
 
 header p {
-    font-size: 1.2rem;
+    font-size: var(--font-size-lg);
     opacity: 0.9;
 }
 
 .sidebar {
-    width: 280px;
-    background-color: #2c3e50;
-    color: white;
+    width: var(--sidebar-width);
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-sidebar-text);
     padding: 2rem 0;
     position: fixed;
     height: 100vh;
     overflow-y: auto;
+    transition: width var(--transition), transform var(--transition);
+    z-index: var(--z-index-fixed);
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-width-collapsed);
 }
 
 .sidebar ul {
@@ -57,25 +187,53 @@ header p {
 .sidebar .nav-link {
     display: block;
     padding: 1rem 2rem;
-    color: #ecf0f1;
+    color: var(--color-sidebar-text);
     text-decoration: none;
     font-weight: 500;
     border-radius: 0 5px 5px 0;
-    transition: all 0.3s ease;
+    transition: all var(--transition);
 }
 
 .sidebar .nav-link:hover,
 .sidebar .nav-link.active {
-    background-color: #3498db;
-    color: white;
+    background-color: var(--color-sidebar-hover);
+    color: var(--color-white);
     padding-left: 2.5rem;
 }
 
+/* For collapsed sidebar, show only icons */
+.sidebar.collapsed .nav-link {
+    padding: 1rem;
+    text-align: center;
+}
+
+.sidebar.collapsed .nav-link::after {
+    display: none;
+}
+
+.sidebar.collapsed .nav-link::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0 auto 0.5rem;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Icon placeholders for collapsed sidebar - would need to be set via JS or data attributes */
+/* We'll leave this as a placeholder - actual icons would be set in HTML */
+
 .main-content {
-    margin-left: 280px;
+    margin-left: var(--sidebar-width);
     flex: 1;
     padding: 2rem;
     overflow-y: auto;
+    transition: margin-left var(--transition);
+}
+
+.main-content.collapsed-sidebar {
+    margin-left: var(--sidebar-width-collapsed);
 }
 
 .content {
@@ -97,8 +255,8 @@ header p {
 }
 
 h2 {
-    color: #2c3e50;
-    border-bottom: 3px solid #3498db;
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-accent);
     padding-bottom: 0.5rem;
     margin-bottom: 1.5rem;
     display: flex;
@@ -109,7 +267,7 @@ h2::before {
     content: "";
     width: 4px;
     height: 24px;
-    background-color: #3498db;
+    background-color: var(--color-accent);
     margin-right: 0.8rem;
 }
 
@@ -122,14 +280,14 @@ h2::before {
 }
 
 .progress-card, .priority-card, .quick-access-card, .recent-study {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--color-card-shadow);
 }
 
 .progress-card h3, .priority-card h3, .quick-access-card h3, .recent-study h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -140,30 +298,30 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #3498db;
+    background-color: var(--color-accent);
     margin-right: 0.8rem;
 }
 
 .progress-bar {
     width: 100%;
     height: 20px;
-    background-color: #ecf0f1;
-    border-radius: 10px;
+    background-color: var(--color-bg-alt);
+    border-radius: var(--border-radius);
     overflow: hidden;
     margin: 0.5rem 0;
 }
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #3498db, #2ecc71);
+    background: linear-gradient(90deg, var(--color-accent), var(--color-success));
     width: 0%;
-    transition: width 0.5s ease;
+    transition: width var(--transition-slow);
 }
 
 #progress-text {
     text-align: center;
     font-weight: 500;
-    color: #2c3e50;
+    color: var(--color-primary);
 }
 
 .critical-topics, .high-priority-topics {
@@ -173,8 +331,8 @@ h2::before {
 }
 
 .topic-badge {
-    background-color: #ecf0f1;
-    color: #2c3e50;
+    background-color: var(--color-bg-alt);
+    color: var(--color-text);
     padding: 0.5rem 1rem;
     border-radius: 15px;
     font-size: 0.9rem;
@@ -182,13 +340,23 @@ h2::before {
 }
 
 .topic-badge.critical {
-    background-color: #e74c3c;
-    color: white;
+    background-color: var(--color-danger);
+    color: var(--color-white);
 }
 
 .topic-badge.high {
-    background-color: #f39c12;
-    color: white;
+    background-color: var(--color-warning);
+    color: var(--color-white);
+}
+
+.topic-badge.medium {
+    background-color: var(--color-gray);
+    color: var(--color-white);
+}
+
+.topic-badge.low {
+    background-color: var(--color-gray-dark);
+    color: var(--color-white);
 }
 
 .quick-links {
@@ -198,18 +366,18 @@ h2::before {
 }
 
 .quick-btn {
-    background-color: #3498db;
-    color: white;
+    background-color: var(--color-accent);
+    color: var(--color-white);
     border: none;
     padding: 0.75rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s ease;
+    transition: background-color var(--transition);
 }
 
 .quick-btn:hover {
-    background-color: #2980b9;
+    background-color: var(--color-accent-dark);
 }
 
 .recent-study-list {
@@ -219,9 +387,9 @@ h2::before {
 }
 
 .recent-item {
-    background-color: #ecf0f1;
+    background-color: var(--color-bg-alt);
     padding: 0.75rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius-sm);
     font-size: 0.9rem;
 }
 
@@ -240,31 +408,32 @@ h2::before {
 }
 
 .content-section {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-accent);
 }
 
 .content-section h3 {
-    color: #2c3e50;
-    border-left: 4px solid #3498db;
+    color: var(--color-primary);
+    border-left: 4px solid var(--color-accent);
     padding-left: 1rem;
     margin-bottom: 1.5rem;
 }
 
 /* Formula Styles */
 .formula-box {
-    background-color: #f8f9fa;
-    border-left: 4px solid #3498db;
+    background-color: var(--color-formula-bg);
+    border-left: 4px solid var(--color-formula-border);
     padding: 1.5rem;
     margin: 1.5rem 0;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 .formula-box h4 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -272,15 +441,15 @@ h2::before {
 
 .formula-box h4::before {
     content: "f(x) = ";
-    color: #3498db;
+    color: var(--color-accent);
     font-weight: bold;
 }
 
 .formula {
-    font-family: 'Courier New', monospace;
-    background-color: white;
+    font-family: var(--font-family-mono);
+    background-color: var(--color-white);
     padding: 1rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     font-size: 1.2rem;
     margin: 1rem 0;
     overflow-x: auto;
@@ -306,16 +475,16 @@ h2::before {
 
 /* Problem-Solving Styles */
 .problem-type {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #e74c3c;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-danger);
 }
 
 .problem-type h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -325,7 +494,7 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #e74c3c;
+    background-color: var(--color-danger);
     margin-right: 0.8rem;
 }
 
@@ -334,28 +503,28 @@ h2::before {
 }
 
 .problem-section h4 {
-    color: #3498db;
+    color: var(--color-accent);
     margin-bottom: 0.5rem;
 }
 
 .example-box {
-    background-color: #f8f9fa;
-    border: 1px solid #ddd;
-    border-radius: 5px;
+    background-color: var(--color-formula-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
     padding: 1.5rem;
     margin: 1rem 0;
 }
 
 .example-title {
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 0.5rem;
 }
 
 .example-content {
-    background: white;
+    background: var(--color-white);
     padding: 1rem;
-    border-radius: 3px;
+    border-radius: var(--border-radius-sm);
 }
 
 /* Unit Conversion Styles */
@@ -367,19 +536,19 @@ h2::before {
 
 .conversion-table th,
 .conversion-table td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--color-border);
     padding: 1rem;
     text-align: center;
 }
 
 .conversion-table th {
-    background-color: #3498db;
-    color: white;
+    background-color: var(--color-accent);
+    color: var(--color-white);
     font-weight: 600;
 }
 
 .conversion-table tr:nth-child(even) {
-    background-color: #f2f2f2;
+    background-color: var(--color-bg-alt);
 }
 
 .visual-guide {
@@ -392,44 +561,44 @@ h2::before {
 }
 
 .conversion-block {
-    background: white;
-    border: 2px solid #3498db;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
     text-align: center;
     min-width: 150px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: var(--color-card-shadow);
 }
 
 .conversion-block h4 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
 }
 
 .conversion-value {
     font-size: 2rem;
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-primary);
     margin: 0.5rem 0;
 }
 
 .conversion-unit {
     font-size: 1.2rem;
-    color: #7f8c8d;
+    color: var(--color-gray);
 }
 
 /* Common Mistakes Styles */
 .mistake-category {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #f39c12;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-warning);
 }
 
 .mistake-category h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -439,44 +608,44 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #f39c12;
+    background-color: var(--color-warning);
     margin-right: 0.8rem;
 }
 
 .mistake-item {
-    background-color: #f8f9fa;
-    border-left: 3px solid #e74c3c;
+    background-color: var(--color-formula-bg);
+    border-left: 3px solid var(--color-danger);
     padding: 1rem;
     margin: 1rem 0;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 .mistake-title {
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 0.5rem;
 }
 
 .prevent-box {
-    background-color: #e8f4f8;
-    border-left: 3px solid #3498db;
+    background-color: var(--color-formula-bg);
+    border-left: 3px solid var(--color-accent);
     padding: 1rem;
     margin: 1rem 0;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 /* Exam Patterns Styles */
 .pattern-card {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #9b59b6;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-danger);
 }
 
 .pattern-card h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -486,7 +655,7 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #9b59b6;
+    background-color: var(--color-danger);
     margin-right: 0.8rem;
 }
 
@@ -498,36 +667,36 @@ h2::before {
 }
 
 .pattern-info-item {
-    background-color: #f8f9fa;
+    background-color: var(--color-formula-bg);
     padding: 1rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     text-align: center;
 }
 
 .pattern-info-label {
     font-size: 0.9rem;
-    color: #7f8c8d;
+    color: var(--color-gray);
     margin-bottom: 0.3rem;
 }
 
 .pattern-info-value {
     font-weight: bold;
-    color: #2c3e50;
+    color: var(--color-primary);
     font-size: 1.1rem;
 }
 
 /* Practice Problem Styles */
 .practice-problem {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #2ecc71;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-success);
 }
 
 .practice-problem h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -537,20 +706,20 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #2ecc71;
+    background-color: var(--color-success);
     margin-right: 0.8rem;
 }
 
 .question {
-    background-color: #f8f9fa;
-    border-left: 4px solid #3498db;
+    background-color: var(--color-formula-bg);
+    border-left: 4px solid var(--color-accent);
     padding: 1.5rem;
     margin: 1.5rem 0;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 .question h4 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
 }
 
@@ -563,14 +732,14 @@ h2::before {
     align-items: center;
     padding: 0.75rem;
     margin: 0.5rem 0;
-    background-color: #ecf0f1;
-    border-radius: 5px;
+    background-color: var(--color-bg-alt);
+    border-radius: var(--border-radius);
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background-color var(--transition);
 }
 
 .option:hover {
-    background-color: #d5dbdb;
+    background-color: var(--color-lighter);
 }
 
 .option input {
@@ -580,49 +749,49 @@ h2::before {
 .answer-section {
     margin: 2rem 0;
     padding-top: 1.5rem;
-    border-top: 2px dashed #bdc3c7;
+    border-top: 2px dashed var(--color-border);
 }
 
 .answer-section h4 {
-    color: #2ecc71;
+    color: var(--color-success);
     margin-bottom: 1rem;
 }
 
 .explanation {
-    background-color: #f8f9fa;
-    border-left: 4px solid #2ecc71;
+    background-color: var(--color-formula-bg);
+    border-left: 4px solid var(--color-success);
     padding: 1.5rem;
     margin: 1rem 0;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
 }
 
 .reveal-btn {
-    background-color: #2ecc71;
-    color: white;
+    background-color: var(--color-success);
+    color: var(--color-white);
     border: none;
     padding: 0.75rem 1.5rem;
-    border-radius: 5px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.3s ease;
+    transition: background-color var(--transition);
 }
 
 .reveal-btn:hover {
-    background-color: #27ae60;
+    background-color: var(--color-success-dark);
 }
 
 /* Exam Strategy Styles */
 .strategy-tip {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 1.5rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #e67e22;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-warning);
 }
 
 .strategy-tip h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1rem;
     display: flex;
     align-items: center;
@@ -632,22 +801,22 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #e67e22;
+    background-color: var(--color-warning);
     margin-right: 0.8rem;
 }
 
 /* Study Plan Styles */
 .plan-section {
-    background: white;
-    border-radius: 10px;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius-lg);
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    border-left: 4px solid #9b59b6;
+    box-shadow: var(--color-card-shadow);
+    border-left: 4px solid var(--color-danger);
 }
 
 .plan-section h3 {
-    color: #2c3e50;
+    color: var(--color-primary);
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
@@ -657,7 +826,7 @@ h2::before {
     content: "";
     width: 4px;
     height: 20px;
-    background-color: #9b59b6;
+    background-color: var(--color-danger);
     margin-right: 0.8rem;
 }
 
@@ -667,8 +836,8 @@ h2::before {
     align-items: center;
     padding: 1rem;
     margin: 0.5rem 0;
-    background-color: #f8f9fa;
-    border-radius: 5px;
+    background-color: var(--color-formula-bg);
+    border-radius: var(--border-radius);
 }
 
 .plan-item.completed {
@@ -677,7 +846,7 @@ h2::before {
 
 .plan-item.completed .plan-text {
     text-decoration: line-through;
-    color: #95a5a6;
+    color: var(--color-gray);
 }
 
 .plan-checkbox {
@@ -695,7 +864,7 @@ h2::before {
 .plan-details {
     margin-top: 0.5rem;
     font-size: 0.9rem;
-    color: #7f8c8d;
+    color: var(--color-gray);
 }
 
 /* Responsive Design */
@@ -717,6 +886,14 @@ h2::before {
     .dashboard-grid {
         grid-template-columns: 1fr;
     }
+
+    .sidebar.collapsed {
+        width: 100%;
+    }
+
+    .main-content.collapsed-sidebar {
+        margin-left: 0;
+    }
 }
 
 @media (max-width: 480px) {
@@ -735,5 +912,72 @@ h2::before {
     .sidebar .nav-link {
         padding: 0.75rem 1.5rem;
         font-size: 0.9rem;
+    }
+
+    .content-section {
+        padding: 1.5rem;
+    }
+
+    .formula-box {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+
+    .problem-type {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .practice-problem {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+}
+
+/* Dark/Light Toggle Button - This would be added to HTML, but we prepare the styles */
+.toggle-theme-btn {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--color-accent);
+    color: var(--color-white);
+    border: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: var(--z-index-modal);
+    transition: all var(--transition);
+}
+
+.toggle-theme-btn:hover {
+    background: var(--color-accent-dark);
+    transform: scale(1.1);
+}
+
+/* Print styles */
+@media print {
+    body {
+        background-color: var(--color-white);
+        color: var(--color-black);
+    }
+
+    .sidebar,
+    .toggle-theme-btn {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .card-shadow,
+    .box-shadow {
+        box-shadow: none;
     }
 }
