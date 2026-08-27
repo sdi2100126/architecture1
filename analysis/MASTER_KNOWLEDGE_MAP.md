@@ -177,38 +177,7 @@ This map shows how knowledge elements interconnect and support each other, enabl
 - Exponent bias concept (127 for single-precision)
 - Special case handling
 
-## 5. Memory Hierarchy
-
-### Topic: Cache and Memory Performance
-**Concepts**:
-- Hit Time, Miss Rate, Miss Penalty
-- Average Memory Access Time (AMAT)
-- Hit Rate and Miss Rate Relationship
-- Multi-Level Cache Hierarchy (L1, L2, L3, Main Memory)
-- Cache Organization (block size, associativity, replacement policies)
-- Write Strategies (write-through vs write-back)
-- Virtual Memory and TLB (Translation Lookaside Buffer)
-
-**Formulas**:
-- AMAT = Hit_time + Miss_rate × Miss_penalty
-- Miss_Rate = 1 - Hit_Rate
-- For two-level cache: AMAT = Hit_time_L1 + MR_L1 × (Hit_time_L2 + MR_L2 × Miss_penalty_to_mem)
-- Memory Address Bits: Address_Bits = ceil(log2(Memory_Size))
-
-**Problem Types**:
-- (Less frequently appearing as explicit numerical problems, but foundational)
-
-**Past Exam Questions**:
-- Less explicit in recent exams but foundational for understanding
-- May appear in conceptual questions or as part of larger problems
-- 2024 Solutions: Possibly included in some problems
-
-### Supporting Knowledge:
-- Powers of two for memory sizing
-- Percentage calculations
-- Hierarchical averaging concepts
-
-## 6. Cost and Manufacturing
+## 5. Cost and Manufacturing
 
 ### Topic: Chip Manufacturing Economics
 **Concepts**:
@@ -238,7 +207,7 @@ This map shows how knowledge elements interconnect and support each other, enabl
 - Percentage calculations
 - Ratio and proportion reasoning
 
-## 7. Power and Energy
+## 6. Power and Energy
 
 ### Topic: Power Consumption and Energy Efficiency
 **Concepts**:
@@ -272,7 +241,7 @@ This map shows how knowledge elements interconnect and support each other, enabl
 - Understanding of capacitance, voltage, frequency relationships
 - Activity factor (α) concept (0 ≤ α ≤ 1)
 
-## 8. Single-cycle vs Multicycle Datapath
+## 7. Single-cycle vs Multicycle Datapath
 
 ### Topic: Datapath Design Trade-offs
 **Concepts**:
@@ -314,7 +283,7 @@ This map shows how knowledge elements interconnect and support each other, enabl
 - Functional unit delay characteristics
 - Typical instruction cycle counts (load≈5, store≈4, ALU≈3-4, branch≈3)
 
-## 9. Benchmarking
+## 8. Benchmarking
 
 ### Topic: SPEC Ratios and Performance Measurement
 **Concepts**:
@@ -357,7 +326,6 @@ This map shows how knowledge elements interconnect and support each other, enabl
 - **ISA/Assembly** depend on: Number Systems, Logic
 - **Pipelining** depend on: ISA/Assembly, Logic (hazard detection)
 - **Floating Point** depend on: Number Systems, Algebra
-- **Memory Hierarchy** depend on: Algebra, Ratios
 - **Cost Analysis** depend on: Geometry, Algebra, Ratios
 - **Power/Energy** depend on: Algebra, Unit Conversion
 - **Datapath Comparison** depend on: Pipelining, ISA/Assembly

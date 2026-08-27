@@ -2,6 +2,8 @@
 
 ## Based on Provided Course Material
 
+This course covers the fundamentals of computer architecture with a focus on RISC-V architecture, performance analysis, and hardware-software interaction.
+
 ### Course Overview
 This course covers the fundamentals of computer architecture with a focus on RISC-V architecture, performance analysis, and hardware-software interaction.
 
@@ -58,26 +60,7 @@ This course covers the fundamentals of computer architecture with a focus on RIS
 - Speedup from pipelining
 - Impact of stalls on CPI and performance
 
-#### 6. Memory Hierarchy
-- Cache organization and performance
-- Average Memory Access Time (AMAT)
-- Cache hierarchy: L1, L2, L3
-- Main memory and virtual memory
-- Page tables and TLB
-
-#### 7. I/O Systems
-- Programmed I/O
-- Interrupt-driven I/O
-- DMA (Direct Memory Access)
-- Buses and interfaces
-
-#### 8. Multiprocessing
-- Flynn's taxonomy (SISD, SIMD, MISD, MIMD)
-- Multicore processors
-- Cache coherence
-- Synchronization primitives
-
-#### 9. Power and Energy
+#### 6. Power and Energy
 - Dynamic power: P = α × C × V² × f
 - Static power (leakage)
 - Energy = Power × Time
