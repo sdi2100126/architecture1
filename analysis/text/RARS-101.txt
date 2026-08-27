@@ -1,0 +1,62 @@
+  
+RISC-V  RARS
+RARS 101
+ ,  
+
+Syscalls -  (  strings)
+   eclass (rars101.s)
+            
+ Syscalls (   a7)
+ #5 ReadInt  #1 PrintInt  #4 PrintString  #10 Exit
+RARS 101 -- 2
+ ,  )
+
+Syscalls -  (  strings)
+ 
+1 2 3 4 5 6 7
+RARS 101 -- 3
+ ,  )
+
+ 1 -  prompt
+a7=4 -    string  a0
+1
+RARS 101 -- 4
+ ,  )
+
+ 2 -  
+a7=5 -     a0
+2
+RARS 101 -- 5
+ ,  )
+
+ 3 -  
+a7=5 -     a0
+3
+RARS 101 -- 6
+ ,  )
+
+ 4 - 
+  e (=14)  t3 - !
+4
+RARS 101 -- 7
+ ,  )
+
+ 5 -  
+a7=4 -    string  a0
+5
+RARS 101 -- 8
+ ,  )
+
+ 6 -  
+a7=1 -       a0
+6
+RARS 101 -- 9
+ ,  )
+
+ 7 -  (exit)
+a7=10
+7
+RARS 101 -- 10
+ ,  )
+
+

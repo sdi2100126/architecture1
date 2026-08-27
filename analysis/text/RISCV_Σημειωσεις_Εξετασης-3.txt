@@ -1,0 +1,810 @@
+RISC-V ASSEMBLY --  
+
+. 1
+
+1. TEMPLATE &  
+ .globl ___start  ___start:   (3)  ! | li a7,10 + ecall   | .asciz  strings
+
+Template
+.text .globl ___start
+___start: # ... li a7, 10 ecall # EXIT
+.data var: .word 42 msg: .asciz "Hi\n" arr: .word 1,2,3,4 buf: .space 64
+
+System Calls (a7)
+
+1 PrintInt a0 = int 2 PrintFloat fa0 = float 4 PrintString a0 = &str(NULL) 5 ReadInt -> a0 6 ReadFloat -> fa0 8 ReadString a0=buf, a1=max 10 Exit 11 PrintChar a0 = char 12 ReadChar -> a0 34 PrintIntHex a0 = int # Pattern: li a7,N ; (args) ;
+
+ecall
+
+ snippets:
+Read+Print int
+li a7, 5 # ReadInt ecall # a0 =  mv s0, a0 # ! (ecall  a0) li a7, 1 # PrintInt mv a0, s0 ecall
+
+Print string + int + newline
+la a0, msg # "Result: " li a7, 4 ; ecall mv a0, s0 #   li a7, 1 ; ecall la a0, nl # "\n" li a7, 4 ; ecall
+
+2.  -- Calling Convention
+
+Reg x0 x1 x2 x5-7 x8-9 x10-11 x12-17 x18-27 x28-31
+
+ zero ra sp t0-t2 s0-s1 a0-a1 a2-a7 s2-s11 t3-t6
+
+  0 Return addr Stack pointer Temp Saved Args/return Args (a7=syscall) Saved Temp
+
+  --  --      
+
+ beqz/  0   jal ! -N , +N  ,   call    a0 =  a7  ecall   call 
+
+ :   s-regs         (prologue)    (epilogue).   jal     ra.
+
+3.  -- CHEAT SHEET
+
+3. Load/Store & 
+
+
+
+
+
+lw rd,off(rs1)
+
+load word 32-bit
+
+lb rd,off(rs1)
+
+load byte (signed)
+
+lbu rd,off(rs1)
+
+load byte (unsigned!)
+
+sw rs2,off(rs1)
+
+store word
+
+sb rs2,off(rs1)
+
+store byte
+
+la rd,label
+
+ (.)
+
+li rd,imm
+
+ (.)
+
+ add rd,rs1,rs2 addi rd,rs1,imm sub rd,rs1,rs2 mul rd,rs1,rs2 mulh rd,rs1,rs2 div/rem rd,rs1,rs2 neg rd,rs
+
+ rd=rs1+rs2 rd=rs1+imm rd=rs1-rs2 low 32-bit high 32 (s×s) / = sub rd,x0,rs
+
+3. ,  & 
+
+
+
+
+
+and/andi
+
+bitwise AND ()
+
+or/ori
+
+bitwise OR
+
+xor/xori
+
+bitwise XOR
+
+not rd,rs
+
+=xori rd,rs,-1
+
+slli rd,rs,imm
+
+<< (×2^imm)
+
+srli rd,rs,imm
+
+>> logical (÷2)
+
+srai rd,rs,imm
+
+>> arithmetic (signed)
+
+ slt rd,rs1,rs2 slti rd,rs1,imm seqz rd,rs snez rd,rs sltz rd,rs sgtz rd,rs mv rd,rs
+
+ rd=(rs1<rs2)?1:0 rd=(rs1<imm)?1:0 rd=(rs==0)?1:0 rd=(rs!=0)?1:0 rd=(rs<0)?1:0 rd=(rs>0)?1:0 =addi rd,rs,0
+
+3.  & 
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+Branch
+
+
+
+/Float
+
+
+
+beq rs1,rs2
+
+rs1 == rs2
+
+j label
+
+  
+
+bne rs1,rs2
+
+rs1 != rs2
+
+jal ra,func
+
+ (ra=PC+4)
+
+blt rs1,rs2
+
+rs1 < rs2 (signed)
+
+jr ra / ret
+
+
+
+bge rs1,rs2
+
+rs1 >= rs2
+
+call func
+
+ ()
+
+bgt rs1,rs2
+
+rs1 > rs2 (.)
+
+feq.s rd,f1,f2
+
+rd=(f1==f2)?1:0
+
+beqz/bnez rs
+
+rs ==/!= 0
+
+flt.s rd,f1,f2
+
+rd=(f1<f2)?1:0
+
+blez/bgez rs
+
+rs <=/>= 0
+
+fle.s rd,f1,f2
+
+rd=(f1<=f2)?1:0
+
+  if:         then-block.  flt.s/feq.s: rd =  !
+
+3. Float (RV32F)
+
+
+
+
+
+
+
+
+
+flw frd,off(rs)
+
+load float
+
+fmv.s frd,frs
+
+ float
+
+fsw frs,off(rs)
+
+store float
+
+fmv.x.w rd,frs
+
+float bitsint reg
+
+fadd.s/fsub.s
+
++ / -
+
+fmv.w.x frd,rs
+
+int bitsfloat reg
+
+fmul.s/fdiv.s
+
+× / /
+
+fcvt.s.w frd,rs
+
+intfloat ()
+
+fsqrt.s frd,frs
+
+. 
+
+fcvt.w.s rd,frs
+
+floatint ()
+
+IEEE 754 .word: +inf=0x7F800000 | -inf=0xFF800000 | NaN=0x7FC00000 | 0.0=0 | 1.0=0x3F800000 | 1.5=0x3FC00000
+
+. 2
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+4. PATTERNS --  &  
+
+FOR (i = 0..N-1)
+li t0, 0 # i=0 li t1, N #  loop: bge t0, t1, end #  ( t0=i) addi t0, t0, 1 # i++ j loop end:
+
+WHILE ()
+while: beqz s0, endw #  0  #  j while endw:
+# DO-WHILE  : addi t2, t2, -1 bnez t2, loop
+
+IF-THEN-ELSE
+bne s0, s1, else # then j endif else: # else endif:
+
+SWITCH/CASE ( )
+li t1, 128 bge t0, t1, case_big li t1, -128 blt t0, t1, case_big # case_small (fall-through   j) j done case_big: # ... done:
+
+5. PATTERNS --  (ARRAYS)
+ array[i] (offset = i×4)
+la t0, arr # &arr[0] li t1, i # index slli t2, t1, 2 # i*4 (word!) add t3, t0, t2 # &arr[i] lw s0, 0(t3) # read arr[i] sw s1, 0(t3) # write arr[i] # .byte: slli ×0 (offset=i) # .half: slli ×1 (offset=i*2)
+ N  (stop  0)
+la s0, arr li s1, 0 # count li s2, 10 # max rloop: bge s1, s2, rdone li a7, 5 ; ecall # ReadInt beqz a0, rdone # 0 -> stop slli t0, s1, 2 add t1, s0, t0 sw a0, 0(t1) # arr[count]=a0 addi s1, s1, 1 j rloop rdone: #   0
+
+  pointer ( )
+
+la t0, arr # pointer li t1, N #  loop: beqz t1, done lw t2, 0(t0) # *ptr #  t2 addi t0, t0, 4 # ptr++ addi t1, t1, -1 j loop done:
+
+(word)
+
+ / Max 
+la t0, arr li t1, N li s0, 0 # sum lw s1, 0(t0) # max=arr[0] sloop: beqz t1, sdone lw t2, 0(t0) add s0, s0, t2 # sum+=arr[i] ble t2, s1, skip mv s1, t2 # max=arr[i] skip: addi t0, t0, 4 addi t1, t1, -1 j sloop sdone:
+
+6. PATTERNS --  & MODULO
+
+ //.4
+
+la s0, arr li s1, N li t3, 0 # pos li t4, 0 # neg li t5, 0 # div4 cloop: beqz s1, cdone lw t0, 0(s0) blez t0, chk_neg # <=0? addi t3, t3, 1 # positive++ j chk_div4 chk_neg: bgez t0, chk_div4 # >=0 ->  addi t4, t4, 1 # negative++ chk_div4: andi t1, t0, 3 # t0 % 4 bnez t1, cnext addi t5, t5, 1 # div4++ cnext: addi s0, s0, 4 addi s1, s1, -1 j cloop cdone:
+
+.
+
+Modulo & 
+# x % 4 (  2): andi t0, s0, 3 # = s0 mod 4 # x % 8: andi t0,s0,7 # x % 2 (/): andi t0, s0, 1 # 1=
+# x % m ( modulo): rem t0, s0, t1 # t0 = s0 % t1
+#   4; andi t1, t0, 3 beqz t1, is_mult4
+# Sign bit (/): srli t0, s0, 31 # 1= bltz s0, negative bgtz s0, positive # (s0==0:  .  .)
+
+. 3
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+7. PATTERNS --  & 
+
+Prologue:  ra ( ) + s-regs  . Epilogue:    .
+
+   
+
+# func(a0, a1) -> a0 func: addi sp, sp, -16 # prologue sw ra, 12(sp) #   jal sw s0, 8(sp) sw s1, 4(sp) sw s2, 0(sp)
+
+mv s0, a0 #  args mv s1, a1 # ...  ... #  -> a0
+
+lw ra, 12(sp) # lw s0, 8(sp) lw s1, 4(sp) lw s2, 0(sp) addi sp, sp, 16 ret
+
+epilogue
+
+   3 
+# Count(a0=&arr, a1=N) # -> a0=pos, a1=neg, a2=div4 Count: addi sp, sp, -8 sw ra, 4(sp) sw s0, 0(sp) # ...   t-regs ... mv a0, t3 # pos mv a1, t4 # neg mv a2, t5 # div4 lw ra, 4(sp) lw s0, 0(sp) addi sp, sp, 8 ret
+#  a0/a1/a2  s-regs  #   (ecall  !): jal Count mv s3,a0 ; mv s4,a1 ; mv s5,a2
+
+ (Fibonacci)
+# fib(a0=n) -> a1 fib: beqz a0, c0 li t0, 1 beq a0, t0, c1 addi sp, sp, -12 sw ra, 8(sp) sw a0, 4(sp) addi a0, a0, -1 jal fib # fib(n-1) sw a1, 0(sp) lw a0, 4(sp) addi a0, a0, -2 jal fib # fib(n-2) lw a0, 0(sp) add a1, a0, a1 lw ra, 8(sp) addi sp, sp, 12 ret c0: li a1,0 ; ret c1: li a1,1 ; ret
+
+   ( 2 )
+# PUSH arr[0..N-1]   la t0, arr li t1, N li t2, 0 # i=0 push: beq t2, t1, pop slli t3, t2, 2 add t4, t0, t3 lw t5, 0(t4) # arr[i] addi sp, sp, -4 sw t5, 0(sp) # push addi t2, t2, 1 j push # POP ->  (!) pop: beqz t1, pdone lw a0, 0(sp) addi sp, sp, 4 # pop li a7, 1 ; ecall addi t1, t1, -1 j pop pdone: # balance: N×(-4)+N×(+4)=0
+
+. 4
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+8. PATTERNS -- STRINGS, BITS & 
+ string (char-by-char)
+la t0, str # pointer sloop: lbu t1, 0(t0) # char (unsigned!) beqz t1, sdone # NULL ->  #  t1 addi t0, t0, 1 # ptr++ j sloop sdone: #  string: li t2, 0 # length # (  loop: addi t2,t2,1)
+Gray Code & Hamming
+# Gray (binary->Gray, 2 ): srli t1, s0, 1 xor s1, s0, t1 # = Gray # Hamming Distance (s0, s1): xor t0, s0, s1 # . bits li t1, 0 hloop: beqz t0, hdone andi t2, t0, 1 add t1, t1, t2 # count 1s srli t0, t0, 1 j hloop hdone: # t1 = HD
+Float  & I/O
+#  2 floats, : li a7, 6 ; ecall # ReadFloat fmv.s fs0, fa0 li a7, 6 ; ecall fmv.s fs1, fa0 feq.s t0, fs0, fs1 # ; beqz t0, not_equal #  ->  & exit # flt.s  : flt.s t0, fs0, fs1 # fs0<fs1? bnez t0, less
+9. ,  & CHECKLIST
+
+lower<->UPPER (ASCII =32)
+# lowercase -> UPPERCASE: andi t0, t1, 0xDF #  bit5 # UPPERCASE -> lowercase: ori t0, t1, 0x20 #  bit5
+#    a-z: li t2, 'a' blt t1, t2, not_lower li t2, 'z' bgt t1, t2, not_lower #   ->  not_lower:
+Bit tricks
+# LSByte: andi t0,s0,0xFF # ×2/×4/×8: slli rd,rs,1/2/3 # ÷2 signed: srai rd,rs,1 # ÷2 unsign: srli rd,rs,1 # : xor t0,t0,t0 # Sign bit: srli t0,s0,31
+# Byte swap (big<->little endian): andi t0,s0,0xFF ; slli t0,t0,24 srli t1,s0,8 ; andi t1,t1,0xFF slli t1,t1,16 srli t2,s0,16 ; andi t2,t2,0xFF slli t2,t2,8 srli t3,s0,24 or s1,t0,t1 ; or s1,s1,t2 or s1,s1,t3
+Overflow detection (signed add)
+# add(a0,a1) -> a0=sum, a1=overflow add t0, a0, a1 # sum srli a0, a0, 31 # sign A srli a1, a1, 31 # sign B srli t1, t0, 31 # sign sum bne a0, a1, no_ov # -> beq a0, t1, no_ov # -> # OVERFLOW li a1, 1 ; j done no_ov: xor a1, a1, a1 # no overflow done: mv a0, t0
+
+9.  .data
+
+
+
+
+
+
+
+.word
+
+32-bit (×4 offset)
+
+arr: .word 1,2,3,4,5
+
+.byte
+
+8-bit (×1)
+
+b: .byte 0x41 # =65=ASCII A
+
+.half
+
+16-bit (×2)
+
+h: .half 1000
+
+.asciz
+
+string + NULL \0
+
+m: .asciz "Hi\n"   syscall 4!
+
+.ascii
+
+string  NULL
+
+m: .ascii "no null"
+
+.float
+
+32-bit float
+
+x: .float 3.14
+
+.space
+
+n bytes = 0
+
+buf: .space 64   ReadString
+
+Little-endian: LSByte   . lw 0x...0000  .byte 0x11,0x22,0x33,0x44  0x44332211
+
+9. CHECKLIST  
+
+. 5
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+. 6
+
+:  .globl ___start ( )  ___start: ( )  li a7,10 + ecall    .asciz ( .ascii)  syscall 4  Strings   \0
+
+/:  addi sp,-N  addi sp,+N  sw ra   jal    s-regs      ret ()     a0
+
+:  a7    ecall   a0  ReadInt (mv s0,a0)  Offset: ×4 word, ×1 byte  lbu ( lb)  ASCII chars  Labels  
+
+RARS:  F3=Assemble F5=Run F7=Step  Breakpoint:     Settings -> Values in Hex  Run I/O tab  input/output     !
+
+ : (1)    a0  ecall. (2) lb  lbu  ASCII   . (3) Offset  ×4  .word . (4)  ra     loop. (5)      ___start.
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+. 7
+
+10. REFERENCE   
+
+10. ASCII Table ( 11) --   char/string
+
+Char
+
+Hex
+
+Dec
+
+Char
+
+Hex
+
+Dec
+
+Char
+
+Hex
+
+Dec
+
+' '()
+
+0x20
+
+32
+
+0
+
+0x30
+
+48
+
+A
+
+0x41
+
+65
+
+!
+
+0x21
+
+33
+
+9
+
+0x39
+
+57
+
+Z
+
+0x5A
+
+90
+
+\n
+
+0x0A
+
+10
+
+:
+
+0x3A
+
+58
+
+a
+
+0x61
+
+97
+
+\t
+
+0x09
+
+9
+
+?
+
+0x3F
+
+63
+
+z
+
+0x7A
+
+122
+
+\0(NULL)
+
+0x00
+
+0
+
+@
+
+0x40
+
+64
+
+~
+
+0x7E
+
+126
+
+: '0'=0x30(48), 'A'=0x41(65), 'a'=0x61(97). lowerUPPER: -32 ( andi 0xDF). '0'..'9'=0x30..0x39     : sub t0, char, 0x30
+
+10.    (Directives)
+
+
+
+ 
+
+.text
+
+  
+
+.data
+
+  
+
+.globl name
+
+ label  (main)
+
+.align N
+
+ (0=byte,1=half,2=word,3=double)
+
+.eqv A B
+
+ ( #define)
+
+.org addr
+
+   (QtRVsim)
+
+ .text .data .globl ___start .align 2 #   word .eqv SIZE 10 .org 0x200
+
+10.   ('.3) &  Labels
+Memory Layout (RARS)
+0x7FFFFFFF Reserved 0x7FFFEFFF  (Stack)  sp = 0x7FFFFEFC ... ...  (Heap)  0x10040000 ... 0x10010000 Global Data (.data) gp = 0x10008000 0x10000000 ... 0x00400000  (.text) PC   0x00000000 Reserved
+# Stack: highlow | Heap: lowhigh
+
+  Labels
+#  labels: main: Foo: _BAR: var12F:
+# : # -     _ ( ) # - : //_ # -   : # - case-sensitive! # Loop:  loop: (!) # -      
+# :  # ( //) # #   
+
+10. Big-Endian vs Little-Endian ('.2) -- 
+ word 0x11223344   0x10010000:
+
+
+
+Little-Endian (RISC-V!)
+
+Big-Endian
+
+0x10010000
+
+0x44 (LSByte )
+
+0x11 (MSByte )
+
+0x10010001
+
+0x33
+
+0x22
+
+0x10010002
+
+0x22
+
+0x33
+
+0x10010003
+
+0x11 (MSByte )
+
+0x44 (LSByte )
+
+RISC-V =  Little-Endian. MSB     (bit 31), LSB  (bit 0).        byte.
+
+10.  System Calls (  ')
+
+a7
+
+
+
+
+
+3
+
+PrintDouble
+
+fa0 = double 64-bit
+
+7
+
+ReadDouble
+
+--
+
+9
+
+Sbrk ( heap)
+
+a0 =  bytes
+
+36
+
+PrintIntUnsigned
+
+a0 = 
+
+ -- fa0  double a0  .  --
+
+10.   ('.1)
+
+
+
+
+
+byte
+
+8-bit
+
+half
+
+16-bit
+
+word
+
+32-bit
+
+float
+
+32-bit 
+
+ .byte .half .word .float
+
+Offset   ×1 (i) ×2 (slli i,1) ×4 (slli i,2) ×4
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+. 8
+
+double
+
+64-bit 
+
+.double
+
+×8 (slli i,3)
+
+11. PATTERNS  (E6, E7)  
+
+Factorial  (E7.3) -- int
+# n!  s0 li s0, 1 # result=1 li t0, 1 # i=1 li t1, N floop: bgt t0, t1, fdone mul s0, s0, t0 # result*=i addi t0, t0, 1 j floop fdone:
+# Float version (E7.3): fmul.s ft1, ft1, ft2 # result*=i fadd.s ft2, ft2, ft3 # i+=1.0 # n>20: overflow -> +Infinity!
+
+Final carry C32 (E6.1) --  
+# Carry Ci+1  Ai,Bi,Si (): # Si Ai Bi -> Ci+1 # 0 0 0 -> 0 # 0 0 1 -> 1 # 0 1 0 -> 1 # 0 1 1 -> 1 # 1 0 0 -> 0 # 1 0 1 -> 0 # 1 1 0 -> 0 # 1 1 1 -> 1 # : Ci+1 = majority-ish # = (Ai AND Bi) OR (!Si AND (Ai OR Bi))
+
+64-bit   carry (E6.2)
+# A,B  [low,high] words lw t0, 0(s0) # A_low lw t1, 0(s1) # B_low add t2, t0, t1 # Sum_low sw t2, 0(s2) # carry = (Sum_low < A_low)? sltu t3, t2, t0 # unsigned < lw t0, 4(s0) # A_high lw t1, 4(s1) # B_high add t4, t0, t1 add t4, t4, t3 # +carry sw t4, 4(s2)
+
+mul  (E6.3)
+# : mul rd,rs1,rs2 # low 32 bits mulh rd,rs1,rs2 # high, signed×signed mulhu rd,rs1,rs2 # high, unsign×unsign mulhsu rd,rs1,rs2 # high, signed×unsign
+#  64-bit : mul a0, t0, t1 # low mulh a1, t0, t1 # high (signed) # : a1:a0 (64-bit)
+# sltu  unsigned /carry!
+
+ E6.2:  sltu t3,t2,t0  carry:  Sum_low < A_low (unsigned)    overflow  low bits  carry=1  high.    XNOR.
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+. 9
+
+12.    
+  : ()  floats,   msg+exit  . () Loop  int   & , stop  N. ()    print-function,  msg.
+  (  3 ):
+.text .globl main main: # ---- () Floats ---la a0, m1 ; li a7,4 ; ecall li a7,6 ; ecall # ReadFloat fmv.s ft0, fa0 la a0, m2 ; li a7,4 ; ecall li a7,6 ; ecall fmv.s ft1, fa0 feq.s t0, ft0, ft1 # ; beq t0, zero, NotEq #    ->  la a0, msgEq ; li a7,4 ; ecall # :  li a7,10 ; ecall # exit # ---- () Counters loop ---NotEq: li s0,0 # counter1 li s1,0 # counter2 li s2,0 # counter3 li s3,0 #  stop-condition li s4,N #   stop loop: la a0, mInt ; li a7,4 ; ecall li a7,5 ; ecall # ReadInt mv t0, a0 # ---  (.. range/divisible/sign) --blt t0, zero, neg #  # ...  -> addi sX,sX,1 # --- stop condition --# addi s3,s3,1 ; beq s3,s4,Exit j loop # ---- () Print function ---Exit: mv a1,s0 ; mv a2,s1 ; mv a3,s2 jal PrintCounts la a0, mBye ; li a7,4 ; ecall #  msg li a7,10 ; ecall
+PrintCounts: #  a1,a2,a3   la a0,mc1 ; li a7,4 ; ecall mv a0,a1 ; li a7,1 ; ecall la a0,nl ; li a7,4 ; ecall # ...   a2, a3 ... jr ra
+  :  2/4/8 (rem) · range [0-49]/[50-99]/ (blt) · // (blt/beq/bgt). STOP:   N ,  N  ,  N .
+13. PATTERNS  -- STRINGS & CHARS
+ReadString (a7=8)   \n  buffer!   \n (=10)  \0 (=0). char-'0'=. char-'A'...  .
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+Count //
+li s0,0 # upper li s1,0 # lower li s2,0 # digits loop: lb t0, 0(a1) beqz t0, done li t1,'A' ; li t2,'Z' blt t0,t1, chk_low bgt t0,t2, chk_low addi s0,s0,1 ; j next # UPPER chk_low: li t1,'a' ; li t2,'z' blt t0,t1, chk_dig bgt t0,t2, chk_dig addi s1,s1,1 ; j next # lower chk_dig: li t1,'0' ; li t2,'9' blt t0,t1, next bgt t0,t2, next addi s2,s2,1 # digit next: addi a1,a1,1 ; j loop done:
+  (nested)
+la t0, buffer loop: lb t1, 0(t0) beqz t1, NotFound addi t3, t0, 1 #    loop2: lb t2, 0(t3) beqz t2, next beq t1, t2, Found #  ! addi t3, t3, 1 j loop2 next: addi t0, t0, 1 j loop Found: mv a1, t1 #    jal PrintRepeated
+Binary string -> decimal (char arithmetic)
+#  char '0'/'1' -> bit la t0, buffer li s0, 0 #  loop: lb t1, 0(t0) beqz t1, done li t2,'\n' ; beq t1,t2,done addi t1, t1, -48 # char->0/1 slli s0, s0, 1 # result<<1 add s0, s0, t1 # +bit addi t0, t0, 1 j loop done: # s0 = decimal
+
+ string (reverse)
+# Reverse(a1=str, a2=len, a3=dest) Reverse: add t0, a1, a2 addi t0, t0, -1 #  str mv t1, a3 # dest li t2, 0 loop: beq t2, a2, done lb t3, 0(t0) #    sb t3, 0(t1) #   dest addi t0, t0, -1 addi t1, t1, 1 addi t2, t2, 1 j loop done: jr ra
+# In-place: swap    # left=0, right=len-1, swap, l++, r--
+  + shift
+# Read char  : li a7,12 ; ecall # ReadChar -> a0 mv t0, a0 la t1, buffer loop: lb t2, 0(t1) beqz t2, done beq t2, t0, delete addi t1,t1,1 ; j loop delete: mv t4, t1 #   shift: lb t5, 1(t4) #  sb t5, 0(t4) #   beqz t5, loop addi t4,t4,1 ; j shift done:
+Replace   k  *
+#   k (1-based) la t1, buffer li t3, 1 find: beq t3, t0, replace # t0=k addi t3,t3,1 addi t1,t1,1 j find replace: li t5, '*' li t2, 20 rloop: bgt t0, t2, done # > 20  sb t5, 0(t1) addi t1,t1,1 addi t0,t0,1 j rloop done:
+
+. 10
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+. 11
+
+14. PATTERNS  -- 
+
+  ( div/rem)
+#   ×10 ( div!): #    rem,  #  : # q=0; while(n>=10){n-=10;q++} -> n=
+# Reverse n -> rev: li t1, 0 # rev rloop: beqz t0, chk # digit = t0 % 10 ( ) li t2, 0 divloop: blt t0, ten, gotdig # ten=10 sub t0, t0, ten addi t2, t2, 1 j divloop gotdig: # t0=digit, t2=n/10 li t3,10 ; mul t1,t1,t3 add t1, t1, t0 # rev=rev*10+digit mv t0, t2 j rloop chk: #  rev  
+
+  (prime)
+
+# n  s0,    li t0, 2 # divisor ploop: bge t0, s0, isPrime # t0>=n -> rem t1, s0, t0 # n % t0 beqz t1, notPrime #  addi t0, t0, 1 j ploop isPrime: #  "prime" notPrime: #  "not prime"
+
+ -> 
+
+# : t0*t0 <= s0 ( sqrt) mul t2,t0,t0 bgt t2,s0,isPrime
+
+   1+..+n+..+1
+
+# N^2 = 1+2+..+N + li t1, 1 # i li t2, 0 # sum up: beq t0, t1, down # add t2, t2, t1 addi t1, t1, 1 j up down: #  N..1 beqz t0, print add t2, t2, t0 addi t0, t0, -1 j down print: # t2 = N^2
+
+(N-1)+..+1  N
+
+  
+la t0, arr li t1, N li s0, 0 # sum loop: beqz t1, done lw t2, 0(t0) bgez t2, add_it #  >=0 OK neg t2, t2 # |x| = -x add_it: add s0, s0, t2 addi t0, t0, 4 addi t1, t1, -1 j loop done: # s0 = |xi|
+
+Count 1s & 0s   (int)
+# n  s0: li s1, 0 # count 1s li t1, 32 # 32 bits loop: beqz t1, done andi t2, s0, 1 # LSB add s1, s1, t2 srli s0, s0, 1 addi t1, t1, -1 j loop done: # s1=count 1s, 32-s1=count 0s
+
+Float  ;
+# fa0 = float.   : fcvt.w.s t0, fa0 # float->int () fcvt.s.w ft1, t0 # int->float  feq.s t1, fa0, ft1 bnez t1, isInt #  ->  # notInt isInt:
+# Recurrence a(n)=a(n-1)+2*a(n-2): li s0,1 ; li s1,3 # a1,a2 rec: mul t0,s0,two # 2*a(n-2) add t2,s1,t0 # a(n) mv s0,s1 ; mv s1,t2 # shift
+
+Max +   
+# FindMax(a3=arr, t1=len) # -> a1=max, a2=position FindMax: li t2, 0 # index loop: beq t2, t1, done lw t3, 0(a3) bge t3, a1, update #  max; addi a3,a3,4 addi t2,t2,1 j loop update: mv a1, t3 # max mv a2, t2 # position addi a3,a3,4 addi t2,t2,1 j loop done: jr ra
+
+Calc: sum/diff/product -> array
+# Calc: fa1,fa2 -> arr[0,1,2] Calc: la t0, arr fadd.s ft0, fa1, fa2 fsw ft0, 0(t0) # sum fsub.s ft1, fa1, fa2 fsw ft1, 4(t0) # diff fmul.s ft2, fa1, fa2 fsw ft2, 8(t0) # product jr ra
+#  array float: # flw ftX,0(t0); fmv.s fa0,ftX # li a7,2; ecall; addi t0,t0,4
+
+ float precision ( 9): 16777216.0 = 2^24.  1.0    ( float    bits). '  swap -   !
+
+Char Conversions (  string ):
+
+
+
+
+
+
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+RISC-V ASSEMBLY --  
+
+char  ->   -> char  lowercase -> UPPER UPPER -> lowercase      UPPER   lower Newline / NULL
+
+addi t,t,-48 ( -'0') addi t,t,48 addi t,t,-32 ( andi 0xDF) addi t,t,32 ( ori 0x20) '0'<=c<='9' (blt/bgt) 'A'<=c<='Z' 'a'<=c<='z' '\n'=10=0x0A, '\0'=0
+
+'7'(0x37) -> 7 5 -> 0x35 'a'->'A' 'A'->'a' 0x30..0x39 0x41..0x5A 0x61..0x7A  ReadString
+
+. 12
+
+___start =   | li a7,10 + ecall = EXIT | la + lw/sw =  | .asciz  strings | s-regs   
+
+

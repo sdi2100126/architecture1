@@ -1,0 +1,4 @@
+addi $t0 $zero 2 addi $t3 $zero101 add $t0 $t0 $t0 addi $t3 $t3 -2 bne $t3 $zero -2
+sw $t3 0($t4)
+
+

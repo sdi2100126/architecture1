@@ -1,0 +1,950 @@
+   
+    
+
+
+RISC-V
+
+ 4
+ 
+
+          (, , :  ,  )
+
+§4.1 
+
+
+       CPU
+  
+    ISA   
+    (clocks per instruction, CPI)    
+      CPU
+     RISC-V
+          
+  ,    
+   : lw, sw  - : add, sub, and, or     : beq
+ 4 --   -- 2
+       (, , :  ,  )
+
+ 
+   (PC)   ,  
+     ,  
+      
+   ALU   
+         /   
+      /
+ PC     PC + 4
+ 4 --   -- 3
+       (, , :  ,  )
+
+  CPU
+ 4 --   -- 4
+       (, , :  ,  )
+
+
+
+      
+  
+
+ 4 --   -- 5
+       (, , :  ,  )
+
+ 
+ 4 --   -- 6
+       (, , :  ,  )
+
+§4.2   
+
+    
+      
+   = 0,   = 1      bit    bit 
+    
+  
+         
+   ()
+    
+ 4 --   -- 7
+       (, , :  ,  )
+
+ 
+
+  AND
+ Y=A&B
+
+ 
+ Y=A+B
+
+A +Y
+B
+
+AY B
+ 
+ Y = S ^ I1 : I0
+I0   Y I1 
+S
+
+ /  (ALU)
+ Y = F(A, B)
+A ALU Y
+B
+F
+
+ 4 --   -- 8
+       (, , :  ,  )
+
+ 
+
+ :     
+               
+ :        0  1
+
+
+
+D
+
+Q
+
+D
+
+
+Q
+
+ 4 --   -- 9
+       (, , :  ,  )
+
+ 
+    
+              (  1)
+       
+
+D
+ 
+
+
+Q 
+D Q
+
+ 4 --   -- 10
+       (, , :  ,  )
+
+ 
+             
+         ,   
+       
+ 
+ 4 --   -- 11
+       (, , :  ,  )
+
+§4.3    
+
+   
+  
+        CPU
+ ,  ALU, , , ...
+        RISC-V -
+    
+ 4 --   -- 12
+       (, , :  ,  )
+
+ 
+
+ 32 bit
+
+  4    
+
+ 4 --   -- 13
+       (, , :  ,  )
+
+  R
+       /       
+ 4 --   -- 14
+       (, , :  ,  )
+
+ /
+          
+12 bit
+   ALU,     ( )
+ :   ,   
+ :     
+ 4 --   -- 15
+       (, , :  ,  )
+
+ 
+      
+   ALU,     Zero
+   
+         1  (
+)      PC
+ 4 --   -- 16
+       (, , :  ,  )
+
+ 
+ 
+
+    bit 
+ 4 --   -- 17
+       (, , :  ,  )
+
+  
+            
+             
+ '        
+             
+ 4 --   -- 18
+       (, , :  ,  )
+
+    R//
+ 4 --   -- 19
+       (, , :  ,  )
+
+   
+ 4 --   -- 20
+       (, , :  ,  )
+
+§4.4    
+
+ ALU
+
+  ALU  
+ /:  = add  :  = subtract    R:  F    
+ (opcode)
+
+  ALU 0000 0001 0010 0110
+
+ AND OR add
+subtract
+
+ 4 --   -- 21
+       (, , :  ,  )
+
+ ALU
+         2 bit   ALUOp
+          ALU
+ 4 --   -- 22
+       (, , :  ,  )
+
+   
+       
+ 4 --   -- 23
+       (, , :  ,  )
+
+    
+     opcode  :
+ 4 --   -- 24
+       (, , :  ,  )
+
+ 8    
+      +   ALUOp
+     opcode
+ 4 --   -- 25
+       (, , :  ,  )
+
+   
+   bit  opcode (7   )    8  
+ 4 --   -- 26
+       (, , :  ,  )
+
+      
+ 4 --   -- 27
+       (, , :  ,  )
+
+  R
+ 4 --   -- 28
+       (, , :  ,  )
+
+ load
+ 4 --   -- 29
+       (, , :  ,  )
+
+ beq (Branch-on-Equal)
+ 4 --   -- 30
+       (, , :  ,  )
+
+ 
+        
+  :  load        ALU 
+    
+         
+    
+     () 
+     
+ 4 --   -- 31
+       (, , :  ,  )
+
+§4.5    
+
+   
+     (multicycle datapath)
+      CPU        
+
+ 4 --   -- 32
+       (, , :  ,  )
+
+   
+   (   )
+ 4 --   -- 33
+       (, , :  ,  )
+
+  
+     -   
+ 4 --   -- 34
+       (, , :  ,  )
+
+
+    
+ 4 --   -- 35
+       (, , :  ,  )
+
+§4.6    
+
+    (pipeline)
+   :   
+     
+   :
+  = 8/3.5 = 2.3
+  :
+  = 2n/(0.5n + 1.5)  4 =  
+ 4 --   -- 36
+       (, , :  ,  )
+
+ (pipeline) RISC-V
+  ,     
+1. IF:      2. ID:    
+  3. EX:   ()  
+ 4. MEM:    5. WB:     
+
+ 4 --   -- 37
+       (, , :  ,  )
+
+  
+
+       
+ 100 ps  /   200 ps    
+         
+
+
+
+  
+
+
+
+
+
+ ALU
+
+ 
+
+
+
+
+
+ 
+
+lw sw  R beq
+
+200 ps 200 ps 200 ps 200 ps
+
+100 ps 100 ps 100 ps 100 ps
+
+200 ps 200 ps 200 ps 200 ps
+
+200 ps 200 ps
+
+100 ps 100 ps
+
+800 ps 700 ps 600 ps 500 ps
+
+ 4 --   -- 38
+       (, , :  ,  )
+
+  
+  (Tc = 800 ps)
+  (Tc = 200 ps)
+ 4 --   -- 39
+       (, , :  ,  )
+
+     
+      
+        X µ µ =
+X µ  / 
+    ,  
+        
+      (    )
+ 4 --   -- 40
+       (, , :  ,  )
+
+   ISA
+     (ISA)  RISC-V      
+      32 bit
+          
+ . x86:  1  17 byte
+    
+           
+  /
+        ,       
+ 4 --   -- 41
+       (, , :  ,  )
+
+
+              
+  
+       
+  
+          / 
+  
+         
+ 4 --   -- 42
+       (, , :  ,  )
+
+ 
+           RISC-V   
+  /   
+          
+    «»  
+ ' ,          /
+     /
+ 4 --   -- 43
+       (, , :  ,  )
+
+ 
+            
+ add x1, x2, x3 sub x4, x1, x5
+ 4 --   -- 44
+       (, , :  ,  )
+
+ (forwarding)   (bypassing)        
+ 
+              
+ 4 --   -- 45
+       (, , :  ,  )
+
+  /
+       
+            
+        !
+ 4 --   -- 46
+       (, , :  ,  )
+
+     
+
+              load   
+  C  a = b + e; c = b + f;
+
+
+
+
+lw
+
+x1, 0(x0)
+
+lw
+
+x2, 8(x0)
+
+add
+
+x3, x1, x2
+
+sw
+
+x3, 24(x0)
+
+lw
+
+x4, 16(x0)
+
+add
+
+x5, x1, x4
+
+sw
+
+x5, 32(x0)
+
+13 
+
+lw
+
+x1, 0(x0)
+
+lw
+
+x2, 8(x0)
+
+lw
+
+x4, 16(x0)
+
+add
+
+x3, x1, x2
+
+sw
+
+x3, 24(x0)
+
+add
+
+x5, x1, x4
+
+sw
+
+x5, 32(x0)
+
+11 
+
+ 4 --   -- 47
+       (, , :  ,  )
+
+ 
+      
+           
+        
+     ID  
+   RISC-V
+             
+        ID
+ 4 --   -- 48
+       (, , :  ,  )
+
+  
+        ,      
+ 4 --   -- 49
+       (, , :  ,  )
+
+ 
+             
+       
+     
+       
+   RISC-V
+         
+      ,  
+ 4 --   -- 50
+       (, , :  ,  )
+
+  ( / )
+  -  
+  -  
+ 4 --   -- 51
+       (, , :  ,  )
+
+   
+   
+         :     if
+                
+   
+        
+ ..     -  
+         
+   :     ,   
+ 4 --   -- 52
+       (, , :  ,  )
+
+  
+  
+           
+              
+   
+ , , 
+            
+ 4 --   -- 53
+       (, , :  ,  )
+
+§4.7       
+
+   RISC-V  
+
+MEM
+
+   
+
+ 
+
+WB
+
+ 
+
+  
+
+
+
+ 4 --   -- 54
+       (, , :  ,  )
+
+ 
+     
+        
+ 4 --   -- 55
+       (, , :  ,  )
+
+  
+           
+      
+           
+     
+ .     
+       
+            /
+ 4 --   -- 56
+       (, , :  ,  )
+
+IF  , , ...
+ 4 --   -- 57
+       (, , :  ,  )
+
+ID  , , ...
+ 4 --   -- 58
+       (, , :  ,  )
+
+EX  
+ 4 --   -- 59
+       (, , :  ,  )
+
+MEM  
+ 4 --   -- 60
+       (, , :  ,  )
+
+WB  
+ 
+
+ 4 --   -- 61
+       (, , :  ,  )
+
+    
+ 4 --   -- 62
+       (, , :  ,  )
+
+EX  
+ 4 --   -- 63
+       (, , :  ,  )
+
+MEM  
+ 4 --   -- 64
+       (, , :  ,  )
+
+WB  
+ 4 --   -- 65
+       (, , :  ,  )
+
+             
+ 4 --   -- 66
+       (, , :  ,  )
+
+       
+ 4 --   -- 67
+       (, , :  ,  )
+
+    
+        
+ 4 --   -- 68
+       (, , :  ,  )
+
+   ()
+ 4 --   -- 69
+       (, , :  ,  )
+
+  
+       
+     
+ 4 --   -- 70
+       (, , :  ,  )
+
+  
+ 4 --   -- 71
+       (, , :  ,  )
+
+§4.8  :    
+
+     ALU
+      :
+sub x2, x1,x3 and x12,x2,x5 or x13,x6,x2 add x14,x2,x2 sw x15,100(x2)
+        
+         ;
+ 4 --   -- 72
+       (, , :  ,  )
+
+  
+ 4 --   -- 73
+       (, , :  ,  )
+
+    
+
+        
+
+ .. ID/EX.RegisterRs1 =           ID/EX
+
+       ALU   EX   
+
+ ID/EX.RegisterRs1, ID/EX.RegisterRs2
+
+    
+1. EX/MEM.RegisterRd = ID/EX.RegisterRs1 1. EX/MEM.RegisterRd = ID/EX.RegisterRs2
+
+  . . EX/MEM
+
+2. MEM/WB.RegisterRd = ID/EX.RegisterRs1 2. MEM/WB.RegisterRd = ID/EX.RegisterRs2
+
+  . . MEM/WB
+
+ 4 --   -- 74
+       (, , :  ,  )
+
+      ,       
+    !
+ EX/MEM.RegWrite, MEM/WB.RegWrite
+     Rd '      x0
+ EX/MEM.RegisterRd  0, MEM/WB.RegisterRd  0
+ 4 --   -- 75
+       (, , :  ,  )
+
+ 
+ 4 --   -- 76
+       (, , :  ,  )
+
+ 
+
+  ForwardA = 00
+ForwardA = 10
+ForwardA = 01
+
+ 
+
+ID/EX EX/MEM MEM/WB
+
+    ALU     .
+    ALU       ALU.
+    ALU            ALU.
+
+ForwardB = 00 ForwardB = 10 ForwardB = 01
+
+ID/EX EX/MEM MEM/WB
+
+    ALU     .
+    ALU       ALU.
+    ALU            ALU.
+
+ 4 --   -- 77
+       (, , :  ,  )
+
+  
+   :
+add x1,x1,x2 add x1,x1,x3 add x1,x1,x4
+     
+      
+      MEM
+         EX
+ 4 --   -- 78
+       (, , :  ,  )
+
+  
+  MEM
+ if (MEM/WB.RegWrite and (MEM/WB.RegisterRd  0) and not(EX/MEM.RegWrite and (EX/MEM.RegisterRd  0) and (EX/MEM.RegisterRd  ID/EX.RegisterRs1)) and (MEM/WB.RegisterRd = ID/EX.RegisterRs1)) ForwardA = 01
+ if (MEM/WB.RegWrite and (MEM/WB.RegisterRd  0) and not(EX/MEM.RegWrite and (EX/MEM.RegisterRd  0) and (EX/MEM.RegisterRd  ID/EX.RegisterRs2)) and (MEM/WB.RegisterRd = ID/EX.RegisterRs2)) ForwardB = 01
+ 4 --   -- 79
+       (, , :  ,  )
+
+   
+ 4 --   -- 80
+       (, , :  ,  )
+
+   - (load-use hazard)
+        ID
+       ALU   ID   
+ IF/ID.RegisterRs1, IF/ID.RegisterRs2
+  - 
+ ID/EX.MemRead  ((ID/EX.RegisterRd = IF/ID.RegisterRs1)  (ID/EX.RegisterRd = IF/ID.RegisterRs2))
+   :    
+ 4 --   -- 81
+       (, , :  ,  )
+
+   
+       ID/EX   0
+   EX, MEM  WB   nop (no-operation - «»)
+     PC    IF/ID
+                1 ,   MEM
+     lw
+       EX
+ 4 --   -- 82
+       (, , :  ,  )
+
+  /
+  
+ 4 --   -- 83
+       (, , :  ,  )
+
+    
+ 4 --   -- 84
+       (, , :  ,  )
+
+  
+  
+     
+        
+              
+      
+ 4 --   -- 85
+       (, , :  ,  )
+
+§4.9  
+
+ 
+         MEM
+ (flush)    (      0)
+PC  4 --   -- 86
+       (, , :  ,  )
+
+    
+           ID
+      
+ :   (branch taken)
+36: sub x10, x4, x8 40: beq x1, x3, 16 //     PC 
+//  40+16*2=72 44: and x12, x2, x5 48: orr x13, x2, x6 52: add x14, x4, x2 56: sub x15, x6, x7
+... 72: lw x4, 50(x7)
+ 4 --   -- 87
+       (, , :  ,  )
+
+:  
+ 4 --   -- 88
+       (, , :  ,  )
+
+:  
+ 4 --   -- 89
+       (, , :  ,  )
+
+   
+     2  3   ALU    
+
+add x1, x2, x3 IF ID EX MEM WB
+
+add x4, x5, x6
+
+IF
+
+ID
+
+EX MEM WB
+
+...
+
+IF
+
+ID
+
+EX MEM WB
+
+beq x1, x4, target
+
+IF
+
+ID
+
+EX MEM WB
+
+    
+
+ 4 --   -- 90
+       (, , :  ,  )
+
+   
+       ALU   2       
+    
+
+lw x1, addr
+
+IF
+
+ID
+
+EX MEM WB
+
+add x4, $x5, $x6
+
+IF
+
+ID
+
+EX MEM WB
+
+beq 
+
+IF
+
+ID
+
+beq x1, x4, target
+
+ID
+
+EX MEM WB
+
+ 4 --   -- 91
+       (, , :  ,  )
+
+   
+            
+    
+
+lw x1, addr
+
+IF
+
+ID
+
+EX MEM WB
+
+beq 
+
+IF
+
+ID
+
+beq 
+
+ID
+
+beq x1, x0, target
+
+ID
+
+EX MEM WB
+
+ 4 --   -- 92
+       (, , :  ,  )
+
+  
+     ,      
+   
+     (branch prediction buffer)     (branch history table)
+        
+    (     )
+     
+    ,               
+         :     
+  
+ 4 --   -- 93
+       (, , :  ,  )
+
+  1 bit: 
+         
+outer: ... ...
+inner: ... ... beq ..., ..., inner ... beq ..., ..., outer
+   ( )      
+ ,   (  )         
+ 4 --   -- 94
+       (, , :  ,  )
+
+  2 bit
+          
+ 4 --   -- 95
+       (, , :  ,  )
+
+     
+      ,        
+        
+    
+             
+   
+          ,       
+ 4 --   -- 96
+       (, , :  ,  )
+
+

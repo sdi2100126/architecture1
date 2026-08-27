@@ -1,0 +1,149 @@
+  2026 --   
+    
+
+.              16  2026.          ,   ()    .         ,      ,  .
+1.  / 
+     (   )      .     ,     .
+
+1.1 --     (pipeline)
+
+  RISC-V    (pipeline) 5 -
+              nsec.
+    :
+
+  
+0.25 GHz 0.5 GHz 0.5 GHz 2.0 GHz 4.0 GHz
+
+  
+1000 1000 3000 1000 1000
+
+ 
+4016 nsec 2008 nsec 6008 nsec 502 nsec 251 nsec
+
+1
+
+1.2 --  lw   
+   RISC-V   32   load word (lw)           .
+
+1.3 --    (IEEE 754)
+  RISC-V         (single precision)     IEEE 754.     (fraction)    ,          512.
+
+1.4 --    
+
+        .
+    :
+
+ 
+187654 201987 123456 300123
+
+  ( )
+2DD06 31503 1E240 4945B
+
+2
+
+2.   (multiple choice)
+(    ,          .     .)
+
+2.1 --    SPEC (SPEC ratios)
+
+    1, 2, 3 (    SPEC)     5 sec, 2 sec  6 sec .          (reference)  20 sec, 4 sec  18 sec .          SPEC (SPEC ratios)    . ,       (    );
+
+() 3.00 
+
+() 2.88 
+
+() 2.77 
+
+() 3.52 
+
+() 
+
+2.2 --   
+
+   RISC-V  32 bit       ( ).   ( )     x8 (s0)    ;
+
+     :
+
+· 0xFFF00293 -- 0x01029313 -- 0x0102D393 -- 0x0063C433 · 0xFFF00293 -- 0x01029313 -- 0x0102D393 -- 0x0063F433
+
+() 4
+
+() -1
+
+() 0
+
+() -3
+
+() 
+
+2.3 -- IEEE 754:    
+
+             IEEE 754.    (single precision)    
+          ;
+
+() 2 +23
+
+() 2 +127-23
+
+() 2 23-
+
+() 2 
+
+() 
+
+  64-bit:
+
+() 2 +52
+
+() 2 +1023-52
+
+() 2 52-
+
+() 2 
+
+() 
+
+3
+
+2.4 -- :   
+
+  RISC-V      .    .                         .               .            .        15%           , 25%           ,  10%           90%.                .              (   );
+
+() 1.96 
+
+() 4.15 
+
+() 1.66 
+
+() 1.71 
+
+() 
+
+4
+
+3. 
+3.1 -- Single-cycle vs multi-cycle datapath
+
+  RISC-V        (single cycle datapath).    add, sub, and, or, slt, addi, lw, sw, beq.        :
+
+ 
+   ()  () ALU   ()   () 
+
+ 
+250 ps 120 ps 100 ps 180 ps 250 ps 220 ps 30 ps
+
+      .
+()          ()          ;
+()      ,            (multiple cycle datapath).      30%  lw, 10%  sw, 10%  beq  50% /,                .
+
+5
+
+3.2 -- :   (Designs A/B/C)
+  RISC-V      (pipeline)  ,         ALU.
+· Design A:               (stalls),       (stall on branch).         35 watt.
+· Design B:           (forwarding)     ,            (always branch taken).      40 watt.
+· Design C:                 .       45 watt.
+    18%           .  Design B       50%    ,   Design C  95% .      Design A    25%     ,   Design B  Design C   5%    .       Design B  2%    Design A,   Design C  6%    Design A. :         Designs A, B, C       .
+6
+
+

@@ -1,0 +1,1621 @@
+   
+    
+
+
+RISC-V
+
+ 2
+:    
+
+          (, , :  ,  )
+
+§2.1 
+
+ 
+            
+
+     
+        
+  
+        
+ 2 -- :     -- 2
+       (, , :  ,  )
+
+« »
+ "The stored program concept"
+                 
+      (stored program computer)
+ 2 -- :     -- 3
+       (, , :  ,  )
+
+    RISC-V
+           Berkeley   
+  (ISA)          RISC-V
+Foundation (riscv.org)     
+  (ISA)
+      RISC-V  
+             
+      ,  /,   , , ..
+ 2 -- :     -- 4
+       (, , :  ,  )
+
+§2.2     
+
+  ()
+   ,  
+           
+add a, b, c //    b  c   a
+     ()    
+   1:     
+             
+
+ 2 -- :     -- 5
+       (, , :  ,  )
+
+  
+
+  C:
+
+f = (g + h) - (i + j);
+   RISC-V:
+
+add t0, g, h add t1, i, j sub f, t0, t1
+
+//    t0   g + h //    t1   i + j //  f   t0 - t1
+
+ 2 -- :     -- 6
+       (, , :  ,  )
+
+    (1)
+ 2 -- :     -- 7
+       (, , :  ,  )
+
+    (2)
+ 2 -- :     -- 8
+       (, , :  ,  )
+
+§2.3     
+
+ 
+      
+  RISC-V    32   32 bit
+          (doubleword):   64 bit
+ 32     64 bit:  x0  x31
+  (word):   32 bit
+   2:    
+ .  :  
+ 2 -- :     -- 9
+       (, , :  ,  )
+
+  RISC-V
+ x0:    0  x1:    x2:    x3:    x4:    x5 - x7, x28 - x31:     x8:    x9, x18 - x27:    x10 - x11: /   x12 - x17:  
+ 2 -- :     -- 10
+       (, , :  ,  )
+
+       C:
+f = (g + h) - (i + j);
+  f, ..., j  x19, x20, ..., x23
+   RISC-V: add x5, x20, x21 add x6, x22, x23 sub x19, x5, x6
+ 2 -- :     -- 11
+       (, , :  ,  )
+
+ 
+       
+ , ,  
+      ()
+                
+      byte
+      byte  8 bit
+   RISC-V   « » (little endian)
+      byte ()  .    (big endian): 
+    byte ()
+   RISC-V        
+     
+ 2 -- :     -- 12
+       (, , :  ,  )
+
+   
+                
+( - load)             ( - store)
+ 2 -- :     -- 13
+       (, , :  ,  )
+
+ byte  
+    32 bit   4 byte
+  byte    
+
+word 0 word 1
+
+0xbf 0x1a 0x0c 0xde 0xaa 0x57 0xc5 0x4b
+
+byte address 0 byte address 1 byte address 2 byte address 3 byte address 4 byte address 5 byte address 6 byte address 7
+
+ 2 -- :     -- 14
+       (, , :  ,  )
+
+
+
+  (aligned)    (unaligned) 
+
+    
+
+
+byte address 0 byte address 1 byte address 2 byte address 3 byte address 4 byte address 5 byte address 6 byte address 7
+
+ 2 -- :     -- 15
+       (, , :  ,  )
+
+"Endianess" - big vs. little
+
+    byte  
+
+ big endian
+
+0x33 b3
+
+0x33221100 0x22 0x11 b2 b1
+
+0x00 b0
+
+ little endian
+
+b3 0x33 b2 0x22 b1 0x11 b0 0x00
+
+byte address K (word address) byte address K+1
+byte address K+2
+byte address K+3
+
+0x00 b0 0x11 b1 0x22 b2 0x33 b3
+
+ 2 -- :     -- 16
+       (, , :  ,  )
+
+    
+
+  C:
+
+A[12] = h + A[8];
+
+  h  x21,     A  x22
+
+   RISC-V:
+
+    8    32
+
+ 4 byte  
+
+lw
+
+x9, 32(x22)
+
+add
+
+x9, x21, x9
+
+sw
+
+x9, 48(x22)
+
+ 2 -- :     -- 17
+       (, , :  ,  )
+
+  ;
+           
+    ()           
+     
+              
+        
+        !
+ 2 -- :     -- 18
+       (, , :  ,  )
+
+ 
+         addi x22, x22, 4
+     () 
+              
+
+ 2 -- :     -- 19
+       (, , :  ,  )
+
+§2.4    
+
+    
+      n bit
+x  xn12n1  xn2 2n2    x121  x0 20
+  :  0  +2n - 1  
+ 0000 0000 ... 0000 10112 = 0 + ... + 1×23 + 0×22 +1×21 +1×20 = 0 + ... + 8 + 0 + 2 + 1 = 1110
+  32 bit: 0  +4 294 967 295   64 bit: 0  +18 446 774 073 709 551 615
+ 2 -- :     -- 20
+       (, , :  ,  )
+
+       2
+      n bit
+x  xn12n1  xn2 2n2    x121  x0 20
+  :  -2n - 1  +2n - 1 - 1  
+ 1111 1111 ... 1111 11002 = -1×231 + 1×230 + ... + 1×22 +0×21 +0×20 = -2 147 483 648 + 2 147 483 644 = -410
+  32 bit: -2 147 483 648  +2 147 483 647   64 bit: -9 223 372 036 854 775 808
+ 9 223 372 036 854 775 807
+ 2 -- :     -- 21
+       (, , :  ,  )
+
+       2
+  bit 31   bit 
+ 1     0    
+    -(-2n - 1)        
+            2    
+ 0: 0000 0000 ... 0000  -1: 1111 1111 ... 1111    : 1000 0000 ... 0000    : 0111 1111 ... 1111
+ 2 -- :     -- 22
+       (, , :  ,  )
+
+ 
+   bit    1
+   1  0, 0  1
+x  x  1111...1112  1 x 1 x
+ :     +2
+ +2 = 0000 0000 ... 0010two  -2 = 1111 1111 ... 1101two + 1
+= 1111 1111 ... 1110two
+ 2 -- :     -- 23
+       (, , :  ,  )
+
+ 
+       bit
+    
+   bit   
+ .   :   
+ : 8 bit  16 bit
+ +2: 0000 0010 => 0000 0000 0000 0010  -2: 1111 1110 => 1111 1111 1111 1110
+     RISC-V
+ lb:  byte     lbu:  byte   
+ 2 -- :     -- 24
+       (, , :  ,  )
+
+, , , , 
+  (register) -  32 bit (1 )  
+  (memory) -  32 bit (1 )      4
+  ( - pointer) -      (  4  ,   1  byte,   2  )
+  (instruction) - 32 bit ,       (RARS -    0x00400000)
+  (data) - 32 bit  , 8 bit  byte,       (RARS -    0x10010000)
+ 2 -- :     -- 25
+       (, , :  ,  )
+
+, , ,
+
+, 
+
+ add s2, s1, s0
+CPU
+
+Address 0 4 8 ... ...
+
+Memory
+
+s1=24
+
+s0=9
+
++
+
+s2=33 pc=pc+4
+
+ 2 -- :     -- 26
+       (, , :  ,  )
+
+, , , , 
+
+ sub s2, s1, s0
+CPU s1=24
+
+Address 0 4 8 ... ...
+
+s0=9
+
+-
+
+s2=15 pc=pc+4
+
+ 2 -- :     -- 27
+       (, , :  ,  )
+
+, , ,
+
+, 
+
+ addi s2, s1, -5
+CPU
+
+Address 0 4 8 ... ...
+
+Memory
+
+s1=24
+
+-5
+
++
+
+s2=19 pc=pc+4
+
+ 2 -- :     -- 28
+       (, , :  ,  )
+
+, , ,
+
+, 
+
+ lw s2, 24(s1)
+CPU
+
+Address 0 4 8 ... ...
+
+Memory
+
+s1=1500
+
+1524
+
+35 000
+
+24 +
+
+s2=35000
+
+pc=pc+4
+
+ 2 -- :     -- 29
+       (, , :  ,  )
+
+, , ,
+
+, 
+
+ sw s2, 48(s1)
+CPU
+
+Address 0 4 8 ... ...
+
+Memory
+
+s1=1500
+
+48
+
++
+
+s2=45000 pc=pc+4
+
+1548 store data
+
+45000
+
+ 2 -- :     -- 30
+       (, , :  ,  )
+
+ (  + )
+
+pc (program counter)
+
+Address 0x00400000 0x00400004 0x00400008 0x0040000c
+... ...
+
+Text (Code) Segment
+
+Address 0x10010000 0x10010004 0x10010008 0x1001000c
+... load and store addresses ...
+.. lw s2, 24(s1)
+
+Data Segment
+
+ 2 -- :     -- 31
+       (, , :  ,  )
+
+, , , , 
+ 2 -- :     -- 32
+       (, , :  ,  )
+
+, , , , 
+ 2 -- :     -- 33
+       (, , :  ,  )
+
+§2.5    
+
+ 
+      
+   
+   RISC-V
+     32 bit        
+ (operation codes),  , ...  !
+ 2 -- :     -- 34
+       (, , :  ,  )
+
+ 
+   16
+    bit  4 bit   
+0 0000 4 0100 8 1000 c 1100 1 0001 5 0101 9 1001 d 1101 2 0010 6 0110 a 1010 e 1110 3 0011 7 0111 b 1011 f 1111
+ : eca8 6420
+ 1110 1100 1010 1000 0110 0100 0010 0000
+ 2 -- :     -- 35
+       (, , :  ,  )
+
+  R  RISC-V
+
+funct7
+
+rs2
+
+rs1 funct3 rd
+
+opcode
+
+7 bit
+
+5 bit
+
+5 bit
+
+3 bit
+
+5 bit
+
+7 bit
+
+  
+ opcode:    rd:      funct3:   3 bit ( . )  rs1:         rs2:         funct7:   7 bit ( . )
+
+ 2 -- :     -- 36
+       (, , :  ,  )
+
+     R
+
+funct7
+
+rs2
+
+rs1 funct3 rd
+
+opcode
+
+7 bit
+
+5 bit
+
+5 bit
+
+3 bit
+
+5 bit
+
+7 bit
+
+add x9,x20,x21
+
+0
+
+21
+
+20
+
+0
+
+9
+
+51
+
+0000000 10101 10100 000 01001 0110011
+
+0000 0001 0101 1010 0000 0100 1011 0011two = 015A04B316
+
+ 2 -- :     -- 37
+       (, , :  ,  )
+
+  I  RISC-V
+
+
+12 bit
+
+rs1 funct3 rd
+
+5 bit
+
+3 bit
+
+5 bit
+
+opcode
+7 bit
+
+      
+ rs1:          
+ immediate ():  ,        
+      2,   
+   3:      
+        ,       32 bit
+            
+
+ 2 -- :     -- 38
+       (, , :  ,  )
+
+  S  RISC-V
+
+imm[11:5] rs2
+
+7 bit
+
+5 bit
+
+rs1 funct3 imm[4:0] opcode
+
+5 bit
+
+3 bit
+
+5 bit
+
+7 bit
+
+        
+ rs1:      
+ rs2:      
+ immediate ( ):       
+       rs1  rs2      
+
+ 2 -- :     -- 39
+       (, , :  ,  )
+
+   R, I, S
+ 2 -- :     -- 40
+       (, , :  ,  )
+
+  
+
+  
+
+      ,   
+        
+        
+ .. ,  , ...
+      ,         
+     (ISA)
+
+ 2 -- :     -- 41
+       (, , :  ,  )
+
+§2.6   ()
+
+  ()
+     bit
+         bit   
+ 2 -- :     -- 42
+       (, , :  ,  )
+
+ () 
+
+funct7
+7 bit
+
+immed
+5 bit
+
+rs1 funct3 rd
+
+5 bit
+
+3 bit
+
+5 bit
+
+opcode
+7 bit
+
+ immed:     
+ Shift left logical --   
+       (0) bit
+ slli  i bit     2i
+ Shift right logical --   
+       (0) bit  srli  i bit     2i ( 
+  )
+
+ 2 -- :     -- 43
+       (, , :  ,  )
+
+ AND
+      bit   
+   bit,      0
+and x9,x10,x11
+x10 00000000 00000000 00001101 11000000 x11 00000000 00000000 00111100 00000000 x9 00000000 00000000 00001100 00000000
+ 2 -- :     -- 44
+       (, , :  ,  )
+
+ OR
+     bit   
+   bit   1,    
+or x9,x10,x11
+x10 00000000 00000000 00001101 11000000 x11 00000000 00000000 00111100 00000000 x9 00000000 00000000 00111101 11000000
+ 2 -- :     -- 45
+       (, , :  ,  )
+
+ XOR
+  () 
+   bit   1,    
+xor x9,x10,x12 //  NOT
+x10 00000000 00000000 00001101 11000000 x12 11111111 11111111 11111111 11111111 x9 11111111 11111111 11110010 00111111
+ 2 -- :     -- 46
+       (, , :  ,  )
+
+§2.7   
+
+    
+     ,        
+ ,    () 
+ beq rs1, rs2, L1
+  (rs1 == rs2),       L1
+ bne rs1, rs2, L1
+  (rs1 != rs2),       L1
+ 2 -- :     -- 47
+       (, , :  ,  )
+
+  If
+
+  C:
+
+if (i==j) f = g+h; else f = g-h;
+
+  f, g, ...  x19, x20, ...
+   RISC-V:
+
+Else: Exit:
+
+bne add beq sub ...
+
+x22, x23, Else x19, x20, x21 x0,x0,Exit //  x19, x20, x21
+    
+
+
+
+ 2 -- :     -- 48
+       (, , :  ,  )
+
+   
+  C:
+while (save[i] == k) i += 1;
+  i  x22,  k  x24,     save  x25
+   RISC-V:
+Loop: slli x10, x22, 2 add x10, x10, x25 lw x9, 0(x10) bne x9, x24, Exit addi x22, x22, 1 beq x0, x0, Loop
+Exit: ...
+ 2 -- :     -- 49
+       (, , :  ,  )
+
+ 
+    (basic block)    
+   (    )     ( 
+  )
+          
+           
+ 2 -- :     -- 50
+       (, , :  ,  )
+
+     
+ blt rs1, rs2, L1
+  (rs1 < rs2),       L1
+ bge rs1, rs2, L1
+  (rs1 >= rs2),       L1
+ 
+ if (a > b) a += 1;   a  x22,  b  x23
+bge x23, x22, Exit //   b >= a addi x22, x22, 1 Exit:
+ 2 -- :     -- 51
+       (, , :  ,  )
+
+    () 
+   : blt, bge     : bltu,
+bgeu  
+ x22 = 1111 1111 1111 1111 1111 1111 1111 1111  x23 = 0000 0000 0000 0000 0000 0000 0000 0001  x22 < x23 //  
+ -1 < +1
+ x22 > x23 //  
+ +4 294 967 295 > +1
+ 2 -- :     -- 52
+       (, , :  ,  )
+
+§2.8      
+
+ 
+   
+1.      x10  x17
+2.      3.    
+    4.      5.      
+         6.     (  x1)
+ 2 -- :     -- 53
+       (, , :  ,  )
+
+  
+  : Jump and link --    jal x1, ProcedureLabel
+  x1            (      x0    
+    -   goto  C)
+   : jump and link register jalr x0, 0(x1)
+   jal,     0 +     x1
+   x0  rd ( x0    )        
+ 
+ ..   case/switch
+ 2 -- :     -- 54
+       (, , :  ,  )
+
+    - (leaf procedure)
+  C:
+int leaf_example (int g,int h,int i,int j) {
+int f; f = (g + h) - (i + j); return f; }    g, ..., j  x10, ..., x13   f  x20      x5, x6   x5, x6, x20     
+ 2 -- :     -- 55
+       (, , :  ,  )
+
+    - (leaf procedure)
+
+  RISC-V:
+
+leaf_example:
+
+addi sp,sp,-12
+
+//   x5, x6, x20  
+
+sw x5,8(sp)
+
+sw x6,4(sp)
+
+sw x20,0(sp)
+
+add x5,x10,x11 // x5 = g + h
+
+add x6,x12,x13 // x6 = i + j
+
+sub x20,x5,x6 addi x10,x20,0
+
+// f = x5 - x6 //   f   
+
+lw x20,0(sp) //   x5, x6, x20   
+
+lw x6,4(sp)
+
+lw x5,8(sp)
+
+addi sp,sp,12
+
+jalr x0,0(x1)
+
+//   
+
+ 2 -- :     -- 56
+       (, , :  ,  )
+
+   
+ 2 -- :     -- 57
+       (, , :  ,  )
+
+ 
+ x5 - x7, x28 - x31:  (temporary) 
+      
+ x8 - x9, x18 - x27:  
+  ,        
+ 2 -- :     -- 58
+       (, , :  ,  )
+
+    -
+      
+   ,        :
+            
+    
+        
+ 2 -- :     -- 59
+       (, , :  ,  )
+
+         (non-leaf procedure)
+  C: int fact (int n) { if (n < 1) return 1; else return n * fact(n - 1); }
+   n  x10     x10
+ 2 -- :     -- 60
+       (, , :  ,  )
+
+         (non-leaf procedure)
+
+  RISC-V:
+
+fact:
+
+addi sp,sp,-8
+
+      n  
+
+sw x1,4(sp)
+
+sw x10,0(sp)
+
+addi x5,x10,-1
+
+x5 = n - 1
+
+bgt x5,x0,L1
+
+ n >= 1,   L1
+
+addi x10,x0,1 addi sp,sp,8 jalr x0,0(x1) L1: addi x10,x10,-1 jal x1,fact addi x6,x10,0 lw x10,0(sp) lw x1,4(sp) addi sp,sp,8
+
+,       1    ,     
+ n=n-1   fact(n-1)     fact(n - 1)  x6    n            
+
+mul x10,x10,x6
+
+   n * fact(n-1)
+
+jalr x0,0(x1)
+
+
+
+ 2 -- :     -- 61
+       (, , :  ,  )
+
+  
+ :     : 
+
+ ..    C,     
+  x3 ( )                 
+  : 
+ .. malloc  C, new  Java
+ :  
+ 2 -- :     -- 62
+       (, , :  ,  )
+
+   
+        
+ ..    C
+   ( )
+           
+ 2 -- :     -- 63
+       (, , :  ,  )
+
+§2.9     
+
+ 
+     byte
+ ASCII: 128 
+ 95  , 33  
+ Latin-1: 256 
+ ASCII, +96  
+ Unicode:   32 bit
+   Java,    C++, ...
+    ,    UTF-8, UTF-16:   
+ 2 -- :     -- 64
+       (, , :  ,  )
+
+ byte//
+  / byte//  RISC-V
+  byte//:    32 bit  rd
+ lb rd, offset(rs1)  lh rd, offset(rs1)  lw rd, offset(rs1)
+  byte//  :    32 bit  rd
+ lbu rd, offset(rs1)  lhu rd, offset(rs1)  lwu rd, offset(rs1)
+  byte//:    8/16/32 bit
+ sb rs2, offset(rs1)  sh rs2, offset(rs1)  sw rs2, offset(rs1)
+ 2 -- :     -- 65
+       (, , :  ,  )
+
+    
+
+  C:
+
+        (null)
+
+void strcpy (char x[], char { size_t i;
+i = 0; while ((x[i]=y[i])!='\0')
+i += 1; }
+
+y[])
+
+ 2 -- :     -- 66
+       (, , :  ,  )
+
+    
+
+  RISC-V:
+strcpy: addi sp,sp,-4
+sw x19,0(sp) add x19,x0,x0 L1: add x5,x19,x10 lbu x6,0(x5) add x7,x19,x10 sb x6,0(x7) beq x6,x0,L2 addi x19,x19, 1 jal x0,L1 L2: lw x19,0(sp) addi sp,sp,4
+jalr x0,0(x1)
+
+//    
+// 1   //   x19 // i = 0 // x5 =   y[i] // x6 = y[i] // x7 =   x[i] // x[i] = y[i] //  y[i] == 0,   // i = i + 1 //     //   x19 //  1    
+//  //  
+
+ 2 -- :     -- 67
+       (, , :  ,  )
+
+§2.10  RISC-V      
+
+  32 bit
+      
+     12 bit
+     32 bit      lui rd, constant
+     20 bit  bit [31:12]  rd    bit [11:0]  rd   0
+lui x19, 976 // 0x003D0
+0000 0000 0011 1101 0000 0000 0000 0000
+addi x19,x19,1280 // 0x500
+0000 0000 0011 1101 0000 0101 0000 0000
+ 2 -- :     -- 68
+       (, , :  ,  )
+
+ 
+
+    
+
+    (opcode),  ,   
+
+          
+
+        
+
+   SB:
+
+imm[10:5] rs2
+
+rs1 funct3 imm [4:1]
+
+opcode
+
+imm[12]
+
+imm[11]
+
+        (PC-relative addressing)
+   = PC +  × 4
+
+ 2 -- :     -- 69
+       (, , :  ,  )
+
+  
+
+     jump and link (jal)     20 bit    
+   UJ:
+
+imm[20]
+
+imm[10:1]
+
+imm[19:12]
+
+rd
+
+opcode
+
+imm[11]
+
+5 bit
+
+7 bit
+
+          (PC-relative addressing)
+    = PC +  × 4
+   , ..    32 bit
+ lui:   [31:12]     jalr:    [11:0]    
+
+
+ 2 -- :     -- 70
+       (, , :  ,  )
+
+     RISC-V
+ 2 -- :     -- 71
+       (, , :  ,  )
+
+     RISC-V
+ 2 -- :     -- 72
+       (, , :  ,  )
+
+    branch (beq bne)
+   (assembly  )
+ ( - Loop   80000)
+ 2 -- :     -- 73
+       (, , :  ,  )
+
+  RISC-V ( ) (1)
+ 2 -- :     -- 74
+       (, , :  ,  )
+
+  RISC-V ( ) (2)
+ 2 -- :     -- 75
+       (, , :  ,  )
+
+  RISC-V ( ) (3)
+ 2 -- :     -- 76
+       (, , :  ,  )
+
+  RISC-V ( ) (4)
+ 2 -- :     -- 77
+       (, , :  ,  )
+
+  RISC-V (1)
+ 2 -- :     -- 78
+       (, , :  ,  )
+
+  RISC-V (2)
+ 2 -- :     -- 79
+       (, , :  ,  )
+
+  RISC-V (1)
+    RISC-V     ( ):
+0x0044a283
+    RISC-V ;
+   
+0000 0000 0100 0100 1010 0010 1000 0011
+  opcode (bit 6:0)   funct3 (bit 14:12)
+0000 0000 0100 0100 1010 0010 1000 0011
+ 2 -- :     -- 80
+       (, , :  ,  )
+
+  RISC-V (2)
+  opcode (bit 6:0)   funct3 (bit 14:12)
+0000 0000 0100 0100 1010 0010 1000 0011
+     RISC-V
+   lw (  ) -       .
+ 2 -- :     -- 81
+       (, , :  ,  )
+
+  RISC-V (3)
+   lw (  ) -       .
+
+0000 0000 0100 0100 1010 0010 1000 0011
+
+imm[11:0]
+
+rs1 funct3 rd
+
+opcode
+
+=4
+
+=x9
+
+=x5
+
+   : lw x5, 4(x9)
+
+ 2 -- :     -- 82
+       (, , :  ,  )
+
+§2.11   : 
+
+ (synchronization)
+   P1  P2       
+  P1 ,    P2     P1  P2  ,   
+ (data race)
+        
+     
+   -          
+     
+        
+ ..         
+ 2 -- :     -- 83
+       (, , :  ,  )
+
+  RISC-V
+  load reserved ( · :  ): lr.w rd,(rs1)
+        rs1   rd      
+  store conditional (  · :  ): sc.w rd,rs2,(rs1)
+    rs2      rs1            
+  lr.w
+    0  rd
+        
+      rd
+ 2 -- :     -- 84
+       (, , :  ,  )
+
+  RISC-V
+
+  1:   ( /  )
+
+again: lr.w x10,(x20)
+
+sc.w x11,x23,(x20) // X11 = 
+
+bne x11,x0,again //   
+
+//  
+
+addi x23,x10,0
+
+// X23 =   
+
+  2: 
+
+addi x12,x0,1
+
+//   
+
+again: lr.w x10,(x20)
+
+//  
+
+bne x10,x0,again //     0
+
+sc.w x11,x12,(x20) //   
+
+bne x11,x0,again //   
+
+ :
+
+sw x0,0(x20)
+
+//  
+
+ 2 -- :     -- 85
+       (, , :  ,  )
+
+§2.12    
+
+  
+     
+ 
+ 2 -- :     -- 86
+       (, , :  ,  )
+
+  
+   (  )       
+               
+ :      
+  :       :     
+       :   
+           :         :      
+ 2 -- :     -- 87
+       (, , :  ,  )
+
+  
+    
+1.     2.    (  ) 3.   :   
+ (     )
+          
+                 
+     
+ 2 -- :     -- 88
+       (, , :  ,  )
+
+ 
+ 2 -- :     -- 89
+       (, , :  ,  )
+
+ 
+ 2 -- :     -- 90
+       (, , :  ,  )
+
+ 
+ 2 -- :     -- 91
+       (, , :  ,  )
+
+  
+             
+1.          
+2.      3.         
+          
+4.      5.    (sp, fp, gp, ..) 6.    
+      x10, ...     main
+     ,         (exit)
+ 2 -- :     -- 92
+       (, , :  ,  )
+
+ 
+    /     
+            
+      ,             (  )
+        
+ 2 -- :     -- 93
+       (, , :  ,  )
+
+«» 
+ 
+:     , -   -
+ -    
+ 2 -- :     -- 94
+       (, , :  ,  )
+
+  Java
+  ,   ,     
+Java (JVM)
+
+   byte         
+  
+
+   byte
+
+ 2 -- :     -- 95
+       (, , :  ,  )
+
+§2.13     C     
+
+    C
+             (bubble sort)  C
+  swap (-)
+void swap(int v[], int k)
+{ int temp; temp = v[k]; v[k] = v[k+1]; v[k+1] = temp;
+}
+  v  x10,  k  x11,     x5
+ 2 -- :     -- 96
+       (, , :  ,  )
+
+  swap
+
+swap: slli add lw lw sw sw jalr
+
+x6,x11,2 x6,x10,x6 x5,0(x6) x7,4(x6) x7,0(x6) x5,4(x6) x0,0(x1)
+
+// reg x6 = k * 4 // reg x6 = v + (k * 4) // reg x5 (temp) = v[k] // reg x7 = v[k + 1] // v[k] = reg x7 // v[k+1] = reg x5 (temp) //    
+
+ 2 -- :     -- 97
+       (, , :  ,  )
+
+  sort  C
+     swap
+void sort (int v[], size_t n) {
+size_t i, j; for (i = 0; i < n; i += 1) {
+for (j = i - 1; j >= 0 && v[j] > v[j + 1]; j -= 1) {
+swap(v,j); } } }   v  x10,  n  x11,  i  x19,  j  x20
+ 2 -- :     -- 98
+       (, , :  ,  )
+
+  
+
+       :
+ for (i = 0; i <n; i += 1) {
+
+li x19,0
+
+//
+
+for1tst:
+
+bge x19,x11,exit1
+
+i = 0
+//  //  x19 
+
+ exit1 x11 (in)
+
+(   for)
+
+addi x19,x19,1 j for1tst
+exit1:
+
+// i += 1 //    //   
+
+ 2 -- :     -- 99
+       (, , :  ,  )
+
+  
+
+       :
+
+ for (j = i - 1; j >= 0 && v[j] > v[j + 1]; j - = 1) {
+
+addi x20,x19,-1 // j = i - 1
+
+for2tst:
+
+blt x20,x0,exit2 //   exit2  X20 < 0 (j < 0)
+
+slli x5,x20,2
+
+// reg x5 = j * 4
+
+add x5,x10,x5
+
+// reg x5 = v + (j * 4)
+
+lw x6,0(x5)
+
+// reg x6 = v[j]
+
+lw x7,4(x5)
+
+// reg x7 = v[j + 1]
+
+ble x6,x7,exit2 //   exit2  x6  x7
+
+mv x21, x10
+
+//   x10  x21
+
+mv x22, x11
+
+//   x11  x22
+
+mv x10, x21
+
+//     swap   v
+
+mv x11, x20
+
+//     swap   j
+
+jal x1,swap
+
+//   swap
+
+addi x20,x20,-1
+
+// j -= 1
+
+j for2tst
+
+//      
+
+exit2:
+
+ 2 -- :     -- 100
+       (, , :  ,  )
+
+  
+
+    
+addi sp,sp,-20 //      5  sw x1,16(sp) //   x1   sw x22,12(sp) //   x22   sw x21,8(sp) //   x21   sw x20,4(sp) //   x20   sw x19,0(sp) //   x19  
+
+   
+exit1: sw x19,0(sp) //   x19    sw x20,4(sp) //   x20    sw x21,8(sp) //   x21    sw x22,12(sp) //   x22    sw x1,16(sp) //   x1    addi sp,sp, 20 //     jalr x0,0(x1)
+
+
+
+ 2 -- :     -- 101
+       (, , :  ,  )
+
+    
+   gcc   Pentium 4  Linux
+ 2 -- :     -- 102
+       (, , :  ,  )
+
+       
+ 2 -- :     -- 103
+       (, , :  ,  )
+
+ 
+       CPI        
+        
+   Java    (JIT)             JVM
+   ,      C
+     «»,    !
+ 2 -- :     -- 104
+       (, , :  ,  )
+
+§2.14   ;
+
+  ;
+     
+        
+      
+        
+     
+ 2 -- :     -- 105
+       (, , :  ,  )
+
+:   
+
+clear1(int array[], int int i; for (i = 0; i < size; array[i] = 0;
+}
+
+size) { i += 1)
+
+li loop1:
+slli add
+sw addi blt
+loop1
+
+x5,0
+
+//
+
+x6,x5,2 // x7,x10,x6 //
+// x0,0(x7) // x5,x5,1 // x5,x11,loop1
+
+i = 0
+x6 = i * 4 x7 =   array[i] array[i] = 0 i = i + 1 //  (i<size) //  
+
+clear2(int *array, int size) { int *p; for (p = &array[0]; p < &array[size]; p = p + 1) *p = 0;
+}
+
+mv x5,x10
+
+//
+
+//
+
+slli x6,x11,2 //
+
+add x7,x10,x6 //
+
+//
+
+loop2:
+
+sw x0,0(x5) //
+
+addi x5,x5,4 //
+
+bltu x5,x7,loop2
+
+//
+
+//
+
+p =   array[0] x6 = size * 4 x7 =   array[size]
+Memory[p] = 0 p = p + 4
+ (p<&array[size])   loop2
+
+ 2 -- :     -- 106
+       (, , :  ,  )
+
+      
+  «  »:     
+    ,        
+       i  .     
+      ,         
+             
+   
+ 2 -- :     -- 107
+       (, , :  ,  )
+
+§2.16  :   MIPS
+
+  MIPS
+ MIPS:    RISC-V       
+  32 bit  32   ,   0
+    0  32          
+/
+         
+    
+  <, <=, >, >=  RISC-V: blt, bge, bltu, bgeu  MIPS: slt, sltu (set less than,  0  1)
+    beq, bne     
+ 2 -- :     -- 108
+       (, , :  ,  )
+
+ 
+ 2 -- :     -- 109
+       (, , :  ,  )
+
+§2.19  :  x86
+
+  x86  Intel
+      
+ 8080 (1974):  8 bit
+  ,  3  -
+ 8086 (1978):   8080  16 bit
+    (Complex Instruction Set, CISC)
+ 8087 (1980):   
+       
+ 80286 (1982):   24 bit, MMU
+     
+ 80386 (1985):   32 bit ( IA-32)
+          ,  
+ 2 -- :     -- 110
+       (, , :  ,  )
+
+  x86  Intel
+  ...
+ i486 (1989):  ,    , FPU
+   : AMD, Cyrix, ...
+ Pentium (1993): ,      64 bit
+      MMX (Multi-Media eXtension)
+    FDIV
+ Pentium Pro (1995), Pentium II (1997)
+   ( : Colwell, The Pentium Chronicles)
+ Pentium III (1999)
+   SSE (Streaming SIMD Extensions)   
+ Pentium 4 (2001)
+      SSE2
+ 2 -- :     -- 111
+       (, , :  ,  )
+
+  x86  Intel
+   ...
+ AMD64 (2003):     64 bit  EM64T - Extended Memory 64 Technology (2004)
+  Intel   AMD64 ( )    SSE3
+ Intel Core (2006)
+   SSE4,    
+ AMD64 (  2007):  SSE5
+  Intel  ,  ' ...
+    (Advanced Vector Extension -  2008)
+   SSE,  
+   Intel        ,      !
+      
+ 2 -- :     -- 112
+       (, , :  ,  )
+
+   x86
+ 2 -- :     -- 113
+       (, , :  ,  )
+
+    x86
+
+    
+
+  /     
+
+       
+
+   
+      
+  =  +    =  + 2 × /
+( = 0, 1, 2,  3)   =  + 2 × / + 
+
+ 2 -- :     -- 114
+       (, , :  ,  )
+
+   x86
+   
+   byte    
+   byte   /
+  , , , ..
+ 2 -- :     -- 115
+       (, , :  ,  )
+
+  IA-32
+       
+         
+  : 1-1   : 1-
+      RISC     ,    
+ 
+      RISC
+      
+ 2 -- :     -- 116
+       (, , :  ,  )
+
+§2.20      RISC-V
+
+   RISC-V
+     (RV32I)
+      :
+  64 bit: RV64I
+     64 bit,  /   64 bit
+ 2 -- :     -- 117
+       (, , :  ,  )
+
+  
+  (   ) - 51 
+ M: ,       - 13 
+ A:  ()   - 22 
+ F:       - 30 
+ D:       - 32 
+ C:  (compressed)  - 36 
+  16 bit     
+ 2 -- :     -- 118
+       (, , :  ,  )
+
+§2.22   
+
+
+      
+             
+
+      ,    
+           
+   :    
+         
+      ,  
+ 2 -- :     -- 119
+       (, , :  ,  )
+
+
+        
+    
+   x86
+ 2 -- :     -- 120
+       (, , :  ,  )
+
+
+        
+   4,   1!
+              
+ ..       
+            
+ 2 -- :     -- 121
+       (, , :  ,  )
+
+§2.23  
+
+ 
+  
+1.      2.     3.      
+     () 
+  /
+ , , 
+  RISC-V:      (ISA)  RISC
+ . x86
+ 2 -- :     -- 122
+       (, , :  ,  )
+
+

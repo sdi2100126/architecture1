@@ -1,0 +1,475 @@
+  (stack)  RISC-V
+(  )
+        fact      (  2),               .
+              .
+factorial (    ) -- 1
+
+   - C
+int fact (int n) {
+if (n < 1) return 1; else return n * fact(n - 1); }   n  x10 (=a0)      x10 (=a0)      (return address)   x1 (=ra)    - sp (stack pointer - x2)  Program counter (pc)
+factorial (    ) -- 2
+
+   - RISC-V
+(     -  )
+
+ 1500  1504  5000
+ 5036  5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+n=4 (x10=4)  fact   main
+ fact   fact
+factorial (    ) -- 3
+
+ (0)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=1500
+
+x10=4
+
+x1=1504
+
+
+
+
+
+sp
+
+ 
+factorial (    ) -- 4
+
+ (1)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5008
+
+x10=4
+
+x1=1504
+
+ 
+
+1504
+
+4
+
+sp
+
+ 
+factorial (    ) -- 5
+
+ (2)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5036
+
+x10=3
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+sp
+
+ 
+factorial (    ) -- 6
+
+ (3)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5008
+
+x10=3
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+5040
+
+3
+
+sp
+
+ 
+factorial (    ) -- 7
+
+ (4)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5036
+
+x10=2
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+5040
+
+3
+
+sp
+
+ 
+factorial (    ) -- 8
+
+ (5)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5008
+
+x10=2
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+5040
+
+3
+
+5040
+
+2
+
+sp
+
+ 
+factorial (    ) -- 9
+
+ (6)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5036
+
+x10=1
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+5040
+
+3
+
+5040
+
+2
+
+sp
+
+ 
+factorial (    ) -- 10
+
+ (7)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+pc=5008
+
+x10=1
+
+x1=5040
+
+ 
+
+1504
+
+4
+
+5040
+
+3
+
+5040
+
+2
+
+5040
+
+1
+
+sp
+
+ 
+factorial (    ) -- 11
+
+ (8)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5024
+
+1504 4
+5040 3
+5040 2
+
+x1=5040 x10=1 x6=?
+sp
+
+ 
+factorial (    ) -- 12
+
+ (9)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5028
+
+1504 4
+5040 3
+5040 2
+
+x1=5040 x10=1 x6=?
+sp
+
+ 
+factorial (    ) -- 13
+
+ (10)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5044
+
+1504 4
+5040 3
+5040 2
+
+x1=5040 x10=2 x6=1
+sp
+
+ 
+factorial (    ) -- 14
+
+ (11)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5052
+
+1504 4
+5040 3
+
+x1=5040 x10=2 x6=1
+sp
+
+ 
+factorial (    ) -- 15
+
+ (12)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5056
+
+1504 4
+5040 3
+
+x1=5040 x10=2*1 x6=1
+sp
+
+ 
+factorial (    ) -- 16
+
+ (13)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5044
+
+1504 4
+5040 3
+
+x1=5040 x10=3 x6=2
+sp
+
+ 
+factorial (    ) -- 17
+
+ (14)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5052
+
+1504 4
+
+x1=5040 x10=3 x6=2
+sp
+
+ 
+factorial (    ) -- 18
+
+ (15)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5056
+
+1504 4
+
+x1=5040 x10=6 x6=2
+sp
+
+ 
+factorial (    ) -- 19
+
+ (16)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5044
+
+1504 4
+
+x1=5040 x10=4 x6=6
+sp
+
+ 
+factorial (    ) -- 20
+
+ (17)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5053 x1=1504 x10=4 x6=6
+sp
+
+ 
+factorial (    ) -- 21
+
+ (18)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=5056 x1=1504 x10=24 x6=6
+sp
+
+ 
+factorial (    ) -- 22
+
+ (19)
+
+1500 1504 5000
+5036 5040
+
+addi x10,x0,4 jal x1, fact ......... ......... fact: addi sp, sp, -8 sw x1, 4(sp) sw x10, 0(sp) addi x5,x10,-1 bgt x5,x0,L1 addi x10, x0, 1 addi sp, sp, 8 jalr x0,0(x1) L1: addi x10, x10, -1 jal x1, fact addi x6,x10,0 lw x10, 0(sp) lw x1, 4(sp) addi sp, sp, 8 mul x10, x10, x6 jalr x0,0(x1)
+
+ 
+
+pc=1504 x1=1504 x10=24 x6=6
+sp
+
+ 
+factorial (    ) -- 23
+
+
