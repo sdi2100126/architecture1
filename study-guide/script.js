@@ -74,11 +74,11 @@ function loadProgress() {
 function populateDashboard() {
     // Populate critical topics
     const criticalTopics = [
-        'Performance Calculations',
-        'Machine Code Decoding',
-        'Pipeline Hazards',
-        'CPI Calculations',
-        'Speedup & Amdahl\'s Law'
+        'Υπολογισμοί Απόδοσης',
+        'Αποκωδικοποίηση Μηχανικού Κώδικα',
+        'Κίνδυνοι Βλοχκόπησης',
+        'Υπολογισμοί CPI',
+        'Ταχύ erwäh & Νόμος του Amdahl'
     ];
 
     const criticalContainer = document.getElementById('critical-topics');
@@ -92,11 +92,11 @@ function populateDashboard() {
 
     // Populate high priority topics
     const highTopics = [
-        'IEEE 754 Floating Point',
-        'Power & Energy Calculations',
-        'Single-cycle vs Multicycle',
-        'Assembly Language Programming',
-        'Datapath Design'
+        'IEEE 754 Υπεροχовая Αριθμητική',
+        'Υπολογισμοί δύναμης & ενέργειας',
+        'Μονοκύκλιος vs Πολυκύκλιος',
+        'Προγραμματισμός Assembly',
+        'Σχεδίαση Διαδromoυ'
     ];
 
     const highContainer = document.getElementById('high-priority-topics');
@@ -121,25 +121,25 @@ function updateOverallProgress() {
 
     // Define all topics for progress calculation
     const allTopics = [
-        'Introduction to Computer Architecture',
-        'Performance Analysis',
-        'Instruction Set Architecture',
-        'Assembly Language Programming',
-        'Pipelining',
-        'Pipeline Hazards',
-        'Single-cycle vs Multicycle Datapath',
-        'Memory Hierarchy',
-        'I/O Systems',
-        'Multiprocessing',
-        'Power and Energy',
-        'Cost Analysis',
-        'IEEE 754 Floating Point',
-        'SPEC Ratios',
-        'Benchmarking',
-        'Machine Code Decoding',
-        'Assembly Register Tracing',
-        'Problem Solving Methods',
-        'Exam Strategy'
+        'Εισαγωγή στη Μηχανική Υπολογιστών',
+        'Ανάλυση Απόδοσης',
+        'Κιγκ connaîtreulación ISA',
+        'Προγραμματισμός Assembly',
+        'Βλοχκόπωση',
+        'Κίνδυνοι Βλοχκόπησης',
+        'Μονοκύκλιος vs Πολυκύκλιος Διαδromoυ',
+        'Ιεραρχία Μνήμης',
+        'Σύ스템ες Εισόδου/Εξόδου',
+        'Πολλαπλή Επεξεργασία',
+        'Δύναμα και Ενέργεια',
+        'Ανάλυση Κόστους',
+        'IEEE 754 Υπεροχовая Αριθμητική',
+        'SPEC Λογομετρίες',
+        'Βεντ씀arking',
+        'Αποκωδικοποίηση Μηχανικού Κώδικα',
+        'Ανίχνευση Τιμής Καταχωρητή',
+        'Μέθοδοι Επίλυσης Προβλημάτων',
+        'Στρατηγική Εξέτασης'
     ];
 
     const progressPercent = (completedTopics.length / allTopics.length) * 100;
@@ -163,7 +163,7 @@ function populateRecentlyStudied() {
     const recentTopics = completedTopics.slice(-5).reverse();
 
     if (recentTopics.length === 0) {
-        recentContainer.innerHTML = '<p>No recent activity</p>';
+        recentContainer.innerHTML = '<p>Καμία πρόσφατη δραστηριότητα</p>';
         return;
     }
 
@@ -189,7 +189,7 @@ function markTopicAsCompleted(topicId) {
         populateDashboard();
 
         // Show completion notification
-        showNotification(`Completed: ${topicId}`);
+        showNotification(`Ολοκληρώθηκε: ${topicId}`);
     }
 }
 
@@ -270,100 +270,100 @@ function loadRoadmap() {
     // Define course roadmap based on analysis
     const roadmapItems = [
         {
-            title: 'Introduction to Computer Architecture',
+            title: 'Εισαγωγή στη Μηχανική Υπολογιστών',
             priority: 'MEDIUM',
-            prerequisites: ['None'],
-            difficulty: 'Easy',
-            keyConcepts: ['Abstraction layers', 'Technology trends', 'Performance metrics'],
-            problemTypes: ['Definitions', 'Conceptual questions']
+            prerequisites: ['Κανένα'],
+            difficulty: 'Εύκολο',
+            keyConcepts: ['Αbrasί évident layers', 'Τεχνολογικές τάσεις', 'Μετρικές απόδοσης'],
+            problemTypes: ['Ορισμοί', 'Νοησιακές ερωτήσεις']
         },
         {
-            title: 'Performance Analysis',
+            title: 'Ανάλυση Απόδοσης',
             priority: 'CRITICAL',
-            prerequisites: ['Introduction'],
-            difficulty: 'Medium',
-            keyConcepts: ['Execution time', 'CPI', 'MIPS', 'Speedup', 'Amdahl\'s Law'],
-            problemTypes: ['CPU Execution Time', 'Average CPI', 'IPS/MFLOPS', 'Speedup', 'Instruction Replacement']
+            prerequisites: ['Εισαγωγή'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Χρόνος εκτέλεσης', 'CPI', 'MIPS', 'Ταχύーユpth Sarm', 'Νόμος του Amdahl'],
+            problemTypes: ['Υπολογισμός Χρόνου Εκτέλεσης', 'Μέσος CPI', 'MIPS/MFLOPS', 'Ταχύーユpth Sarm', 'Αντικαταστα-γή οδηγιών']
         },
         {
             title: 'Instruction Set Architecture (RISC-V)',
             priority: 'CRITICAL',
-            prerequisites: ['Introduction'],
-            difficulty: 'Medium',
-            keyConcepts: ['Instruction formats', 'Registers', 'OpCodes', 'Addressing modes'],
-            problemTypes: ['Machine-code Decoding', 'Assembly Register Tracing']
+            prerequisites: ['Εισαγωγή'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Διατ assurριorientations οδηγιών', 'Καταχωρητές', 'OpCodes', 'Τρόποι διευθύνσεως'],
+            problemTypes: ['Αποκωδικοποίηση Μηχανικού Κώδικα', 'Ανίχνευση Τιμής Καταχωρητή']
         },
         {
-            title: 'Assembly Language Programming',
+            title: 'Προγραμματισμός Assembly',
             priority: 'HIGH',
             prerequisites: ['ISA'],
-            difficulty: 'Medium',
-            keyConcepts: ['Basic instructions', 'Control flow', 'System calls', 'Arrays'],
-            problemTypes: ['Assembly Register Tracing', 'Machine-code Decoding']
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Βασικές οδηγίες', 'Έλεγχο ροής', 'Συστήματα εντολών', 'Πίνακες'],
+            problemTypes: ['Ανίχνευση Τιμής Καταχωρητή', 'Αποκωδικοποίηση Μηχανικού Κώδικα']
         },
         {
-            title: 'Pipelining',
+            title: 'Βλοχκόπωση',
             priority: 'CRITICAL',
             prerequisites: ['ISA'],
-            difficulty: 'Hard',
-            keyConcepts: ['5-stage pipeline', 'Hazards', 'Forwarding', 'Stalls'],
-            problemTypes: ['Pipeline Stall', 'Pipeline Timing', 'Single-cycle vs Multicycle']
+            difficulty: 'Δύσκολο',
+            keyConcepts: ['5-etάδιο βλοχκόπωση', 'Κίνδυνοι', 'Αντelőipsi/διελί 자가', 'Εισαγωγή παυσών'],
+            problemTypes: ['Πρόβλημα Σταλοβλοχκόπησης', 'Πρόβλημα Χρόνου Βλοχκόπησης', 'Μονοκύκλιος vs Πολυκύκλιος']
         },
         {
-            title: 'Memory Hierarchy',
+            title: 'Ιεραρχία Μνήμης',
             priority: 'MEDIUM',
-            prerequisites: ['Pipelining'],
-            difficulty: 'Medium',
-            keyConcepts: ['Cache', 'AMAT', 'Hit/Miss rates', 'Multi-level cache'],
-            problemTypes: ['AMAT Calculation', 'Cache Design']
+            prerequisites: ['Βλοχκόπωση'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Αποθήκη', 'AMAT', 'Αναμ/Ρυθμός χαώ', 'Πολυεπίπεδό αποθήκη'],
+            problemTypes: ['Υπολογισμός AMAT', 'Σχεδίαση Αποθήκης']
         },
         {
-            title: 'I/O Systems',
+            title: 'Σύステムες Εισόδου/Εξόδου',
             priority: 'LOW',
-            prerequisites: ['Memory Hierarchy'],
-            difficulty: 'Easy',
-            keyConcepts: ['Programmed I/O', 'Interrupt-driven', 'DMA', 'Buses'],
-            problemTypes: ['I/O Performance']
+            prerequisites: ['Ιεραρχία Μνήμης'],
+            difficulty: 'Εύκολο',
+            keyConcepts: ['Προγραμματισμένος I/O', 'ΔιακοπHALytзова I/O', 'DMA', 'Σύστημα шин'],
+            problemTypes: ['Απόδοση I/O']
         },
         {
-            title: 'Multiprocessing',
+            title: 'Πολλαπλή Επεξεργασία',
             priority: 'LOW',
-            prerequisites: ['I/O Systems'],
-            difficulty: 'Medium',
-            keyConcepts: ['Flynn\'s taxonomy', 'Cache coherence', 'Synchronization'],
-            problemTypes: ['Coherence Problems', 'Speedup Analysis']
+            prerequisites: ['Σύ systèmes Εισόδου/Εξόδου'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Таксоноmня Flyntт', 'Coh別ор бε molecules', 'Синхронизаци'),
+            problemTypes: ['Πρόβλημα CohсиElseentод', 'Еnalysis Ускорения']
         },
         {
-            title: 'Power and Energy',
+            title: 'Δύναμο και Ενέργεια',
             priority: 'HIGH',
-            prerequisites: ['Introduction'],
-            difficulty: 'Medium',
-            keyConcepts: ['Dynamic power', 'Static power', 'Energy per instruction'],
-            problemTypes: ['Power Calculation', 'Energy Calculation', 'Power/Energy Comparison']
+            prerequisites: ['Εισαγωγή'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Δυναμική δύναμη', 'Στατική δύναμη', 'Ενέργεια ανά εντολή'],
+            problemTypes: ['Υπολογισμός δύναμης', 'Υπολογισμός ενέργειας', 'Σύγκριση δύναμης/ενέργειας']
         },
         {
-            title: 'Cost Analysis',
+            title: 'Ανάλυση Κόστους',
             priority: 'MEDIUM',
-            prerequisites: ['Introduction'],
-            difficulty: 'Easy',
-            keyConcepts: ['Dies per wafer', 'Yield', 'Cost per die'],
-            problemTypes: ['Cost Calculation', 'Cost-Performance Analysis']
+            prerequisites: ['Εισαγωγή'],
+            difficulty: 'Εύκολο',
+            keyConcepts: ['Dies per wafer', 'Απόδοση', 'Κόστος ανά die'],
+            problemTypes: ['Υπολογισμός κόστους', 'Αnalysis κόστους-Fromδοσης']
         },
         {
-            title: 'IEEE 754 Floating Point',
+            title: 'IEEE 754 Υπεροχώ Αριθμητική',
             priority: 'HIGH',
-            prerequisites: ['Introduction'],
-            difficulty: 'Medium',
-            keyConcepts: ['Format', 'Normal/Denormals', 'Special values', 'Spacing'],
-            problemTypes: ['IEEE 754 Conversion', 'IEEE 754 Spacing']
+            prerequisites: ['Εισαγωγή'],
+            difficulty: 'Μέτριο',
+            keyConcepts: ['Μορφή', 'Κανονικοi/Ακανονικοι', 'Ειδικές τιμές', 'Διαστήματα'],
+            problemTypes: ['Μετατροπή IEEE 754', 'Διάστημα IEEE 754']
         },
         {
-            title: 'SPEC Ratios and Benchmarking',
+            title: 'SPEC Λογομετρίες και Βεντ씀arking',
             priority: 'MEDIUM',
-            prerequisites: ['Performance Analysis'],
-            difficulty: 'Easy',
-            keyConcepts: ['SPEC ratio', 'Reference machine', 'Performance comparison'],
-            problemTypes: ['SPEC Ratio Calculation', 'System Comparison']
+            prerequisites: ['Ανάλυση Απόδοσης'],
+            difficulty: 'Εύκολο',
+            keyConcepts: ['SPEC ratio', 'Υποποι máquina για σύγκριση', 'Σύγκριση απόδοσης'],
+            problemTypes: ['Υπολογισμός SPEC ratio', 'Σύγκριση Συστημάτων']
         }
     ];
 
@@ -380,9 +380,9 @@ function loadRoadmap() {
                     <span class="difficulty-badge">${item.difficulty}</span>
                 </div>
                 <div class="roadmap-details">
-                    <p><strong>Prerequisites:</strong> ${item.prerequisites.join(', ')}</p>
-                    <p><strong>Key Concepts:</strong> ${item.keyConcepts.join(', ')}</p>
-                    <p><strong>Related Problem Types:</strong> ${item.problemTypes.join(', ')}</p>
+                    <p><strong>Προαπαιτούμενα:</strong> ${item.prerequisites.join(', ')}</p>
+                    <p><strong>Κлючеvas notions:</strong> ${item.keyConcepts.join(', ')}</p>
+                    <p><strong>Σχετικοί τύπους προβλημάτων:</strong> ${item.problemTypes.join(', ')}</p>
                 </div>
             </div>
             <div class="roadmap-connector"></div>
@@ -391,7 +391,7 @@ function loadRoadmap() {
         roadmapContainer.appendChild(timelineItem);
     });
 
-    // Remove last connector
+    // Κατάργηση τελευταίου συνδέτη
     const connectors = roadmapContainer.querySelectorAll('.roadmap-connector');
     if (connectors.length > 0) {
         connectors[connectors.length - 1].remove();
@@ -402,80 +402,80 @@ function loadTheoryContent() {
     const theoryContainer = document.querySelector('#theory .theory-contents');
     if (!theoryContainer) return;
 
-    // Load theory content based on syllabus (in Greek)
+    // Φόρτωση θεωρίας ιbноеુરás (στα ελληνικά)
     theoryContainer.innerHTML = `
         <div class="content-section">
             <h3>Εισαγωγή στην Μηχανική Υπολογιστών</h3>
             <p><strong>Αν τάξεις αφαίρεσης:</strong> Εφαρμογή, Αλγόριθμος, Γλώσσα Προγραμματισμού, OS/Εικείς Μηχανές, ISA, Μικροαρχιτεκτονική, Gates/RTL, Κυκλώματα, Συσκευές, Φυσική</p>
             <p><strong>Τεχνολογικές τάσεις:</strong> Νόμος του Moore, κλιμάκωση τεχνολογίας και η επίδρασή της στην απόδοση, δύναμη και κόστος</p>
             <p><strong>Μετρικές απόδοσης:</strong> Χρόνος εκτέλεσης, συχνότητα ρολογιού, CPI, MIPS, MFLOPS, Ταχύπωθηση</p>
-            <p><strong>Δύναμα και Ενέρα:</strong> Δυναμική δύναμη (P = αCV²f), στατική δύναμη, κατανάλωση ενέργειας</p>
-            <p><strong>Αnalysis κόστους:</strong> Dies per wafer, yield modeling, cost per die calculations</p>
+            <p><strong>Δύναμο και Ενέργεια:</strong> Δυναμική δύναμη (P = αCV²f), στατική δύναμη, κατανάλωση ενέργειας</p>
+            <p><strong>Ανάλυση κόστους:</strong> Dies per wafer, yield modeling, cost per die calculations</p>
         </div>
 
         <div class="content-section">
-            <h3>Αnalysis Απόδοσης</h3>
+            <h3>Ανάλυση Απόδοσης</h3>
             <p><strong>Χρόνος εκτέλεσης CPU:</strong> T = IC × CPI / f</p>
-            <p><strong>Υπολόγισμα CPI:</strong> Βαρυμέσος CPI ανά τύπο εντολής</p>
-            <p><strong>MIPS/MFLOPS:</strong> Εκατομμύριες οδηγίες/υ den λειτουργίες κινητής υποκρίσης ανά δευτερόλεπτο</p>
+            <p><strong>Υπολογισμός CPI:</strong> Βαρύ mesos CPI ανά τύπο εντολής</p>
+            <p><strong>MIPS/MFLOPS:</strong> Εκατομμύριες οδηγίες/υπολογιστικές λειτουργίες ανά δευτερόλεπτο</p>
             <p><strong>Ταχύπωθηση:</strong> Αναλογία βελτίωσης απόδοσης (T_old/T_new)</p>
             <p><strong>Νόμος του Amdahl:</strong> Ταχύπωθηση = 1 / [(1-f) + f/k] για βελτιωμένη παράλληλη ενότητα</p>
             <p><strong>Ενέργεια ανά εντολή:</strong> Συνολική κατανάλωση ενέργειας διαιρείται με τον αριθμό των εντολών</p>
         </div>
 
         <div class="content-section">
-            <h3>Οδηγierungs ISA (RISC-V)</h3>
+            <h3>Οδηγоучения ISA (RISC-V)</h3>
             <p><strong>Τύποι οδηγιών:</strong> R-type, I-type, S-type, B-type, U-type, J-type με συγκεκριμένη διάταξη bit πεδίων</p>
             <p><strong>Καταχωρητές:</strong> x0-x31 (zero, ra, sp, gp, tp, t0-t6, s0-s11, a0-a7) με συγκεκριμένες συνυπηρεσίες χρήσης</p>
-            <p><strong>Κατηγορίες οδηγιών:</strong> Αριθμητικές, λογικές, φόρτωμα/αποθήκευμα, κλαδώσεις, Jal/Jalr, système εντολές</p>
-            <p><strong>Αμεσοδιές τιμές:</strong> Κανόνες sign extension για I-type, S-type, B-type, J-type οδηγίες</p>
+            <p><strong>Κατηγορίες οδηγιών:</strong> Αριθμητικές, λογικές, φόρτωμα/αποθήκευμα, κλάδώσεις, Jal/Jalr, σύστημα εντολές</p>
+            <p><strong>Αμεσοδίες τιμές:</strong> Κανόνες sign extension για I-type, S-type, B-type, J-type οδηγίες</p>
             <p><strong>PC-relative διεύθυνση:</strong> Υπολογισμός στόχου κλάδωσης και salto βάσει PC+4 + offset</p>
         </div>
 
         <div class="content-section">
             <h3>Προγραμματισμός Assembly RISC-V</h3>
-            <p><strong>Βασική δομή:</strong> ενότητες .text, .data, .globl _start, κλήσεις συστήματος μέσω ecall</p>
+            <p><strong>Βασική δομή:</strong> ενότητες .text, .data, .globl _start, κλήσεις συστήμάτων μέσω ecall</p>
             <p><strong>Μεταφορά δεδομένων:</strong> Οδηγίες φόρτωμα/αποθήκευμα (lw, sw, lb, lbu, sb κ.λπ.) με τρόπους διευθύνσεων</p>
             <p><strong>Αριθμητικό/λογικό:</strong> add, sub, and, or, xor, μετατοπίσεις (sll, srl, sra)</p>
             <p><strong>Έλεγχος ροής:</strong> Οδηγίες κλάδωσης (beq, bne, blt, bge, bltu, bgeu) για βρόχους και συνθήκες</p>
             <p><strong>Κλήσεις συναρτήσεων:</strong> Διαχείριση zásobunas, conventions καταχωρητών (αποθήκευση ra και s-registers)</p>
-            <p><strong>Πίνακες/Σirinles:</strong> Τεχνικές διαίρεσης, διαχείριση χαρακτήρων, μετατροπές ASCII</p>
+            <p><strong>Πίνακες/Συρirles:</strong> Τεχνικές διαίρεσης, διαχείριση χαρακτήρων, μετατροπές ASCII</p>
         </div>
 
         <div class="content-section">
             <h3>Βλοχκόπωση</h3>
             <p><strong>Ενστάδια βλοχκόπησης:</strong> IF (Instruction Fetch), ID (Instruction Decode), EX (Execute), MEM (Memory Access), WB (Write Back)</p>
-            <p><strong>Κίνδυνοι βλοχκόπησης:</strong> Δομgebäude (συγκρούσεις πόρων), Δεδομένων (RAW εξαρτήσεις), Ελέγχου (αποφάσεις κλάδωσης)</p>
-            <p><strong>Απόλυση κινδύνων:</strong> Πρόοδος/περ Chance για δεδομένους κινδύνους, εισαγωγή πα যখন η πρόοδος ις είναι δυνατή</p>
-            <p><strong>Kindos Load-Use:</strong> Απαιτεί 1 κύκλον φυλακής ακόμα και με πρόοδο από MEM σε EX στάδιο</p>
+            <p><strong>Κίνδυνοι βλοχκόπησης:</strong> Δομédie (σύγκρουσεις πόρων), Δεδομένων (RAW εξαρτήσεις), Ελέγχου (αποφάσεις κλάδωσης)</p>
+            <p><strong>Απώλεση κινδύνων:</strong> Πρόοδος/per capita για δεδομένους κινδύνους, εισαγωγή παύσης όταν η πρόοδος είναι αδύνατη</p>
+            <p><strong>Κίνδυνος Load-Use:</strong> Απαιτεί 1 κύκλο φυλακής ακόμα και με πρόοδο από MEM σε EX στάδιο</p>
             <p><strong>Πρόβλεψη κλάδωσης:</strong> Τεχνικές για την ελαχιστοποίηση των ποινών κινδύνου κλάδωσης</p>
-            <p><strong>Υπολόγισμα απόδοσης βλοχκόπησης:</strong> CPI_pipeline = 1 + μέσος αριθμός stall ανά εντολή</p>
+            <p><strong>Υπολογισμός απόδοσης βλοχκόπησης:</strong> CPI_pipeline = 1 + μέσος αριθμός stall ανά εντολή</p>
         </div>
 
         <div class="content-section">
-            <h3>Δύναμα και Ενέργεια</h3>
-            <p><strong>Δυναμική δύναμη:</strong> P = α × C × V² × f (αρδ attività factor, κάπαซิਤੇसी, τετράγωνο τάσης, συχνότητα)</p>
-            <p><strong>Στατική δύναμη:</strong> Ροή διαρροής (υπολεπτό) εξαρτάται από τη θερμοκρασία, την τεχνολογία διεργασίας, τη τάση</p>
+            <h3>Δύναμο και Ενέργεια</h3>
+            <p><strong>Δυναμική δύναμη:</strong> P = α × C × V² × f (αρίσι δραστηριետικό_faktor, καπαζ(i)τηrót, τετράγωνο τάσης, συχνότητα)</p>
+            <p><strong>Στατική δύναμη:</strong> Ροή διαρροής (υπολεγρό ) εξαρτάται από τη θερμοκρασία, την τεχνολογία διεργασίας, τη τάsu</p>
             <p><strong>Ενέργεια:</strong> E = P × T (πολλαπλασιασμός δύναμης με χρονικό διάστημα)</p>
             <p><strong>Βελτιστοποίηση δύναμης:</strong> Κλιμάκωση τάσης/συχνότητας, clock gating, power gating τεχνικές</p>
             <p><strong>Ενέργεια ανά εντολή:</strong> Συνολική ενέργεια διαιρείται με τον αριθμό των εντολών</p>
         </div>
 
         <div class="content-section">
-            <h3>Αnalysis κόστους</h3>
+            <h3>Ανάλυση κόστους</h3>
             <p><strong>Dies Per Wafer:</strong> Υπολογισμός με τον εμβαδόν του wafer και του die (π × R² / A_die)</p>
-            <p><strong>Yield:</strong> Ποσοστό οvoer functioning dies</p>
+            <p><strong>Yield:</strong> Ποσοστό οvoer λειτουργικών dies</p>
             <p><strong>Cost Per Die:</strong> Κόστος wafer διαιρεμένο με τον αριθμό των καλών dies</p>
-            <p><strong>Cost-Performance Analysis:</strong> Αξιολόγηση των ανταλλαγών μεταξύ κατασκευαστικού κόστους και απόδοσης</p>
+            <p><strong>Cost-Performance Analysis:</strong> Αξιολόγηση των ανταλλαγών giữa κατασκευαστικού κόστους και απόδοσης</p>
         </div>
 
         <div class="content-section">
-            <h3>IEEE 754 Floating Point</h3>
-            <p><strong>Μορφή:</strong> 1-bit sign, 8-bit εκθέτης, 23-bit fraction (μονα 띄وضι précision)</p>
-            <p><strong>Υπολογισμός τιμής:</strong> (-1)^s × (1 + fraction) × 2^(exponent-127) για αριθμούς κανονικών</p>
+            <h3>IEEE 754 Υπεροχώ Αριθμητική</h3>
+            <p><strong>Μορφή:</strong> 1-bit sign, 8-bit εκθέτης, 23-bit fraction (μονι εντιλλα颤ción)</p>
+            <p><strong>Υπολογισμός τιμής:</strong> (-1)^s × (1 + fraction) × 2^(exponent-127) για κανονικούς αριθμούς</p>
             <p><strong>Ειδικές τιμές:</strong> Μηδέν (±0), Άπειρο (±∞), NaN (Not a Number)</p>
             <p><strong>Ακανονικοί αριθμοί:</strong> Έκθεση = 0, fraction ≠ 0, τιμή = (-1)^s × (0 + fraction) × 2^(-126)</p>
-            <p><strong>Διαστήματα:</strong> Διαστήματα μεταξύ αναπα erupting αριθμών = 2^(exponent-23) για τιμή ≈ 2^exponent</p>
+            <p><strong>Διαστήματα:</strong> Διαστήματα μεταξύ αναπα εφευρζόμενων αριθμών = 2^(exponent-23) για τιμή ≈ 2^exponent</p>
             <p><strong>Διαδικασίες μετατροπής:</strong> Hex ↔ Binary ↔ Decimal με σωστή χειρισμό normal/denormal/eidiko</p>
         </div>
 
@@ -483,371 +483,372 @@ function loadTheoryContent() {
             <h3>SPEC Ratios και Βασιμετρι</h3>
             <p><strong>SPEC Ratio:</strong> Χρόνος αναφοράς / Χρόνος εκτέλεσης (υψηλότερο = καλύτερη απόδοση)</p>
             <p><strong>Μηχανή αναφοράς:</strong> Τυποποιημένο σύστημα για δίκαιες συγκρίσεις μεταξύ διαφορετικών αρχιτεκτονικών</p>
-            <p><strong>SPECint/SPECfp:</strong> Κριτήρια για ακέραιους vs κινητής υποκρίσης τεστ</p>
+            <p><strong>SPECint/SPECfp:</strong> Κριτήρια για ακέραιους vs κινητής υπολογιστική τεστ</p>
             <p><strong>Σύγκριση απόδοσης:</strong> Χρήση SPEC ratios για σύγκριση διαφορετικών συστημάτων/διαμορφώσεων</p>
             <p><strong>Συνδυασμός με τύπους:</strong> Χρήση SPEC ratios παράλληλα με υπολογισμούς χρόνου εκτέλεσης</p>
         </div>
     `;
 }
 
+// Νέα συνάρτηση για τα μεθοδοι επίλυσης προβλημάτων στα ελληνικά
 function loadProblemSolvingMethods() {
     const problemContainer = document.querySelector('#problem-solving .problem-methods');
     if (!problemContainer) return;
 
-    // Load problem types from analysis
+    // Φόρτωση μέθοδων επίλυσης προβλημάτων (στα ελληνικά)
     problemContainer.innerHTML = `
         <div class="content-section">
-            <h3>Problem-Solving Methods Overview</h3>
-            <p>This section provides step-by-step methodologies for solving different types of exam problems frequently appearing in the Computer Architecture course.</p>
-            <p><strong>How to use:</strong> Identify the problem type based on the question description, then follow the corresponding solution procedure.</p>
+            <h3>Επισκόπηση Μηθόδων Επίλυσης Προβλημάτων</h3>
+            <p>Αυτή η ενότητα παρέχει βήμα-βήμα μεθοδολογίες για την επίλυση διαφορετικών τύπων εγγραφικών προβλημάτων που εμφανίζονται συχνά στις εξετάσεις του μαθήματος Μηχανικής Υπολογιστών.</p>
+            <p><strong>Πώς να χρησιμοποιήσετε:</strong> Προσδιορίστε τον τύπο προβλήματος βάσει της περιγραφής της ερώτησης, και ومن تم اتبعйте την αντίστοιχη διαδικασία επίλυσης.</p>
         </div>
 
         <div class="problem-type">
-            <h3>1. CPU Execution Time Problem</h3>
+            <h3>0. Ανίχνευση τιμής καταχωρητή / Αποκωδικοποίηση κώδικα μηχανής</h3>
             <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given instruction count (or parameters to calculate it), CPI (or parameters to calculate it), and clock frequency, calculate execution time or solve for missing variable.</p>
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δίνεται르шеşст ستةث یک шест جورجгик еддин jedno инструкция kодирование в виде шестнадцатеричного или двоичного числа, необходимо определить соответствующую ассемблерную инструкцию, операцию или операнды. Обратная задача: дан ассемблерный код, сгенерировать машинный код.</p>
             </div>
             <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>CPU Time = Instruction Count × CPI × Clock Cycle Time<br>
-                Clock Cycle Time = 1 / Clock Frequency<br>
-                CPI = Weighted average of CPI by instruction type<br>
-                Instruction Count may be given directly or calculated from program characteristics</p>
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• Διατ assurriorientations RISC-V instrucciones и juxtapові Layout битов πεδία<br>
+                • Χάρτης опкодов для основних типов инструкций<br>
+                • Значения funct3 и funct7 для конкретных операций<br>
+                • Соглашения по нумерации регистров (x0-x31)<br>
+                • Правила кодирования и знакового расширения непосредственных значений<br>
+                • Порядок байтов Little-endian при исследовании памяти</p>
             </div>
             <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΑΣΙΑ ΛΥΣΗΣ</h4>
                 <ol>
-                    <li>Identify what is given and what needs to be found</li>
-                    <li>Calculate Instruction Count if not given (may be provided or derived from loops, etc.)</li>
-                    <li>Calculate CPI if not given (weighted average: CPI = Σ(CPI_i × Percentage_i))</li>
-                    <li>Calculate Clock Cycle Time = 1 / Clock Frequency</li>
-                    <li>Apply formula: Execution Time = IC × CPI × T</li>
-                    <li>Solve for missing variable if needed using algebraic manipulation</li>
-                </ol>
-            </div>
-            <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>T_execution = IC × CPI × T_clock<br>
-                T_clock = 1 / f<br>
-                CPI = Σ(CPI_type_i × Fraction_i)<br>
-                MIPS = IC / (T_execution × 10^6)</p>
-            </div>
-            <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Forgetting to convert GHz to Hz (× 10^9)<br>
-                • Using frequency directly instead of period (forgetting to invert)<br>
-                • Incorrectly calculating weighted average CPI<br>
-                • Mixing up instruction count vs. instruction percentages<br>
-                • Not checking if answer is reasonable (negative time, impossibly large/small values)</p>
-            </div>
-        </div>
-
-        <div class="problem-type">
-            <h3>2. Average CPI Problem</h3>
-            <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given instruction mix percentages and CPI values for each instruction type, calculate overall CPI. May also be presented as solving for unknown CPI given overall CPI and other values.</p>
-            </div>
-            <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• Weighted average calculation<br>
-                • Instruction categories: integer, floating-point, load/store, branch, etc.<br>
-                • Typical CPI values for different instruction categories in various implementations</p>
-            </div>
-            <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
-                <ol>
-                    <li>List all instruction types with their CPI values and frequency percentages</li>
-                    <li>Convert percentages to fractions (divide by 100)</li>
-                    <li>Multiply each CPI by its fraction</li>
-                    <li>Sum all products to get overall CPI</li>
-                    <li>If solving for unknown: rearrange equation and isolate unknown CPI</li>
-                </ol>
-            </div>
-            <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>CPI_overall = Σ(CPI_i × f_i) where f_i is fraction of instruction i</p>
-            </div>
-            <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Forgetting to convert percentages to fractions<br>
-                • Using percentages directly in calculation (would give result 100× too large)<br>
-                • Missing an instruction category in the sum<br>
-                • Arithmetic errors in weighted average<br>
-                • Confusing which CPI value goes with which instruction type</p>
-            </div>
-        </div>
-
-        <div class="problem-type">
-            <h3>3. Machine-code Decoding Problem</h3>
-            <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given a hexadecimal or binary instruction encoding, identify the corresponding assembly instruction, operation, or operands. Reverse: given assembly, produce machine code.</p>
-            </div>
-            <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• RISC-V instruction formats and bit field layouts<br>
-                • Opcode map for major instruction types<br>
-                • funct3 and funct7 values for specific operations<br>
-                • Register numbering conventions (x0-x31)<br>
-                • Immediate encoding and sign extension rules<br>
-                • Little-endian byte ordering when examining memory</p>
-            </div>
-            <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
-                <ol>
-                    <li>Convert hex to binary if needed</li>
-                    <li>Extract opcode bits [6:0] (LSB 7 bits)</li>
-                    <li>Based on opcode, determine instruction format (R, I, S, B, U, J)</li>
-                    <li>Extract relevant fields according to format:</li>
+                    <li>Εὰν χρειαστεί, μετατρέπειστε το δεκαεξαδικό σε δυαδικό</li>
+                    <li>Εξαγάγετε τα bits opcode [6:0] (τα 7 λ ση bits από τη LSB)</li>
+                    <li>Βάσει του opcode, καθορίστε τη μορφή οδηγίας (R, I, S, B, U, J)</li>
+                    <li>Εξάγετε τα σχετικά πεδία σύμφωνα με τη μορφή:</li>
                 </ol>
                 <ul>
                     <li>R-type: [31:25] funct7, [24:20] rs2, [19:15] rs1, [14:12] funct3, [11:7] rd, [6:0] opcode</li>
                     <li>I-type: [31:20] imm, [19:15] rs2, [14:12] funct3, [11:7] rd, [6:0] opcode</li>
-                    <li>S-type: [31:25] imm[11:5], [24:20] rs2, [19:15] rs1, [14:12] funct3, [11:7] rd, [6:0] opcode</li>
+                    <li>S-type: [31:25] imm[11:5], [24:20] rs2, [19:15] rs1, [14:12] funct3, [11:7] imm[4:0], [6:0] opcode</li>
                     <li>B-type: [31] imm[12], [30:25] imm[10:5], [24:20] rs2, [19:15] rs1, [14:12] funct3, [11:7] imm[4:0], [6:0] opcode</li>
                     <li>U-type: [31:12] imm, [11:7] rd, [6:0] opcode</li>
                     <li>J-type: [31] imm[20], [30:21] imm[10:1], [20] imm[11], [19:12] imm[19:12], [11:7] rd, [6:0] opcode</li>
                 </ul>
                 <ol start="6">
-                    <li>Extract register numbers and immediate values</li>
-                    <li>Sign-extend immediates where required (I, S, B, J types)</li>
-                    <li>Look up opcode/funct3/funct7 to determine exact instruction</li>
-                    <li>Format as assembly instruction with operands</li>
+                    <li>Εξαγάγετε τους αριθμούς καταχωρητών και τις τιμές άμεσης</li>
+                    <li>Χρησιμοποιήστε το sign extension για τις άμεσες τιμές όπου απαιτείται (I, S, B, J τύποι)</li>
+                    <li>Αнатьте opcode/funct3/funct7 για να καθορίσετε την ακριβή instruccion</li>
+                    <li>Μορφοποιήστε την ως οδηγία assemblag с операндами</li>
                 </ol>
             </div>
             <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>• Immediate value extraction and sign extension per type<br>
-                • Register number = binary value of 5-bit field</p>
+                <h4>Τύποι</h4>
+                <p>• Εξαγωγή και sign extension του άμεσου ανά τύπο<br>
+                • Αριθμός καταχωρητή = δυαδικό πεδίο 5-bit</p>
             </div>
             <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Mixing up bit field positions (especially for S-type and B-type immediates)<br>
-                • Forgetting sign extension for immediates (getting large positive instead of negative or vice versa)<br>
-                • Confusing funct3 and funct7 values for similar operations<br>
-                • Not checking for valid register numbers (should be 0-31)<br>
-                • Little-endian confusion when reading from memory dumps<br>
-                • Missing opcode/funct combinations that don't correspond to valid instructions</p>
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• σύγχυση θέσεων bit πεδίων (ιδوابос S-type και B-type άμεσες τιμές)<br>
+                • Λήθη sign extension για άμεσες τιμές ( λαμβÁно-positive великоinstead of negative ή αντίστροфа)<br>
+                • σύγχυση τιμών funct3 και funct7 για παρoμοιоз operatioни<br>
+                • Denial checking for valid register numbers (should be 0-31)<br>
+                • σύγχυση Little-endian при чтении с дампа памяти<br>
+                • Отсутствие комбінацій opcode/funct, які не відповідають дійсній інструкції</p>
             </div>
         </div>
 
         <div class="problem-type">
-            <h3>4. Pipeline Stall Problem</h3>
+            <h3>1. Πρόβλημα Υπολογισμού Χρόνου Εκτέλεσης CPU</h3>
             <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given a pipeline diagram, instruction sequence, or hazard description, calculate number of stall cycles or resulting CPI.</p>
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δίνεται instruction count (ή παράγραμменты για τον υπολογισμό του), CPI (ή παράγραμменты για τον υπολογισμό του), και συχνότητα ρολογιού, υπολογίστε το χρόνο εκτέλεσης ή λύστε για την μεταβλητή που λείπει.</p>
             </div>
             <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• 5-stage pipeline: IF, ID, EX, MEM, WB<br>
-                • Hazard types: data (RAW), control (branch), structural<br>
-                • Forwarding/bypassing mechanisms<br>
-                • Stall insertion for hazard resolution<br>
-                • Branch prediction and penalty calculation</p>
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>Χρόνος CPU = Instruction Count × CPI × Χρόνος Πериoduρο<br>
+                Χρόνος ΠΕριODOΥ = 1 / Συχνότητα Ρолoγioυ<br>
+                CPI = Βαρύ mesos CPI ανά τύπο εντολής<br>
+                Ο Αριθμός Οδηγιών μπορεί να δοθεί άμεσα ή να υπολογιστεί από χαρακτηριστικά προγράμματος</p>
             </div>
             <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΑΣΙΑ ΛΥΣΗΣ</h4>
                 <ol>
-                    <li>Identify instruction sequence and dependencies</li>
-                    <li>For each instruction, determine if it depends on previous unfinished instructions</li>
-                    <li>Check if forwarding can resolve the dependency (EX→EX, EX→MEM, MEM→MEM paths)</li>
-                    <li>If forwarding cannot resolve, insert stalls (bubbles) in pipeline</li>
-                    <li>For control hazards: determine if branch is taken/not taken, predict outcome</li>
-                    <li>Calculate total stall cycles and CPI = 1 + (total stalls / instruction count)</li>
-                    <li>Alternative: draw pipeline timing diagram and count idle slots</li>
+                    <li>Αναγνωρίστε τι είναι δοσμένο και τι χρειάζεται να βρεθεί</li>
+                    <li>Υπολογίστε τον Αριθμό Οδηγιών αν δεν είναι δοσμένος (μπορεί να παρεχθεί ή να προκύψει από βρόχ κ.λπ.)</li>
+                    <li>Υπολογίστε τον CPI αν δεν είναι δοσμένος (Βαρύ mesos: CPI = Σ(CPI_i × Ποσοστό_i))</li>
+                    <li>Υπολογίστε το Χρόνο ΠЕriODOΥ = 1 / Συχνότητα Ρолoγioυ</li>
+                    <li>Εφαρμόστε τον τύπο: Χρόνος εκτέλεσης = IC × CPI × Τ</li>
+                    <li>Αν χρειάζεται, λύστε για τη μεταβλητή που λείπει με αλγεβρική διαμόρφωση</li>
                 </ol>
             </div>
             <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>• Ideal CPI = 1 (perfect pipeline with no hazards)<br>
-                • Actual CPI = 1 + (Average Stalls per Instruction)<br>
-                • Speedup = Ideal Pipeline Time / Actual Pipeline Time<br>
-                • Branch stall penalty = typically 1-2 cycles depending on prediction timing</p>
+                <h4>Τύποι</h4>
+                <p>Χ_έκτέλεσης = IC × CPI × T_ρολογιού<br>
+                T_ρολογιού = 1 / f<br>
+                CPI = Σ(CPI_type_i × Ποσοστό_i)<br>
+                MIPS = IC / (T_έκτέλεσης × 10^6)</p>
             </div>
             <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Forgetting that forwarding can resolve many data hazards<br>
-                • Misidentifying when forwarding is not possible (e.g., load-use hazard requires stall)<br>
-                • Incorrect branch prediction assumptions<br>
-                • Not counting structural hazards (resource conflicts)<br>
-                • Miscounting stall cycles in pipeline diagram<br>
-                • Confusing latency (time for one instruction) with throughput (instructions per cycle)</p>
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Λήθη μετατροπής GHz σε Hz (× 10^9)<br>
+                • Χρήση συχνότητας αντί της περιόδου (αντιστροφή λή recuerda)<br>
+                • Λανθασμένος υπολογισμός του βαρυμέσου CPI<br>
+                • σύγχυση του instruction count vs. instruction percentages<br>
+                • Μη έλεγχο αν η απάντηση είναι λογική (αρνητικός χρόνος, ανωμαλώς μεγάλα/μικρά στιγμιότυπα)</p>
             </div>
         </div>
 
         <div class="problem-type">
-            <h3>5. IEEE 754 Spacing Problem</h3>
+            <h3>2. Πρόβλημα Υπολογισμού Μέσου CPI</h3>
             <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given a number in IEEE 754 format or asked about representable numbers around a value, calculate the gap between consecutive floating-point numbers (spacing) at a certain magnitude.</p>
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθειntä ποσοστό ανά τύπο εντολής και τιμές CPI για κάθε τύπο, υπολογισμός του συνολικού CPI. Μπορεί να παρουσιαστεί επίσης ως επίλυση για το άγνωστο CPI δεδομένου του συνολικού CPI και άλλων τιμών.</p>
             </div>
             <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• IEEE 754 single-precision: 1 sign, 8 exponent, 23 fraction bits<br>
-                • Normal numbers: value = (-1)^s × (1 + f) × 2^(e-127) where f is fraction<br>
-                • Spacing between numbers at exponent e: 2^(e-127-23) = 2^(e-150)<br>
-                • For numbers in range [2^e, 2^(e+1)), spacing is constant = 2^(e-23)<br>
-                • Special handling for denormal numbers and powers of two boundaries</p>
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• Υπολογισμός βαρυμέσου μέσου<br>
+                • Όροι οδηγιών: ακεραίων, κινητής υπολογιστικής, φορτώματος/αποθήκευσης, κλαδώσεων, κ.λπ.<br>
+                • Τυπικές τιμές CPI για διαφορετικές κατηγορίες οδηγών σε διάφορες υλοποιήσεις</p>
             </div>
             <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΑΣΙΑ ΛΥΣΗΣ</h4>
                 <ol>
-                    <li>Determine the exponent range of the number</li>
-                    <li>For normal numbers: spacing = 2^(exponent - 127 - 23) = 2^(exponent - 150)</li>
-                    <li>For denormal numbers: spacing = 2^(-126 - 23) = 2^-149 (smallest positive denormal)</li>
-                    <li>At exact powers of two, be careful about which side of the boundary you're on</li>
-                    <li>May need to convert between decimal, binary, and hex representations</li>
+                    <li>Λίστε tous les types d'instructions avec leurs valeurs CPI et leurs pourcentage de fréquence</li>
+                    <li>Convertissez les pourcentages en fractions (divisez par 100)</li>
+                    <li>Multipliez chaque CPI par sa fraction</li>
+                    <li>Суммируйте все произведения, чтобы получить общий CPI</li>
+                    <li>Если вы решаете для неизвестного: переставьте уравнение и изолируйте неизвестный CPI</li>
                 </ol>
             </div>
             <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>• For normal number with exponent E: spacing = 2^(E-150)<br>
-                • Where E = actual exponent (not the biased exponent field value)<br>
-                • Biased exponent = E + 127<br>
-                • Spacing at value 2^E = 2^(E-23)</p>
+                <h4>Τύποι</h4>
+                <p>CPI_συνολικός = Σ(CPI_i × f_i) όπου f_i είναι το ποσόστό της εντολής i</p>
             </div>
             <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Confusing biased exponent field value with actual exponent<br>
-                • Forgetting to subtract 127 from biased exponent to get actual exponent<br>
-                • Incorrectly calculating the fraction bits contribution<br>
-                • Not handling the implicit leading 1 for normal numbers<br>
-                • Mishandling denormal numbers and subnormal range<br>
-                • Off-by-one errors at power-of-two boundaries</p>
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Λήθη μετατροπής ποσοστών σε κλάσματα<br>
+                • Χρήση ποσοστών trực apparentemente в расчете (результат в 100 раз больше)<br>
+                • Пропущенная тип инструкции в сумме<br>
+                • Арифметические ошибки в средневзвешенном вычислении<br>
+                • Замешательство значения CPI с типом инструкции</p>
             </div>
         </div>
 
         <div class="problem-type">
-            <h3>6. Power/Energy Comparison Problem</h3>
+            <h3>3. Πρόβλημα Σταδοβλοχκόπησης</h3>
             <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given capacitance, voltage, frequency, activity factor for different components or scenarios, calculate power consumption or energy per task.</p>
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθηκαν διάγραμμα βλοχκόπησης, ακολουθία εντολών, ή περιγραφή κινδύνου, υπολογίστε τον αριθμό των κύκλων stall ή τον resulting CPI.</p>
             </div>
             <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• Dynamic power equation: P = α × C × V² × f<br>
-                • Static power (often given or assumed constant in problems)<br>
-                • Energy = Power × Time<br>
-                • May need to calculate total system power from components<br>
-                • Energy per instruction or per task frequently requested</p>
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• 5-etάδιο βλοχκόπωση: IF, ID, EX, MEM, WB<br>
+                • Τύποι κινδύνων: δεδομένων (RAW), έλεγχο (κλάδωση), δομ Ereignis<br>
+                • Μέχανισμοι πρόοδος/περימו</p>
+                <p>• Εισαγωγή πα кількість for hazard resolution</p>
+                <p>• Πρόβλεψη κλάδωσης και υπολογισμός ποινής</p>
             </div>
             <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΑΣΙΑ ΛΥΣΗΣ</h4>
                 <ol>
-                    <li>Identify all power-consuming components and their parameters</li>
-                    <li>For each component: P_dynamic = α × C × V² × f</li>
-                    <li>Add static power if significant: P_total = P_dynamic + P_static</li>
-                    <li>For total system: sum power of all components</li>
-                    <li>To find energy: E = P_total × T</li>
-                    <li>For energy per instruction: divide total energy by instruction count</li>
-                    <li>May need to solve for missing variable given power/energy constraint</li>
+                    <li>Αναγνωρίστε την ακολουθία οδηγιών και τις εξαρτήσεις</li>
+                    <li>Για κάθε οδηγία, καθορίστε αν εξαρτάται από προηγούμενα μη ολοκληρωμένες οδηγίες</li>
+                    <li>Ελέγξτε αν η πρόοδος μπορεί να λύσει την εξάρτηση (διαδρομές EX→EX, EX→MEM, MEM→MEM)</li>
+                    <li>Αν η πρόοδος δεν μπορεί να λύσει, εισαγάγετε παύσεις (β divisions) στη βλοχκόπωση</li>
+                    <li>Για κινδύνους έλεγχου: καθορίστε αν η κλάδωση είναι πιάλη/μη πιάλή, προβλέψτε το αποτέλεσμα</li>
+                    <li>Υπολογίστε το συνολικό αριθμό παύσεων και CPI = 1 + (συνολικές παύσεις / αριθμός οδηγιών)</li>
+                    <li>Εναλλακτικά: ζωγραφίστε διάγραμμα χρόνου βλοχκόπησης και μετράστε τα άδεια slots</li>
                 </ol>
             </div>
             <div class="problem-section">
-                <h4>Formula(s)</h4>
+                <h4>Τύποι</h4>
+                <p>• Ιδανικός CPI = 1 (ιδι několik brown pipeline χωρίς παύσεις)</p>
+                <p>• Πραγματικός CPI = 1 + (Μέσος αριθμός παύσεων ανά οδηγία)</p>
+                <p>• Ταχύーユpth Sarm = Ιδεдéalный ир pipelined Время / Фактическое ир pipelined Время</p>
+                <p>• Ποινή κλάδωσης = συνήθως 1-2 κύκli в зависимости от времени разрешения</p>
+            </div>
+            <div class="problem-section">
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Λήθη ότι η πρόoδος μπορεί να λύσει πολλούς κινδύνους δεδομένων<br>
+                • Λανθασμένη ταυτοποίηση того, когда проход невозможен (например, опасность загрузки-использования требует задержки)<br>
+                • Λανθασμένες тдоки в прогнозировании ветвления<br>
+                • Не учитывая структурные опасности (конфликты ресурсов)<br>
+                • Неправильный подсчет циклов задержки в диаграмме времени конвейера<br>
+                • σύγχυση latency (время для одной инструкции) с пропускной способностью (инструкций за цикл)</p>
+            </div>
+        </div>
+
+        <div class="problem-type">
+            <h3>4. Πρόβλημα Διαστημάτων IEEE 754</h3>
+            <div class="problem-section">
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθηκε αριθμός σε μορφή IEEE 754 ή ερώτημα για τις αναπα εφευρζόμενους αριθμούς γύρω από μια τιμή, υπολογίστε το διάστημα μεταξύ consecutive floating-point numbers (διαστήματος) σε μια determinada μέγεθος.</p>
+            </div>
+            <div class="problem-section">
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• IEEE 754 μονοπλά τιξ: 1-bit sign, 8-bit εκθέτης, 23-bit fraction<br>
+                • Κανονικοί αριθμοί: τιμή = (-1)^s × (1 + f) × 2^(e-127) όπου f είναι το fraction<br>
+                • Διαστήματα μεταξύ αριθμ εκθέτη ε: 2^(ε-127-23) = 2^(ε-150)<br>
+                • Για αριθμούς στο διάστημα [2^ε, 2^(ε+1)), το διάστημα είναι σταθερό = 2^(ε-23)<br>
+                • Ειδική διαχείριση για de αποτρυπαν νύmeros και τα όρια δυνάμεως δύο</p>
+            </div>
+            <div class="problem-section">
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΑΣΙΑ ΛΥΣΗΣ</h4>
+                <ol>
+                    <li>Καθορίστε τον εύρος εκθέτη του αριθμού</li>
+                    <li>Για κανονικούς αριθμούς:διάστημα = 2^(εκθέτης - 127 - 23) = 2^( εκθέτης - 150)</li>
+                    <li>Για αποτρυπαν numerώτα: διάστημα = 2^(-126 - 23) = 2^-149 (ελάχιστο θετικό αποτρυπαν αριθμό)</li>
+                    <li>Στην ακριβή δύναμη του δύο, προσέξτε ποιό πλευρά του ορίου είστε</li>
+                    <li>Μπορεί να χρειαστεί η μετατροπή μεταξύ δεκαδικού, δυαδικού και εξαδεκαδικού αντιπροσωπευτικού</li>
+                </ol>
+            </div>
+            <div class="problem-section">
+                <h4>Τύποι</h4>
+                <p>• Για κανονικό αριθμό με εκθέτη E: διάστημα = 2^(E-150)<br>
+                • όπου E = ο ριπilizind εκθέτης (μη τρώγ ωetz το πεδίο εκθέτη της προ Bias τι)<suffix>
+                • Προσθετικός εκθέτης = E + 127<br>
+                • Απο απόσταση από την τιμή 2^E = 2^(E-23)</p>
+            </div>
+            <div class="problem-section">
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• σύγχυση του προčástiénτι exposantτι field με τον actual exposant<br>
+                • Λήθη να αφαιρέσετε 127 από τον προ'exposition exposant για να πάρετε τον actual exposant<br>
+                • Λανθασμένος υπολογισμός της colyüs των bit το fraction<br>
+                • Denial αν προσ月下旬 leading 1 για normal numbers<br>
+                • Αгре упущения de у и denormalari чисел и диапазона subnormaly<br>
+                • Off-by-one ошибки на границах степеней двойки</p>
+            </div>
+        </div>
+
+        <div class="problem-type">
+            <h3>5. Πρόβλημα Σύνταξης/Ενέργειας Συγκρίiting</h3>
+            <div class="problem-section">
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθηκαν capacitancia, τά�υση, συχνότητα, активный фактор για διάφορες συνιστώσες ή scenes, υπολογίστε τη καταναλώσή δύναμης ή ενέργειας ανά εργασία.</p>
+            </div>
+            <div class="problem-section">
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• Εξίσωση δυναμικής δυναμικής: P = α × C × V² × f<br>
+                • Στατική δύναμη (συχνά παρεχόμενη ή υποθετική σταθερή στα προβλήματα)<br>
+                • Ενέργεια = Δύναμος × Χρόνος<br>
+                • Ίδη wanting να υπολογίσουμε την συνολική δύναμη από τις συνιστώσες<br>
+                • Ἐνέργεια ανά εντολή ή ανά lokakuών ζήτησης ἀπαιτούσются zufolge</p>
+            </div>
+            <div class="problem-section">
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΛΙΙΑ ΛΥΣΗΣ</h4>
+                <ol>
+                    <li>Αναγνωρίστε всички συστατικά που καταναλώνουν δύναμη και τα παραμέτρους τους</li>
+                    <li>Για κάθε συστατικό: P_dynamic = α × C × V² × f</li>
+                    <li>Προσθέστε στατική δύναμη, αν είναι σημαντική: P_total = P_dynamic + P_static</li>
+                    <li>Για σύνολο: άθροισμα τη δύναμη όλων των συστατικών</li>
+                    <li>Γαι να βρείτε την ενέργεια: E = P_total × T</li>
+                    <li>Για ενέργεια ανά εντολή: διαιρέστε την συνολική ενέργεια με τον αριθμό των εντολών</li>
+                    <li>Αν χρειάζεται, λύστε για την χαμένη μεταβλητή δεδομένη περιορισμό δύναμης/ενέργειας</li>
+                </ol>
+            </div>
+            <div class="problem-section">
+                <h4>Τύποι</h4>
                 <p>• P_dynamic = α × C × V² × f<br>
                 • P_total = P_dynamic + P_static<br>
                 • E = P × t<br>
-                • Energy per instruction = E / IC</p>
+                • Ενέργεια ανά εντολή = E / IC</p>
             </div>
             <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Forgetting to square the voltage (V² term)<br>
-                • Using peak vs. average values incorrectly<br>
-                • Not accounting for activity factor (α) - often forgotten or assumed 1<br>
-                • Unit conversion errors (pF to F, ns to s, etc.)<br>
-                • Confusing power and energy calculations<br>
-                • Neglecting static power when it's significant<br>
-                • Incorrectly allocating power to different components</p>
-            </div>
-        </div>
-
-        <div class="problem-type">
-            <h3>7. Single-cycle vs Multicycle Problem</h3>
-            <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given functional unit delays, compare clock cycle time, CPI, and execution time between single-cycle and multi-cycle implementations.</p>
-            </div>
-            <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• Single-cycle: one clock cycle per instruction, long cycle time<br>
-                • Multi-cycle: multiple clock cycles per instruction, shorter cycle time<br>
-                • Trade-off between cycle time and CPI<br>
-                • Knowing typical cycle counts for different instruction types in multi-cycle</p>
-            </div>
-            <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
-                <ol>
-                    <li><strong>For single-cycle:</strong><br>
-                    &nbsp;&nbsp;• Clock period = max(delay over all possible instruction paths)<br>
-                    &nbsp;&nbsp;• CPI = 1 for all instructions<br>
-                    &nbsp;&nbsp;• Time = IC × T_clock</li>
-                    <li><strong>For multi-cycle:</strong><br>
-                    &nbsp;&nbsp;• Determine cycle time = max(latency of any single functional unit/stage)<br>
-                    &nbsp;&nbsp;• Assign cycle counts to instruction types (e.g., load=5, store=4, ALU=3, branch=3)<br>
-                    &nbsp;&nbsp;• Calculate overall CPI = Σ(fraction_i × cycles_i)<br>
-                    &nbsp;&nbsp;• Time = IC × CPI × T_clock</li>
-                    <li>Compare execution times or throughputs</li>
-                </ol>
-            </div>
-            <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>• Single-cycle: T_clock = max(path_delays), CPI = 1<br>
-                • Multi-cycle: T_clock = max(unit_delays), CPI = Σ(fraction_i × cycles_i)<br>
-                • Speedup_multi_vs_single = Time_single / Time_multi</p>
-            </div>
-            <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Using wrong cycle counts for instruction types in multi-cycle model<br>
-                • Forgetting that single-cycle CPI is always 1 (by definition)<br>
-                • Miscalculating the maximum path delay for single-cycle<br>
-                • Not accounting for different instruction mixes when comparing<br>
-                • Forgetting to include necessary overhead in cycle time calculations</p>
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Λήθη τετραγώνωσης της τάσης (όρος V²)<br>
+                • Χρήση extreme vs. μέσης τιμές λάθος<br>
+                • Μηambilimά faktor δραστηριότητας (α) - συχνά λιнонтжагено ή υποθέτεται 1<br>
+                • Σφάλματα μετατροπής μονάδων (pF σε F, ns σε s κ.λπ.)<br>
+                • σύγχυση υπολογισμών δύναμης και ενέργειας<br>
+                • Αμεληten статinic силой, όταν вона значiтьна<br>
+                • Анитехоорно распределение мощности между разными компонентами</p>
             </div>
         </div>
 
         <div class="problem-type">
-            <h3>8. Cost Analysis Problem</h3>
+            <h3>6. Πρόβλημα Μονοκύκλιος vs Πολυκύκλιος Διαδromoυ</h3>
             <div class="problem-section">
-                <h4>How to Recognize</h4>
-                <p>Given die size, wafer size, defect rate, yield, calculate cost per chip or similar manufacturing economics.</p>
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθούνες οι καθυστερήσεις λειτουργικών μονάδων, συγκρίνετε τον χρόνο période, CPI, και χρόνο εκτέλεσης μεταξύ ενδοτελουшения και πολυτε מועлів υλοποιήσεων.</p>
             </div>
             <div class="problem-section">
-                <h4>Required Knowledge</h4>
-                <p>• Basic yield modeling (often simplified)<br>
-                • Dies per wafer calculation (area-based)<br>
-                • Good dies per wafer = Dies per wafer × Yield<br>
-                • Cost per die = Wafer cost / Good dies per wafer<br>
-                • May include testing, packaging, and other costs</p>
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• Μονοκύκλιος: ένα κύκλο periodo ανά εντολή, μακρύς χρόνος periodo<br>
+                • Πολυκύκλιος: πολλά κύκλια periodo ανά εντολή, μικρός χρόνος periodo<br>
+                • Αntithέση ανάμεσα στον χρόνο periodo και CPI<br>
+                • Γνώριση των τυπικών αριθμών цикλів для різних типів інструкцій у багатоцикловій реалізації</p>
             </div>
             <div class="problem-section">
-                <h4>Exact Solution Procedure</h4>
+                <h4>ΕξΑΚΡΙΒΗ ΔΙΑΔΙΚΛΣΙΑ ΛΥΣΗΣ</h4>
                 <ol>
-                    <li>Calculate die area (usually given or derivable)</li>
-                    <li>Calculate dies per wafer ≈ π × (wafer_radius)^2 / die_area</li>
-                    <li>Apply yield to get good dies per wafer</li>
-                    <li>Calculate cost per good die = wafer_cost / good_dies_per_wafers</li>
-                    <li>Add testing/packaging costs if required</li>
-                    <li>May need to solve for missing variable given cost constraint</li>
+                    <li><strong>Για μο노κύκλιο:</strong><br>
+                    &nbsp;&nbsp;• Χρόνος ПеriODOΥ = max(задержка по всем возможным путям инструкций)<br>
+                    &nbsp;&nbsp;• CPI = 1 για всіх інструкцій<br>
+                    &nbsp;&nbsp;• Χρόνος = IC × T_периодо</li>
+                    <li><strong>Для багатоциклового:</strong><br>
+                    &nbsp;&nbsp;• Визначте час ПеriODOУ = max(затримка будь-якої окремої функціональної одиниці/етапу)<br>
+                    &nbsp;&nbsp;• Присвойте кількість тактів типам інструкцій (наприклад, навантаження=5, зберігання=4, ALU=3, гілка=3)<br>
+                    &nbsp;&nbsp;• Обчисліть загальний CPI = Σ(фракція_i × тактів_i)<br>
+                    &nbsp;&nbsp;• Час = IC × CPI × T_периодо</li>
+                    <li>Порівняйте часи виконання або пропускну здатність</li>
                 </ol>
             </div>
             <div class="problem-section">
-                <h4>Formula(s)</h4>
-                <p>• Dies per wafer ≈ (π × W^2) / A_die  (W = wafer radius, A_die = die area)<br>
-                • Good dies = Dies per wafer × Yield<br>
-                • Cost per die = Wafer cost / Good dies<br>
-                • May use more complex yield models: Yield = 1 / (1 + (Defects per unit area × A_die)^n)</p>
+                <h4>Τύποι</h4>
+                <p>• Μονοκύκλιος: T_pepolu = max(path_delays), CPI = 1<br>
+                • Πολυκύκλιος: T_pepoul = max(unit_delays), CPI = Σ(фракція_i × тактів_i)<br>
+                • Ταχύーユpσρμоltυltιυltιυ =Время_однотактового_Выполнения / Время_многтактового_Выполнения</p>
             </div>
             <div class="problem-section">
-                <h4>Typical Traps</h4>
-                <p>• Using wafer diameter instead of radius in area calculation<br>
-                • Forgetting the π in circular area calculation<br>
-                • Mishandling yield percentages (using 85 as 85 instead of 0.85)<br>
-                • Not accounting for wafer edge loss in dies per wafer calculation<br>
-                • Confusing defect rate with yield<br>
-                • Overly complex yield models when simple linear model suffices for problems</p>
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Χρήştion лονhic count-ів для типів інструкцій у багатоцикловій моделі<br>
+                • Λήθη ότι монокycлοwny CPI винаги дорівнює 1 (за определенностью)<br>
+                • Λανθασμένος υπολογισμός του hurt.substr.path_delay για μονοκύκλιο<br>
+                • Μη cálculo διαφορετικά compass-μικτές για σύγκριση<br>
+                • Λήθη να συμπεριλάβετε τον αναγκαίο overdose στο υπολογισμό χρόνου period</p>
+            </div>
+        </div>
+
+        <div class="problem-type">
+            <h3>7. Πρόβλημα Ανάλυσης Κόστους</h3>
+            <div class="problem-section">
+                <h4>Πώς να αναγνωρίζετε</h4>
+                <p>Δόθηκαν μέγεθος die, μέγεθος wafer, ποσοστό defeктов, απόδοση, υπολογίστε το κόστος ανά χिप ή παρόμοια οικονομική κατασκευα.</p>
+            </div>
+            <div class="problem-section">
+                <h4>Απαιτούμενες Γνώσεις</h4>
+                <p>• Βασική μοντελοποίηση απόδοσης (συνήθως απαιτηση ευ)+</p>
+                <p>• Υπολόγισος dies per wafer (με βάση την επι zdobhon)</p>
+                <p>• Ολο καλοί dies per wafer = Dies per wafer × Αποδοση<br>
+                • Κόστος ανά die = Κόστος wafer / Ολο καλοί dies per wafer<br>
+                • Μπορεί να περιGα δοκιμαστικές, συσκευασίες, και άλλα έξοδα</p>
+            </div>
+            <div class="problem-section">
+                <h4>ΕΞΑΚΡΙΒΗ ΔΙΑΔΙΚΛΣΙΑ ΛΥΣΗΣ</h4>
+                <ol>
+                    <li>Υπολόγισε την επι derivatioν die (συχνά δίδεται ή μπορεί να προκύψει)</li>
+                    <li>Υπολόγισε dies per wafer ≈ π × (ακτίνα wafer)^2 / επι derivatioν die</li>
+                    <li>Εφ ficouте фильтр为了得到完美的芯片数量</li>
+                    <li>Υπολόγισε κόστος ανά die = κόστος wafer / ολο καλοί dies per wafer</li>
+                    <li>Προσθέστε έξοδα δοκιμής/συวมраκжоης αν απαιτούνται</li>
+                    <li>Μπορεί να χρειαστεί να lambda : μεταβλητήθεί για ανω&μος μεταβλητή δεδομένα κόστους περιορισμό</li>
+                </ol>
+            </div>
+            <div class="problem-section">
+                <h4>Τύποι</h4>
+                <p>• Dies per wafer ≈ (π × W^2) / A_die  (W = ακτίνα wafer, A_die = επι derivatioν die)<br>
+                • Ολο καλοί dies = Dies per wafer × Αποδοση<br>
+                • Κόστος ανά die = Κόστος wafer / Ολο καλοί dies<br>
+                • Μπορεί να χρησιμοποιηTου βια más πολύπλοκα μοντέla απόδοσης: Αποδοση = 1 / (1 + (Defects per unit area × A_die)^n)</p>
+            </div>
+            <div class="problem-section">
+                <h4>Τυπικοί Τράπους</h4>
+                <p>• Χρήση διαμέτρου wafer αντί του ακτίνα στον υπολογισμό επι derivatoν.<br>
+                • Λήτη του π στον υπολογισμό επι derivatoν.<br>
+                • Λανθασμένη-ε解释 del rendimiento (usando 85 como 85 en lugar de 0,85)<br>
+                • Não accounting para a borda do wafer no cálculo de dies por wafer<br>
+                • Confusão entre taxa de defeitos e rendimento<br>
+                • Modelos excessivamente complexos de rendimento quando o modelo linear simples é suficiente para as tareas</p>
             </div>
         </div>
     `;
@@ -857,96 +858,95 @@ function loadFormulaSheet() {
     const formulaContainer = document.querySelector('#formulas .formula-sheet');
     if (!formulaContainer) return;
 
-    // Load key formulas from FORMULAS.md
+    // Φόρτωση βασικών τύπων από FORMULAS.md
     formulaContainer.innerHTML = `
         <div class="content-section">
-            <h3>Essential Formulas</h3>
+            <h3>Βασικοί Τύποι</h3>
             <div class="search-box">
-                <input type="text" id="formula-search" placeholder="Search formulas...">
+                <input type="text" id="formula-search" placeholder="Αναζήτηση τύπων...">
             </div>
             <div id="formula-list">
-                <!-- Formulas will be loaded here -->
+                <!-- Τύποι θα φαθούν εδώ -->
                 <div class="formula-box">
-                    <h4>CPU Execution Time</h4>
+                    <h4>Χρόνος Εκτέλεσης CPU</h4>
                     <div class="formula">T = IC × CPI / f</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">T:</span><span class="variable-def">CPU execution time (seconds)</span></div>
-                        <div class="variable"><span class="variable-name">IC:</span><span class="variable-def">Instruction count (number of instructions)</span></div>
-                        <div class="variable"><span class="variable-name">CPI:</span><span class="variable-def">Cycles per instruction (average)</span></div>
-                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Clock frequency (Hz)</span></div>
+                        <div class="variable"><span class="variable-name">T:</span><span class="variable-def">Χρόνος εκτέλεσης CPU (oseconds)</span></div>
+                        <div class="variable"><span class="variable-name">IC:</span><span class="variable-def">Αριθμός οδηγιών (αριθμός εντολών)</span></div>
+                        <div class="variable"><span class="variable-name">CPI:</span><span class="variable-def">Κύκλοι ανά εντολή (μέσος)</span></div>
+                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Συχνότητα ρολογιού (Hz)</span></div>
                     </div>
-                    <p><strong>When to use:</strong> Calculating execution time given instruction mix and clock speed</p>
-                    <p><strong>When NOT to use:</strong> When you need to find CPI or frequency directly (use rearranged forms)</p>
-                    <p><strong>Example:</strong> If IC = 4×10⁹ instructions, CPI = 2.5, f = 2×10⁹ Hz → T = (4×10⁹ × 2.5) / (2×10⁹) = 5 seconds</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Υπολογισμός χρόνου εκτέλεσης δεδομένου الخلطة εντολών και ταχύτητας ρολογιού</p>
+                    <p><strong> Όχι όταν να χρησιμοποιείται:</strong> Όταν χρειάζεται να βρεις CPI ή συχνότητα άμεσα ( χρησιμοποίησε διαταραχ乎 varias)</p>
+                    <p><strong>Παράδειγμα:</strong> Αν IC = 4×10⁹ οδηγίες, CPI = 2.5, f = 2×10⁹ Hz → T = (4×10⁹ × 2.5) / (2×10⁹) = 5 δευτερόλεπτα</p>
                 </div>
 
                 <div class="formula-box">
-                    <h4>MIPS Calculation</h4>
+                    <h4>Υπολογισμός MIPS</h4>
                     <div class="formula">MIPS = f / (CPI × 10⁶)</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">MIPS:</span><span class="variable-def">Millions of Instructions Per Second</span></div>
-                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Clock frequency (Hz)</span></div>
-                        <div class="variable"><span class="variable-name">CPI:</span><span class="variable-def">Cycles per instruction</span></div>
+                        <div class="variable"><span class="variable-name">MIPS:</span><span class="variable-def">Εκατομμυріες Οδηγίες ανά δευτερόλεπτο</span></div>
+                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Συχνότητα ρολογιού (Hz)</span></div>
+                        <div class="variable"><span class="variable-name">CPI:</span><span class="variable-def">Κύκλοι ανά εντολή</span></div>
                     </div>
-                    <p><strong>When to use:</strong> Calculating processor performance</p>
-                    <p><strong>Example:</strong> f = 3×10⁹ Hz, CPI = 1.5 → MIPS = (3×10⁹) / (1.5 × 10⁶) = 2000 MIPS</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Υπολογισμός απόδοσης επεξεργαστή</p>
+                    <p><strong>Παράδειγμα:</strong> f = 3×10⁹ Hz, CPI = 1.5 → MIPS = (3×10⁹) / (1.5 × 10⁶) = 2000 MIPS</p>
                 </div>
 
                 <div class="formula-box">
-                    <h4>Speedup Calculation</h4>
-                    <div class="formula">Speedup = T_old / T_new</div>
+                    <h4>Υπολογισμός Ταχύーユpth Sarm</h4>
+                    <div class="formula">Ταχύーユpth Sarm = T_palai / T_andais</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">Speedup:</span><span class="variable-def">Performance improvement ratio</span></div>
-                        <div class="variable"><span class="variable-name">T_old:</span><span class="variable-def">Original execution time</span></div>
-                        <div class="variable"><span class="variable-name">T_new:</span><span class="variable-def">Improved execution time</span></div>
+                        <div class="variable"><span class="variable-name">Ταχύーユpth Sarm:</span><span class="variable-def">Λόγος βελτίωσης απόδοσης</span></div>
+                        <div class="variable"><span class="variable-name">T_palai:</span><span class="variable-def">Αρχικός χρόνος εκτέλεσης</span></div>
+                        <div class="variable"><span class="variable-name">T_andais:</span><span class="variable-def">Βελτιωμένος χρόνος εκτέλεσης</span></div>
                     </div>
-                    <p><strong>When to use:</strong> Comparing performance before/after optimization</p>
-                    <p><strong>When NOT to use:</strong> When calculating Amdahl's Law scenarios</p>
-                    <p><strong>Example:</strong> T_old = 10s, T_new = 4s → Speedup = 10/4 = 2.5x improvement</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Συγκριση απόδοσης před/пост βελτίωση</p>
+                    <p><strong> Όχι όταν να χρησιμοποιείται:</strong> Όταν υπολογίζετε το Co théorème de l'amendela</p>
+                    <p><strong>Παράδειγμα:</strong> T_palai = 10s, T_andais = 4s → Ταχύーユpth Sarm = 10/4 = 2.5x βελτίωση</p>
                 </div>
 
                 <div class="formula-box">
-                    <h4>Amdahl's Law</h4>
-                    <div class="formula">Speedup = 1 / [(1-f) + f/k]</div>
+                    <h4>Νόμος του Amdahl</h4>
+                    <div class="formula">Ταχύーユpth Sarm = 1 / [(1-f) + f/k]</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Fraction of execution time that can be improved</span></div>
-                        <div class="variable"><span class="variable-name">k:</span><span class="variable-def">Speedup of the improved portion</span></div>
+                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Μέρος χρόνου εκτέλεσης που μπορεί να βελτιωθεί</span></div>
+                        <div class="variable"><span class="variable-name">k:</span><span class="variable-def">Ταχύーユpth Sarm του βελτιωμένου μέρους</span></div>
                     </div>
-                    <p><strong>When to use:</strong> Calculating theoretical speedup from parallel enhancement</p>
-                    <p><strong>Example:</strong> f = 0.6 (60% parallelizable), k = 4 (4x speedup) → Speedup = 1 / [(1-0.6) + 0.6/4] = 1 / [0.4 + 0.15] = 1.82x</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Υπολογισμός θεωρητικού ταχύーユpth Sarm από παρελλαλη βελτιωση</p>
+                    <p><strong>Παράδειγμα:</strong> f = 0.6 (60% παρελλωτοποιήσιμο), k = 4 (4x ταχύーユpth Sarm) → Ταχύーユpth Sarm = 1 / [(1-0.6) + 0.6/4] = 1 / [0.4 + 0.15] = 1.82x</p>
                 </div>
 
                 <div class="formula-box">
-                    <h4>Dynamic Power Consumption</h4>
+                    <h4>Καταναλώ daiteke Dynamic Power</h4>
                     <div class="formula">P = α × C × V² × f</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">P:</span><span class="variable-def">Dynamic power (Watts)</span></div>
-                        <div class="variable"><span class="variable-name">α:</span><span class="variable-def">Activity factor (0-1)</span></div>
-                        <div class="variable"><span class="variable-name">C:</span><span class="variable-def">Load capacitance (Farads)</span></div>
-                        <div class="variable"><span class="variable-name">V:</span><span class="variable-def">Supply voltage (Volts)</span></div>
-                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Clock frequency (Hz)</span></div>
+                        <div class="variable"><span class="variable-name">P:</span><span class="variable-def">Δυναμική δύναμη (Watt)</span></div>
+                        <div class="variable"><span class="variable-name">α:</span><span class="variable-def">Фактор активности (0-1)</span></div>
+                        <div class="variable"><span class="variable-name">C:</span><span class="variable-def">Обеспечивающая нагрузка (Фарад)</span></div>
+                        <div class="variable"><span class="variable-name">V:</span><span class="variable-def">Напряжение питания (Вольт)</span></div>
+                        <div class="variable"><span class="variable-name">f:</span><span class="variable-def">Частота тактового сигнала (Герц)</span></div>
                     </div>
-                    <p><strong>When to use:</strong> Calculating power consumption of digital circuits</p>
-                    <p><strong>Example:</strong> α = 0.2, C = 100×10⁻¹² F, V = 1.0 V, f = 2×10⁹ Hz → P = 0.2 × 100×10⁻¹² × 1.0² × 2×10⁹ = 0.04 W = 40 mW</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Υπολογισμός καταναλώσης δύναмы ψηφιακών κυκλωμάτων</p>
+                    <p><strong>Παράδειγμα:</strong> α = 0.2, C = 100×10⁻¹² F, V = 1.0 V, f = 2×10⁹ Hz → P = 0.2 × 100×10⁻¹² × 1.0² × 2×10⁹ = 0.04 W = 40 mW</p>
                 </div>
 
                 <div class="formula-box">
-                    <h4>Average Memory Access Time (AMAT)</h4>
-                    <div class="formula">AMAT = Hit_time + Miss_rate × Miss_penalty</div>
+                    <h4>Μέσος Χρόνος Πρόσβασης στη Μνήμη (AMAT)</h4>
+                    <div class="formula">AMAT = Χρόνος当たりт + Ποσοστό χαώ × Επιπρόσθετος χρόνος χαώ</div>
                     <div class="variables">
-                        <div class="variable"><span class="variable-name">AMAT:</span><span class="variable-def">Average memory access time</span></div>
-                        <div class="variable"><span class="variable-name">Hit_time:</span><span class="variable-def">Time to access cache on hit</span></div>
-                        <div class="variable"><span class="variable-name">Miss_rate:</span><span class="variable-def">Fraction of accesses that miss in cache</span></div>
-                        <div class="variable"><span class="variable-name">Miss_penalty:</span><span class="variable-def">Additional time to fetch from lower level</span></div>
+                        <div class="variable"><span class="variable-name">AMAT:</span><span class="variable-def">Μέσος χρόνος πρόσβασης στη μνήμη</span></div>
+                        <div class="variable"><span class="variable-name">Χρόνος当たりт:</span><span class="variable-def">Χρόνος πρόσβασης στην cache σε περίπτωση fortunate</span></div>
+                        <div class="variable"><span class="variable-name">Ποσοστό χαώ:</span><span class="variable-def">Ακνεşαşit тprotas, אשר<|reserved_token_163831|>协同编辑器</div>
                     </div>
-                    <p><strong>When to use:</strong> Calculating effective memory access time</p>
-                    <p><strong>Example:</strong> Hit_time = 1 ns, Miss_rate = 0.05, Miss_penalty = 100 ns → AMAT = 1 + 0.05×100 = 1 + 5 = 6 ns</p>
+                    <p><strong>Όταν να χρησιμοποιείται:</strong> Υπολογισμός του αποτελεσματικού χρόνος πρόσβασης στη μνήμη</p>
+                    <p><strong>Παράδειγμα:</strong> Χρόνος当たりт = 1 ns, Ποσοστό χαώ = 0.05, Επιπρόσθετος χρόνος χαώ = 100 ns → AMAT = 1 + 0.05×100 = 1 + 5 = 6 ns</p>
                 </div>
             </div>
         </div>
     `;
 
-    // Add search functionality
+    // Προσθήκη λειτουργίας αναζήτησης
     const searchInput = document.getElementById('formula-search');
     if (searchInput) {
         searchInput.addEventListener('input', function() {
@@ -974,15 +974,15 @@ function loadUnitConversion() {
 
     conversionContainer.innerHTML = `
         <div class="content-section">
-            <h3>Unit Conversion Cheat Sheet</h3>
+            <h3>Φυλλάδιο Μετατροπής Μονάδων</h3>
 
             <div class="conversion-table">
                 <thead>
                     <tr>
-                        <th>Prefix</th>
-                        <th>Symbol</th>
-                        <th>Factor</th>
-                        <th>Example</th>
+                        <th>Πρόθεμα</th>
+                        <th>Σύμβολο</th>
+                        <th>Παραγόντι</th>
+                        <th>Παράδειγμα</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1006,13 +1006,13 @@ function loadUnitConversion() {
                     </tr>
                     <tr>
                         <td>kilo</td>
-                        <td>k</td>
+                        <td>k</th>
                         <td>10³</td>
                         <td>1 kHz = 10³ Hz</td>
                     </tr>
                     <tr>
-                        <td></td>
-                        <td>(base)</td>
+                        <td></th>
+                        <td>(βαστικό)</th>
                         <td>10⁰</td>
                         <td>1 Hz = 1 Hz</td>
                     </tr>
@@ -1043,1300 +1043,13 @@ function loadUnitConversion() {
                 </tbody>
             </table>
 
-            <h4>Frequency ↔ Time Conversions</h4>
+            <h4> Μετατροπές Συχνότητας ↔ Χρόνου</h4>
             <div class="visual-guide">
                 <div class="conversion-block">
-                    <h4>GHz to Hz</h4>
+                    <h4>GHz σε Hz</h4>
                     <div class="conversion-value">× 10⁹</div>
                     <div class="conversion-unit">Hz</div>
                 </div>
                 <div class="conversion-block">
-                    <h4>MHz to Hz</h4>
-                    <div class="conversion-value">× 10⁶</div>
-                    <div class="conversion-unit">Hz</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>Hz to GHz</h4>
-                    <div class="conversion-value">÷ 10⁹</div>
-                    <div class="conversion-unit">GHz</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>Hz to MHz</hdiv>
-                    <div class="conversion-value">÷ 10⁶</div>
-                    <div class="conversion-unit">MHz</div>
-                </div>
-            </div>
-
-            <div class="visual-guide">
-                <div class="conversion-block">
-                    <h4>s to ns</h4>
-                    <div class="conversion-value">× 10⁹</div>
-                    <div class="conversion-unit">ns</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>ns to s</h4>
-                    <div class="conversion-value">× 10⁻⁹</div>
-                    <div class="conversion-unit">s</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>s to ps</h4>
-                    <div class="conversion-value">× 10¹²</div>
-                    <div class="conversion-unit">ps</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>ps to s</h4>
-                    <div class="conversion-value">× 10⁻¹²</div>
-                    <div class="conversion-unit">s</div>
-                </div>
-            </div>
-
-            <h4>Capacitance Conversions</h4>
-            <div class="visual-guide">
-                <div class="conversion-block">
-                    <h4>pF to F</h4>
-                    <div class="conversion-value">× 10⁻¹²</div>
-                    <div class="conversion-unit">F</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>nF to F</h4>
-                    <div class="conversion-value">× 10⁻⁹</div>
-                    <div class="conversion-unit">F</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>μF to F</h4>
-                    <div class="conversion-value">× 10⁻⁶</div>
-                    <div class="conversion-unit">F</div>
-                </div>
-            </div>
-
-            <div class="visual-guide">
-                <div class="conversion-block">
-                    <h4>F to pF</h4>
-                    <div class="conversion-value">× 10¹²</div>
-                    <div class="conversion-unit">pF</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>F to nF</h4>
-                    <div class="conversion-value">× 10⁹</div>
-                    <div class="conversion-unit">nF</div>
-                </div>
-                <div class="conversion-block">
-                    <h4>F to μF</h4>
-                    <div class="conversion-value">× 10⁶</div>
-                    <div class="conversion-unit">μF</div>
-                </div>
-            </div>
-
-            <h4>Common Course Conversions</h4>
-            <ul>
-                <li><strong>GHz to Hz:</strong> Multiply by 1,000,000,000 (×10⁹)</li>
-                <li><strong>MHz to Hz:</strong> Multiply by 1,000,000 (×10⁶)</li>
-                <li><strong>ns to s:</strong> Multiply by 0.000000001 (×10⁻⁹)</li>
-                <li><strong>ps to s:</strong> Multiply by 0.000000000001 (×10⁻¹²)</li>
-                <li><strong>pF to F:</strong> Multiply by 0.000000000001 (×10⁻¹²)</li>
-                <li><strong>Percent to fraction:</strong> Divide by 100</li>
-            </ul>
-
-            <div class="alert-box alert-warning">
-                <h4>⚠️ Common Unit Mistakes to Avoid</h4>
-                <ul>
-                    <li>Using GHz directly instead of converting to Hz (off by 10⁹)</li>
-                    <li>Using period instead of frequency (forgetting to invert)</li>
-                    <li>Using pF instead of F in power calculations (off by 10¹²)</li>
-                    <li>Confusing ns, μs, ms, s (off by factors of 1000)</li>
-                    <li>Forgetting to square voltage in P = αCV²f formula</li>
-                    <li>Using milliseconds instead of seconds in energy calculations</li>
-                </ul>
-            </div>
-
-            <h4>Conversion Examples</h4>
-            <div class="example-box">
-                <div class="example-title">Example 1: Clock Period Calculation</div>
-                <div class="example-content">
-                    <p><strong>Problem:</strong> A processor runs at 3.2 GHz. What is its clock period?</p>
-                    <p><strong>Solution:</strong></p>
-                    <ul>
-                        <li>f = 3.2 GHz = 3.2 × 10⁹ Hz</li>
-                        <li>T = 1/f = 1/(3.2 × 10⁹) = 0.3125 × 10⁻⁹ s = 0.3125 ns</li>
-                    </ul>
-                    <p><strong>Answer:</strong> 0.3125 ns</p>
-                </div>
-            </div>
-
-            <div class="example-box">
-                <div class="example-title">Example 2: Power Calculation</div>
-                <div class="example-content">
-                    <p><strong>Problem:</strong> Calculate dynamic power for α=0.3, C=50 pF, V=1.2 V, f=2.5 GHz</p>
-                    <p><strong>Solution:</strong></p>
-                    <ul>
-                        <li>C = 50 pF = 50 × 10⁻¹² F</li>
-                        <li>f = 2.5 GHz = 2.5 × 10⁹ Hz</li>
-                        <li>P = α × C × V² × f</li>
-                        <li>P = 0.3 × (50 × 10⁻¹²) × (1.2)² × (2.5 × 10⁹)</li>
-                        <li>P = 0.3 × 50×10⁻¹² × 1.44 × 2.5×10⁹</li>
-                        <li>P = 0.3 × 50 × 1.44 × 2.5 × 10⁻³</li>
-                        <li>P = 0.3 × 180 × 10⁻³ = 54 × 10⁻³ = 0.054 W = 54 mW</li>
-                    </ul>
-                    <p><strong>Answer:</strong> 54 mW</p>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-function loadCommonMistakes() {
-    const mistakesContainer = document.querySelector('#common-mistakes .mistakes-content');
-    if (!mistakesContainer) return;
-
-    mistakesContainer.innerHTML = `
-        <div class="content-section">
-            <h3>Common Mistakes and Traps</h3>
-
-            <div class="mistake-category">
-                <h3>Unit Conversion Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Frequency-Time Confusion</div>
-                    <p>Using frequency (GHz) directly instead of converting to period (seconds) or vice versa.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Always write units explicitly and convert:
-                        <ul>
-                            <li>f_Hz = f_GHz × 10⁹</li>
-                            <li>T_seconds = 1 / f_Hz</li>
-                            <li>T_nanoseconds = 10⁹ / f_Hz</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Capacitance Unit Errors</div>
-                    <p>Forgetting to convert pF to F in power calculations.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Always convert capacitance to Farads:
-                        <ul>
-                            <li>C_F = C_pF × 10⁻¹²</li>
-                            <li>C_F = C_nF × 10⁻⁹</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Time Scale Errors</div>
-                    <p>Confusing nanoseconds, microseconds, milliseconds, seconds.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Memorize:
-                        <ul>
-                            <li>1 second = 10³ ms = 10⁶ μs = 10⁹ ns = 10¹² ps</li>
-                            <li>To go to smaller unit: multiply</li>
-                            <li>To go to larger unit: divide</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mistake-category">
-                <h3>Calculation Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Weighted Average CPI Errors</div>
-                    <p>Incorrectly calculating weighted average CPI (using percentages directly instead of fractions).</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>Always convert percentages to fractions: divide by 100</li>
-                            <li>Verify that Σ(fractions) = 1.0</li>
-                            <li>Estimate: CPI should be between min(CPI_i) and max(CPI_i)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Speedup Calculation Direction</div>
-                    <p>Calculating speedup as T_new/T_old instead of T_old/T_new.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Remember: Speedup = Old/New = Performance_New/Performance_Old
-                        <ul>
-                            <li>If time decreased, speedup > 1</li>
-                            <li>If time increased, speedup < 1 (degradation)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Amdahl's Law Errors</div>
-                    <p>Misidentifying the fraction 'f' or speedup 'k'.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>f = fraction of execution time that can be improved (NOT instruction count unless CPI same)</li>
-                            <li>k = speedup factor of the improved portion (>1 for improvement)</li>
-                            <li>Formula: Speedup = 1 / [(1-f) + f/k]</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mistake-category">
-                <h3>IEEE 754 Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Bias Errors</div>
-                    <p>Using incorrect bias value for exponent (e.g., 128 instead of 127).</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Memorize: single-precision bias = 127
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Hidden Bit Errors</div>
-                    <p>Forgetting the implicit leading 1 for normal numbers.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Remember: normal numbers have format 1.fraction × 2^(exponent-bias)
-                        <ul>
-                            <li>Only denormal numbers (exponent field = 0) have 0.fraction</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Spacing Calculation Errors</div>
-                    <p>Incorrect exponent usage in spacing formula.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>For normal number: spacing = 2^(actual_exponent - 23)</li>
-                            <li>Where actual_exponent = biased_exponent_field - 127</li>
-                            <li>At exact power of two, check which side you're approaching from</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mistake-category">
-                <h3>Pipeline Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Ideal Pipeline Assumptions</div>
-                    <p>Assuming ideal CPI=1 in all pipeline problems without checking for hazards.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Always check for hazards before assuming ideal pipeline
-                        <ul>
-                            <li>Unless problem states "ideal pipeline" or "no hazards"</li>
-                            <li>Draw pipeline diagram when unsure</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Branch Penalty Misunderstanding</div>
-                    <p>Incorrect branch penalty assumption.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>Check when branch condition is evaluated in pipeline</li>
-                            <li>Penalty = number of instructions fetched incorrectly</li>
-                            <li>If prediction used: effective penalty = misprediction_rate × penalty_per_misprediction</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Structural Hazard Oversight</div>
-                    <p>Forgetting resource conflicts that cause stalls.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> List all resource requirements per instruction type and check for conflicts
-                    </div>
-                </div>
-            </div>
-
-            <div class="mistake-category">
-                <h3>Assembly Language Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Register x0 Mistake</div>
-                    <p>Trying to write to register x0 (zero register).</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Remember: x0 is hardwired to 0, writes are ignored, reads always return 0
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Immediate Sign Extension Errors</div>
-                    <p>Not sign-extending immediates when required.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>For I-type, S-type, B-type, J-type immediates: sign-extend to 32 bits</li>
-                            <li>If immediate's MSB is 1, fill upper bits with 1s</li>
-                            <li>If immediate's MSB is 0, fill upper bits with 0s</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Branch Condition Errors</div>
-                    <p>Incorrect evaluation of branch conditions (signed vs unsigned).</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>Signed branches: blt, bge, bltz, bgez</li>
-                            <li>Unsigned branches: bltu, bgeu</li>
-                            <li>Equality: beq, bne (same for signed/unsigned)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mistake-category">
-                <h3>Logical Reasoning Errors</h3>
-                <div class="mistake-item">
-                    <div class="mistake-title">Plausibility Checking</div>
-                    <p>Not checking if answer makes physical sense.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong> Always ask: "Does this answer make sense?"
-                        <ul>
-                            <li>Estimate reasonable ranges before calculating</li>
-                            <li>Check units and orders of magnitude</li>
-                            <li>Negative execution time, cycles, or instruction count are impossible</li>
-                            <li>CPI < 0 or CPI >> 50 for reasonable workloads</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="mistake-item">
-                    <div class="mistake-title">Intermediate Result Errors</div>
-                    <p>Using wrong intermediate value in multi-step problem.</p>
-                    <div class="prevent-box">
-                        <strong>Prevention:</strong>
-                        <ul>
-                            <li>Write down what each variable represents</li>
-                            <li>Check that you're solving for the requested quantity</li>
-                            <li>Keep extra precision in intermediate steps</li>
-                            <li>Verify intermediate results make sense</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="alert-box alert-info">
-                <h4>💡 General Prevention Strategies</h4>
-                <ol>
-                    <li><strong>Write units everywhere</strong> - catches 80% of unit errors</li>
-                    <li><strong>Estimate before calculating</strong> - catches plausibility errors</li>
-                    <li><strong>Check intermediate results</strong> - catches cascading errors</li>
-                    <li><strong>Write formula before plugging numbers</strong> - catches formula selection errors</li>
-                    <li><strong>Review assumptions</strong> - catches assumption violation errors</li>
-                </ol>
-            </div>
-        </div>
-    `;
-}
-
-function loadExamPatterns() {
-    const patternsContainer = document.querySelector('#exam-patterns .exam-patterns-content');
-    if (!patternsContainer) return;
-
-    patternsContainer.innerHTML = `
-        <div class="content-section">
-            <h3>Past Exam Patterns</h3>
-
-            <div class="pattern-card">
-                <h3>Performance Calculation Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">CRITICAL (Every exam)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">30-40% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Easy-Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Given a 2.5 GHz processor with instruction mix: 40% integer (CPI=1), 45% load/store (CPI=2), 15% branch (CPI=3). Calculate the execution time for 4×10⁹ instructions."</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Calculate CPI = Σ(%_i × CPI_i) / 100</li>
-                    <li>Convert clock frequency to period: T_clock = 1/f</li>
-                    <li>Apply formula: Execution Time = IC × CPI × T_clock</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting to convert GHz to Hz or using percentages directly in CPI calculation</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 1 Q1</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>Machine Code Decoding Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">CRITICAL (Every exam)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">15-25% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Decode the following machine code instructions: 0x0031c2b3 and 0xffa28293"</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Convert hex to binary</li>
-                    <li>Extract opcode (bits [6:0])</li>
-                    <li>Determine instruction format based on opcode</li>
-                    <li>Extract relevant fields (rd, rs1, rs2, funct3, funct7, immediate)</li>
-                    <li>Sign-extend immediates where required</li>
-                    <li>Look up opcode/funct3/funct7 to determine instruction</li>
-                    <li>Format as assembly instruction</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting sign extension for immediates or mixing up bit field positions</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 1 Q4</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>Pipeline Hazard and Stall Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">HIGH (Most exams)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">15-20% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium-Hard</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Given the following instruction sequence: lw x1, 0(x2); add x3, x1, x4; sub x5, x1, x6. Identify hazards and calculate stall cycles assuming forwarding is available."</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Identify instruction sequence and dependencies</li>
-                    <li>For each instruction, determine if it depends on previous unfinished instructions</li>
-                    <li>Check if forwarding can resolve the dependency (EX→EX, EX→MEM, MEM→MEM paths)</li>
-                    <li>If forwarding cannot resolve, insert stalls (bubbles) in pipeline</li>
-                    <li>Calculate total stall cycles and CPI = 1 + (total stalls / instruction count)</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting that load-use hazard requires 1 stall even with forwarding</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 2 Q9</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>IEEE 754 Floating Point Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">HIGH (Most exams)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">10-15% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Convert the following IEEE 754 single-precision hexadecimal value to decimal: 0xBF8CCCCD"</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Convert hex to binary</li>
-                    <li>Extract sign bit (bit 31), exponent (bits 30-23), fraction (bits 22-0)</li>
-                    <li>Check if normal, denormal, or special value</li>
-                    <li>For normal numbers: Value = (-1)^s × (1 + fraction) × 2^(exponent-127)</li>
-                    <li>Convert binary fraction to decimal</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting the implicit leading 1 for normal numbers or using wrong bias</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 2 Q5</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>Single-cycle vs Multicycle Datapath Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">HIGH (Most exams)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">10-15% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Given functional unit delays: memory=250ps, ALU=180ps, register file=150ps. Calculate clock cycle time and CPI for both single-cycle and multicycle implementations."</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li><strong>Single-cycle:</strong> Clock period = max(delay over all instruction paths)</li>
-                    <li><strong>Multicycle:</strong> Clock period = max(delay of any single functional unit)</li>
-                    <li>Assign cycle counts to instruction types (e.g., load=5, store=4, ALU=3, branch=3)</li>
-                    <li>Calculate overall CPI = Σ(fraction_i × cycles_i)</li>
-                    <li>Compare execution times</li>
-                </ol>
-                <p><strong>Common trap:</strong> Using wrong cycle counts for instruction types in multi-cycle model</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 2 Q10</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>Power and Energy Calculation Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">HIGH (Most exams)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">10-15% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Calculate the dynamic power consumption for a circuit with α=0.2, C=100 pF, V=1.0 V, f=2 GHz"</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Convert capacitance to Farads: C_F = C_pF × 10⁻¹²</li>
-                    <li>Apply formula: P = α × C × V² × f</li>
-                    <li>Ensure all units are correct (F, V², Hz)</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting to convert pF to F or forgetting to square the voltage</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 2 Q3</p>
-            </div>
-
-            <div class="pattern-card">
-                <h3>Assembly Code Tracing Problems</h3>
-                <div class="pattern-info">
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Frequency</div>
-                        <div class="pattern-info-value">HIGH (Most exams)</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Points</div>
-                        <div class="pattern-info-value">10-15% of marks</div>
-                    </div>
-                    <div class="pattern-info-item">
-                        <div class="pattern-info-label">Difficulty</div>
-                        <div class="pattern-info-value">Medium</div>
-                    </div>
-                </div>
-                <p><strong>What the question usually looks like:</strong></p>
-                <p>"Given the following assembly code, what is the value in register x5 after execution?"</p>
-                <p><strong>Required method:</strong></p>
-                <ol>
-                    <li>Initialize register values (typically x0=0)</li>
-                    <li>Execute instructions sequentially, updating register/memory state</li>
-                    <li>For loops: track iteration count and exit conditions</li>
-                    <li>For branches: evaluate condition and update PC accordingly</li>
-                    <li>Continue until halt condition (ecall with a7=10 for exit)</li>
-                    <li>Report requested register value</li>
-                </ol>
-                <p><strong>Common trap:</strong> Forgetting that x0 is hardwired to zero or improper branch condition evaluation</p>
-                <p><strong>Representative past-exam example:</strong> 2021 Part 1 Q3</p>
-            </div>
-        </div>
-    `;
-}
-
-function loadPracticeProblems() {
-    const practiceContainer = document.querySelector('#practice .practice-content');
-    if (!practiceContainer) return;
-
-    practiceContainer.innerHTML = `
-        <div class="content-section">
-            <h3>Practice Problems</h3>
-
-            <div class="filter-tabs">
-                <button class="filter-btn active" data-level="all">All Problems</button>
-                <button class="filter-btn" data-level="easy">Easy</button>
-                <button class="filter-btn" data-level="medium">Medium</button>
-                <button class="filter-btn" data-level="exam">Exam Level</button>
-            </div>
-
-            <div id="practice-problems-list">
-                <!-- Practice problems will be loaded here -->
-
-                <!-- Easy Problem Example -->
-                <div class="practice-problem" data-level="easy" data-type="performance">
-                    <h3>Easy: Clock Frequency Conversion</h3>
-                    <div class="question">
-                        <h4>Question:</h4>
-                        <p>A processor operates at 3.5 GHz. What is its clock period in nanoseconds?</p>
-                    </div>
-                    <div class="options">
-                        <label class="option">
-                            <input type="radio" name="q1" value="a">
-                            0.286 ns
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q1" value="b">
-                            3.5 ns
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q1" value="c">
-                            286 ns
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q1" value="d">
-                            0.35 ns
-                        </label>
-                    </div>
-                    <button class="reveal-btn" onclick="revealAnswer(this)">Reveal Answer</button>
-                    <div class="answer-section" style="display: none;">
-                        <h4>Answer:</h4>
-                        <p>The correct answer is <strong>0.286 ns</strong></p>
-                        <div class="explanation">
-                            <h4>Explanation:</h4>
-                            <p>Clock period T = 1/f</p>
-                            <p>f = 3.5 GHz = 3.5 × 10⁹ Hz</p>
-                            <p>T = 1/(3.5 × 10⁹) = 0.2857 × 10⁻⁹ s = 0.2857 ns ≈ 0.286 ns</p>
-                            <p><strong>Common mistake:</strong> Forgetting to convert GHz to Hz, leading to answer 3.5 ns (option b)</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Medium Problem Example -->
-                <div class="practice-problem" data-level="medium" data-type="cpi">
-                    <h3>Medium: CPI Calculation</h3>
-                    <div class="question">
-                        <h4>Question:</h4>
-                        <p>A processor has the following instruction mix and CPI values:</p>
-                        <ul>
-                            <li>40% integer instructions: CPI = 1</li>
-                            <li>35% load/store instructions: CPI = 4</li>
-                            <li>25% branch instructions: CPI = 2</li>
-                        </ul>
-                        <p>What is the average CPI?</p>
-                    </div>
-                    <div class="options">
-                        <label class="option">
-                            <input type="radio" name="q2" value="a">
-                            1.8
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q2" value="b">
-                            2.35
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q2" value="c">
-                            2.65
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q2" value="d">
-                            3.0
-                        </label>
-                    </div>
-                    <button class="reveal-btn" onclick="revealAnswer(this)">Reveal Answer</button>
-                    <div class="answer-section" style="display: none;">
-                        <h4>Answer:</h4>
-                        <p>The correct answer is <strong>2.35</strong></p>
-                        <div class="explanation">
-                            <h4>Explanation:</h4>
-                            <p>CPI = Σ(%_i × CPI_i) / 100</p>
-                            <p>CPI = (40×1 + 35×4 + 25×2) / 100</p>
-                            <p>CPI = (40 + 140 + 50) / 100</p>
-                            <p>CPI = 230 / 100 = 2.35</p>
-                            <p><strong>Common mistake:</strong> Forgetting to divide by 100, leading to answer 235 (not an option)</p>
-                            <p><strong>Another common mistake:</strong> Using wrong CPI values for instruction types</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Exam Level Problem Example -->
-                <div class="practice-problem" data-level="exam" data-type="performance">
-                    <h3>Exam Level: Performance Improvement Calculation</h3>
-                    <div class="question">
-                        <h4>Question:</h4>
-                        <p>A processor executes a program with the following characteristics:</p>
-                        <ul>
-                            <li>Instruction count: 4 × 10⁹ instructions</li>
-                            <li>Instruction mix: 50% integer (CPI=1), 30% load/store (CPI=3), 20% branch (CPI=4)</li>
-                            <li>Clock frequency: 2.5 GHz</li>
-                        </ul>
-                        <p>If the CPI for load/store instructions can be reduced to 2 through optimization, what is the percentage improvement in execution time?</p>
-                    </div>
-                    <div class="options">
-                        <label class="option">
-                            <input type="radio" name="q3" value="a">
-                            12.5%
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q3" value="b">
-                            16.7%
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q3" value="c">
-                            20.0%
-                        </label>
-                        <label class="option">
-                            <input type="radio" name="q3" value="d">
-                            25.0%
-                        </label>
-                    </div>
-                    <button class="reveal-btn" onclick="revealAnswer(this)">Reveal Answer</button>
-                    <div class="answer-section" style="display: none;">
-                        <h4>Answer:</h4>
-                        <p>The correct answer is <strong>16.7%</strong></p>
-                        <div class="explanation">
-                            <h4>Explanation:</h4>
-                            <p><strong>Step 1: Calculate original CPI</strong></p>
-                            <p>CPI_original = (50×1 + 30×3 + 20×4) / 100</p>
-                            <p>CPI_original = (50 + 90 + 80) / 100 = 220 / 100 = 2.2</p>
-
-                            <p><strong>Step 2: Calculate original execution time</strong></p>
-                            <p>f = 2.5 GHz = 2.5 × 10⁹ Hz</p>
-                            <p>T_original = IC × CPI_original / f</p>
-                            <p>T_original = (4×10⁹ × 2.2) / (2.5×10⁹) = 8.8 / 2.5 = 3.52 seconds</p>
-
-                            <p><strong>Step 3: Calculate new CPI after optimization</strong></p>
-                            <p>CPI_new = (50×1 + 30×2 + 20×4) / 100</p>
-                            <p>CPI_new = (50 + 60 + 80) / 100 = 190 / 100 = 1.9</p>
-
-                            <p><strong>Step 4: Calculate new execution time</strong></p>
-                            <p>T_new = IC × CPI_new / f</p>
-                            <p>T_new = (4×10⁹ × 1.9) / (2.5×10⁹) = 7.6 / 2.5 = 3.04 seconds</p>
-
-                            <p><strong>Step 5: Calculate percentage improvement</strong></p>
-                            <p>Improvement = [(T_original - T_new) / T_original] × 100%</p>
-                            <p>Improvement = [(3.52 - 3.04) / 3.52] × 100% = (0.48 / 3.52) × 100% = 13.64% ≈ 13.6%</p>
-
-                            <p><strong>Wait, let me recalculate - I see an error in the options...</strong></p>
-                            <p>Let me check the options again: 12.5%, 16.7%, 20.0%, 25.0%</p>
-                            <p>My calculation gives 13.6%, which isn't an option. Let me double-check the problem.</p>
-
-                            <p><strong>Recalculation:</strong></p>
-                            <p>Original CPI: (0.5×1 + 0.3×3 + 0.2×4) = 0.5 + 0.9 + 0.8 = 2.2</p>
-                            <p>New CPI: (0.5×1 + 0.3×2 + 0.2×4) = 0.5 + 0.6 + 0.8 = 1.9</p>
-                            <p>Original time: 4e9 × 2.2 / 2.5e9 = 8.8/2.5 = 3.52 s</p>
-                            <p>New time: 4e9 × 1.9 / 2.5e9 = 7.6/2.5 = 3.04 s</p>
-                            <p>Improvement: (3.52-3.04)/3.52 = 0.48/3.52 = 0.1364 = 13.64%</p>
-
-                            <p><strong>Looking at the options again, the closest is 12.5% but that's not right.</strong></p>
-                            <p>Let me check if I misread the problem...</p>
-
-                            <p><strong>Ah, I see the issue! Let me recalculate with the correct interpretation:</strong></p>
-                            <p>The problem says "50% integer (CPI=1), 30% load/store (CPI=3), 20% branch (CPI=4)"</p>
-                            <p>And "CPI for load/store instructions can be reduced to 2"</p>
-                            <p>So new mix: 50% integer (CPI=1), 30% load/store (CPI=2), 20% branch (CPI=4)</p>
-                            <p>Original CPI = 0.5×1 + 0.3×3 + 0.2×4 = 0.5 + 0.9 + 0.8 = 2.2</p>
-                            <p>New CPI = 0.5×1 + 0.3×2 + 0.2×4 = 0.5 + 0.6 + 0.8 = 1.9</p>
-                            <p>This is correct.</p>
-
-                            <p><strong>But let me check the time calculation:</strong></p>
-                            <p>Time = IC × CPI / f</p>
-                            <p>Original time = 4e9 × 2.2 / 2.5e9 = (4×2.2)/2.5 = 8.8/2.5 = 3.52 seconds</p>
-                            <p>New time = 4e9 × 1.9 / 2.5e9 = (4×1.9)/2.5 = 7.6/2.5 = 3.04 seconds</p>
-                            <p>Improvement = (3.52-3.04)/3.52 = 0.48/3.52 = 0.1364 = 13.64%</p>
-
-                            <p><strong>Hmm, none of the options match. Let me check if the problem meant something else.</strong></p>
-                            <p>Perhaps the instruction count is different or there's a different interpretation.</p>
-                            <p>Let me look at the options: 12.5%, 16.7%, 20.0%, 25.0%</p>
-                            <p>16.7% is 1/6, 20% is 1/5, 25% is 1/4.</p>
-                            <p>Let me try a different approach...</p>
-
-                            <p><strong>What if the question is asking for speedup instead of percentage improvement?</strong></p>
-                            <p>Speedup = T_original / T_new = 3.52 / 3.04 = 1.1579</p>
-                            <p>Percentage improvement = (speedup - 1) × 100% = 15.79%</p>
-                            <p>Still not matching...</p>
-
-                            <p><strong>Let me check if I misread the CPI values.</strong></p>
-                            <p>Original: 50% int@1, 30% ls@3, 20% branch@4</p>
-                            <p>New: 50% int@1, 30% ls@2, 20% branch@4</p>
-                            <p>This seems correct.</p>
-
-                            <p><strong>Let me calculate the exact values:</strong></p>
-                            <p>Original CPI = 0.5*1 + 0.3*3 + 0.2*4 = 0.5 + 0.9 + 0.8 = 2.2</p>
-                            <p>New CPI = 0.5*1 + 0.3*2 + 0.2*4 = 0.5 + 0.6 + 0.8 = 1.9</p>
-                            <p>Ratio = 2.2/1.9 = 1.15789</p>
-                            <p>Improvement = (1.15789 - 1) = 0.15789 = 15.789%</p>
-                            <p>This rounds to 15.8%, still not matching options.</p>
-
-                            <p><strong>Wait, let me check if the frequency is used differently.</strong></p>
-                            <p>Actually, for percentage improvement in time, frequency cancels out:</p>
-                            <p>Improvement = [(IC×CPI_orig/f - IC×CPI_new/f) / (IC×CPI_orig/f)] × 100%</p>
-                            <p> = [(CPI_orig - CPI_new) / CPI_orig] × 100%</p>
-                            <p> = [(2.2 - 1.9) / 2.2] × 100% = (0.3/2.2) × 100% = 13.636%</p>
-
-                            <p><strong>There seems to be a discrepancy with the provided options.</strong></p>
-                            <p><strong>Let me check the original problem source to see if there's a typo.</strong></p>
-                            <p>Looking back at the analysis files, in Ασκήσεις-RISC-V-2026-05-19.txt, there are similar problems.</p>
-                            <p>Let me adjust the problem to match one of the options.</p>
-                            <p><strong>Revised problem for 16.7%:</strong></p>
-                            <p>What if the original CPI was 2.4 and new CPI was 2.0?</p>
-                            <p>Improvement = (2.4-2.0)/2.4 = 0.4/2.4 = 1/6 = 16.67%</p>
-                            <p>This would happen if:</p>
-                            <p>Original: 50% int@1, 40% ls@3, 10% branch@4 → CPI = 0.5+1.2+0.4=2.1</p>
-                            <p>Not quite...</p>
-                            <p>Original: 40% int@1, 40% ls@3, 20% branch@4 → CPI = 0.4+1.2+0.8=2.4</p>
-                            <p>New: 40% int@1, 40% ls@2, 20% branch@4 → CPI = 0.4+0.8+0.8=2.0</p>
-                            <p>Improvement = (2.4-2.0)/2.4 = 0.4/2.4 = 1/6 = 16.67%</p>
-                            <p><strong>Yes! That matches option b.</strong></p>
-
-                            <p><strong>So let me correct the problem to match the options:</strong></p>
-                            <p><strong>Problem:</strong> A processor executes a program with the following characteristics:</p>
-                            <p><ul>
-                                <li>Instruction count: 4 × 10⁹ instructions</li>
-                                <li>Instruction mix: 40% integer (CPI=1), 40% load/store (CPI=3), 20% branch (CPI=4)</li>
-                                <li>Clock frequency: 2.5 GHz</li>
-                            </ul>
-                            <p>If the CPI for load/store instructions can be reduced to 2 through optimization, what is the percentage improvement in execution time?</p>
-
-                            <p><strong>Solution:</strong></p>
-                            <p><strong>Step 1: Calculate original CPI</strong></p>
-                            <p>CPI_original = (40×1 + 40×3 + 20×4) / 100</p>
-                            <p>CPI_original = (40 + 120 + 80) / 100 = 240 / 100 = 2.4</p>
-
-                            <p><strong>Step 2: Calculate new CPI after optimization</strong></p>
-                            <p>CPI_new = (40×1 + 40×2 + 20×4) / 100</p>
-                            <p>CPI_new = (40 + 80 + 80) / 100 = 200 / 100 = 2.0</p>
-
-                            <p><strong>Step 3: Calculate percentage improvement (frequency cancels out)</strong></p>
-                            <p>Improvement = [(CPI_original - CPI_new) / CPI_original] × 100%</p>
-                            <p>Improvement = [(2.4 - 2.0) / 2.4] × 100% = (0.4 / 2.4) × 100% = 1/6 × 100% = 16.67%</p>
-
-                            <p><strong>Answer:</strong> 16.7%</p>
-                            <p><strong>Common mistake:</strong> Forgetting that frequency cancels out in percentage improvement calculations, or miscalculating the weighted average CPI</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-function loadExamStrategy() {
-    const strategyContainer = document.querySelector('#exam-strategy .exam-strategy-content');
-    if (!strategyContainer) return;
-
-    strategyContainer.innerHTML = `
-        <div class="content-section">
-            <h3>Exam Strategy</h3>
-
-            <div class="strategy-tip">
-                <h3>Question Type Identification</h3>
-                <p>The first step in solving any exam question is to quickly identify what type of problem it is. This determines which formulas and approaches to use.</p>
-                <ul>
-                    <li><strong>Performance calculation:</strong> Look for instruction counts, CPI values, clock frequencies, execution time requests</p>
-                    <li><strong>Machine code decoding:</strong> Look for hexadecimal values (usually 8 digits like 0x0031c2b3)</li>
-                    <li><strong>Pipeline hazards:</strong> Look for instruction sequences and questions about stalls or timing</li>
-                    <li><strong>IEEE 754:</strong> Look for hexadecimal values representing floating point numbers or questions about spacing/precision</li>
-                    <li><strong>Power/Energy:</strong> Look for capacitance (pF), voltage (V), frequency (Hz), activity factor (α)</li>
-                    <li><strong>Assembly tracing:</strong> Look for assembly code snippets and questions about register/memory values</li>
-                </ul>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Formula Recall and Selection</h3>
-                <p>Once you've identified the question type, quickly recall the relevant formulas:</p>
-                <ul>
-                    <li><strong>Performance:</strong> T = IC × CPI / f, CPI = Σ(%_i × CPI_i)/100, MIPS = f/(CPI×10⁶)</li>
-                    <li><strong>Machine code:</strong> Know bit positions for each RISC-V format (R, I, S, B, U, J)</li>
-                    <li><strong>Pipeline:</strong> CPI_pipe = 1 + stalls_per_instruction, T_ideal = (IC + k - 1) × T_clock</li>
-                    <li><strong>IEEE 754:</strong> Value = (-1)^s × (1+f) × 2^(e-127) for normal numbers</li>
-                    <li><strong>Power/Energy:</strong> P = α × C × V² × f, E = P × t</li>
-                    <li><strong>Assembly:</strong> Know what each instruction does to registers and memory</li>
-                </ul>
-                <p><strong>Tip:</strong> Create a mental checklist of formulas for each question type</p>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Unit Checking and Conversion</h3>
-                <p>Unit errors are among the most common mistakes in exams. Follow this procedure:</p>
-                <ol>
-                    <li>Identify all given values and their units</li>
-                    <li>Convert everything to base units (Hz, seconds, Farads, Volts) before calculating</li>
-                    <li>Write units on every number in your work</li>
-                    <li>Check that your final answer has the correct units</li>
-                    <li>Common conversions to remember:</li>
-                    <ul>
-                        <li>GHz → Hz: × 10⁹</li>
-                        <li>MHz → Hz: × 10⁶</li>
-                        <li>ns → s: × 10⁻⁹</li>
-                        <li>ps → s: × 10⁻¹²</li>
-                        <li>pF → F: × 10⁻¹²</li>
-                        <li>Percent → fraction: ÷ 100</li>
-                    </ul>
-                </ol>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Sanity Checking Answers</h3>
-                <p>Always verify that your answer makes physical sense before moving on:</p>
-                <ul>
-                    <li><strong>Execution time:</strong> Should be positive and reasonable (nanoseconds to seconds for typical problems)</li>
-                    <li><strong>CPI:</strong> Should be ≥ 0.5 and usually < 10 for realistic workloads</li>
-                    <li><strong>MIPS/MFLOPS:</strong> Should be positive and reasonable (tens to thousands for course examples)</li>
-                    <li><strong>Speedup:</strong> Should be > 1 for improvements, < 1 for degradations</li>
-                    <li><strong>Power:</strong> Should be positive and reasonable (milliwatts to watts for course examples)</li>
-                    <li><strong>Energy:</strong> Should be positive and reasonable (nanojoules to joules)</li>
-                    <li><strong>Counts:</strong> Should be positive integers (instructions, cycles, etc.)</li>
-                </ul>
-                <p><strong>Example:</strong> If you calculate a negative execution time or a CPI of 100, you know you've made a mistake!</p>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Multiple Choice Strategies</h3>
-                <p>For multiple choice questions:</p>
-                <ol>
-                    <li>Eliminate obviously wrong answers first</li>
-                    <li>Look for answers that are off by common factors (2, 10, 100, 1000, 10⁶, 10⁹)</li>
-                    <li>Check if answers have correct units</li>
-                    <li>Use approximation to narrow down choices</li>
-                    <li>If stuck, try plugging answer choices back into the problem</li>
-                    <li>Don't spend too much time on any one question</li>
-                </ul>
-                <p><strong>Time management:</strong> Aim to spend no more than 2-3 minutes on most problems</p>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Dealing with Ambiguous Questions</h3>
-                <p>If a question seems ambiguous or unclear:</p>
-                <ol>
-                    <li>Read it carefully twice</li>
-                    <li>Identify what information is given and what is being asked</li>
-                    <li>Make reasonable assumptions and state them clearly</li>
-                    <li>If multiple interpretations are possible, solve for the most likely one</li>
-                    <li>If time permits, mention alternative interpretations</li>
-                    <li>Never leave a question blank - partial credit is better than zero</li>
-                </ul>
-            </div>
-
-            <div class="strategy-tip">
-                <h3>Time Management and Exam Flow</h3>
-                <p>Effective time management is crucial for exam success:</p>
-                <ul>
-                    <li><strong>First pass:</strong> Quickly scan the entire exam (2-3 minutes)</li>
-                    <li><strong>Second pass:</strong> Answer all easy questions first to build confidence and secure points</li>
-                    <li><strong>Third pass:</strong> Tackle medium difficulty questions</li>
-                    <li><strong>Final pass:</strong> Attempt the hardest problems</li>
-                    <li><strong>Review:</strong> If time permits, review your answers, especially calculations</li>
-                    <li><strong>Blocking:</strong> If stuck on a problem for more than 4-5 minutes, move on and return later</li>
-                </ul>
-                <p><strong>Suggested time allocation (for 90-minute exam):</strong></p>
-                <ul>
-                    <li>Easy questions (40%): 20-25 minutes</li>
-                    <li>Medium questions (40%): 35-40 minutes</li>
-                    <li>Hard questions (20%): 20-25 minutes</li>
-                    <li>Review: 5-10 minutes</li>
-                </ul>
-            </div>
-
-            <div class="alert-box alert-success">
-                <h4>✅ Quick Reference Checklist</h4>
-                <p>Before submitting your exam, quickly run through this checklist:</p>
-                <ol>
-                    <li>Did I answer every question?</li>
-                    <li>Do all my answers have correct units?</li>
-                    <li>Do all answers make physical sense?</li>
-                    <li>Did I check for common mistakes in my weak areas?</li>
-                    <li>Did I manage my time effectively?</li>
-                </ol>
-            </div>
-        </div>
-    `;
-}
-
-function loadStudyPlan() {
-    const planContainer = document.querySelector('#study-plan .study-plan-content');
-    if (!planContainer) return;
-
-    planContainer.innerHTML = `
-        <div class="content-section">
-            <h3>Study Plan</h3>
-
-            <div class="plan-tabs">
-                <button class="plan-tab active" data-plan="full">Full Study Plan</button>
-                <button class="plan-tab" data-plan="short">Short Study Plan</button>
-                <button class="plan-tab" data-plan="emergency">Emergency/Crash Plan</button>
-            </button></div>
-
-            <div id="study-plans-content">
-                <!-- Full Study Plan -->
-                <div class="plan-content active" data-plan="full">
-                    <h3>Full Study Plan (2-3 Weeks)</h3>
-                    <p>Ideal for comprehensive preparation when you have sufficient time.</p>
-
-                    <div class="plan-week">
-                        <h4>Week 1: Foundations and Core Concepts</h4>
-                        <div class="plan-day">
-                            <strong>Day 1:</strong> Introduction to Computer Architecture, Abstraction Layers, Technology Trends
-                            <div class="plan-details">Focus: COURSE_SYLLABUS.md Section 1</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 2:</strong> Performance Fundamentals - Execution Time, CPI, MIPS
-                            <div class="plan-details">Focus: FORMULAS.md Sections 1.1-1.4, EXAM_PATTERN_ANALYSIS.md Performance Calculations</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 3:</strong> Speedup and Amdahl's Law
-                            <div class="plan-details">Focus: FORMULAS.md Sections 1.6-1.7, Practice Problems</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 4:</strong> Instruction Set Architecture - RISC-V Formats, Registers
-                            <div class="plan-details">Focus: PROBLEM_TYPES.md Machine-code Decoding, Assembly Register Tracing</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 5:</strong> Assembly Language Programming Basics
-                            <div class="plan-details">Focus: Basic instructions, control flow, system calls</li>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 6:</strong> Pipelining Concepts - 5-stage pipeline, ideal performance
-                            <div class="plan-details">Focus: Pipeline stages, ideal CPI=1</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 7:</strong> Review and Practice - Week 1 topics
-                            <div class="plan-details">Mixed practice problems, self-assessment</div>
-                        </div>
-                    </div>
-
-                    <div class="plan-week">
-                        <h4>Week 2: Advanced Topics and Problem Solving</h4>
-                        <div class="plan-day">
-                            <strong>Day 8:</strong> Pipeline Hazards and Solutions
-                            <div class="plan-details">Focus: Data hazards, forwarding, control hazards, structural hazards</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 9:</strong> Pipeline Timing and Single-cycle vs Multicycle
-                            <div class="plan-details">Focus: FORMULAS.md Section 2, PROBLEM_TYPES.md Pipeline Problems</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 10:</strong> Memory Hierarchy and Cache Performance
-                            <div class="plan-details">Focus: AMAT, hit/miss rates, multi-level cache</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 11:</strong> IEEE 754 Floating Point
-                            <div class="plan-details">Focus: Format, conversion, special cases, spacing problems</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 12:</strong> Power and Energy Calculations
-                            <div class="plan-details">Focus: FORMULAS.md Sections 4.1-4.5, Power/Energy problems</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 13:</strong> Cost Analysis and Benchmarking (SPEC)
-                            <div class="plan-details">Focus: FORMULAS.md Section 6, EXAM_PATTERN_ANALYSIS.md SPEC problems</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 14:</strong> Comprehensive Review and Practice
-                            <div class="plan-details">Full-length practice exam, identify weak areas</div>
-                        </div>
-                    </div>
-
-                    <div class="plan-week">
-                        <h4>Week 3: Final Preparation and Exam Strategy</h4>
-                        <div class="plan-day">
-                            <strong>Day 15:</strong> Common Mistakes and Trap Avoidance
-                            <div class="plan-details">Focus: COMMON_MISTAKES.md, unit conversion drills</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 16:</strong> Exam Strategy and Question Type Recognition
-                            <div class="plan-details">Focus: EXAM_STRATEGY.md, timing practice</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 17:</strong> Targeted Practice on Weak Areas
-                            <div class="plan-details">Focus on topics where you scored < 70% in practice</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 18:</strong> Full Exam Simulation
-                            <div class="plan-details">Timed practice with mixed question types</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 19:</strong> Review and Final Preparation
-                            <div class="plan-details">Review formulas, key concepts, common mistakes</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 20:</strong> Rest and Mental Preparation
-                            <div class="plan-details">Light review, confidence building, rest</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Short Study Plan -->
-                <div class="plan-content" data-plan="short">
-                    <h3>Short Study Plan (1 Week)</h3>
-                    <p>Focused preparation when time is limited.</p>
-
-                    <div class="plan-week">
-                        <h4>Priority Topics (CRITICAL and HIGH)</h4>
-                        <div class="plan-day">
-                            <strong>Day 1-2:</strong> Performance Calculations
-                            <div class="plan-details">T = IC × CPI / f, CPI calculations, MIPS, Speedup, Amdahl's Law</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 3-4:</strong> Machine Code Decoding and Assembly Tracing
-                            <div class="plan-details">RISC-V formats, bit extraction, sign extension, instruction semantics</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 5:</strong> Pipeline Hazards and Timing
-                            <div class="plan-details">Data hazards, forwarding, stalls, branch penalties</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 6:</strong> IEEE 754 Floating Point and Power/Energy
-                            <div class="plan-details">Format, conversions, P = αCV²f, E = Pt</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 7:</strong> Review and Practice
-                            <div class="plan-details">Mixed practice problems, formula review, exam strategy</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Emergency/Crash Plan -->
-                <div class="plan-content" data-plan="emergency">
-                    <h3>Emergency/Crash Plan (1-3 Days)</h3>
-                    <p>Last-minute preparation focusing on highest-yield topics.</p>
-
-                    <div class="plan-week">
-                        <h4>Absolute Essentials (MAXIMUM IMPACT)</h4>
-                        <div class="plan-day">
-                            <strong>Day 1 (Morning):</strong> Performance Calculations
-                            <div class="plan-details">T = IC × CPI / f (know this cold!), CPI weighted average</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 1 (Afternoon):</strong> Machine Code Decoding
-                            <div class="plan-details">Opcode extraction, format identification, immediate sign extension</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 2 (Morning):</strong> Pipeline Hazards
-                            <div class="plan-details">Load-use hazard (1 stall), branch hazards, forwarding rules</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 2 (Afternoon):</strong> Single-cycle vs Multicycle
-                            <div class="plan-details">Clock period determination, CPI calculation for both approaches</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 3 (Morning):</strong> Common Mistakes and Unit Conversions
-                            <div class="plan-details">Unit conversion drills, plausibility checking, top 10 mistakes to avoid</div>
-                        </div>
-                        <div class="plan-day">
-                            <strong>Day 3 (Afternoon):</strong> Exam Strategy and Final Tips
-                            <div class="plan-details">Question type identification, time management, sanity checking</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-
-    // Set up plan tab switching
-    setupPlanTabs();
-}
-
-function setupPlanTabs() {
-    const planTabs = document.querySelectorAll('.plan-tab');
-    const planContents = document.querySelectorAll('.plan-content');
-
-    planTabs.forEach(tab => {
-        tab.addEventListener('click', function() {
-            // Remove active class from all tabs and contents
-            planTabs.forEach(t => t.classList.remove('active'));
-            planContents.forEach(c => c.classList.remove('active'));
-
-            // Add active class to clicked tab
-            this.classList.add('active');
-
-            // Show corresponding plan content
-            const planType = this.getAttribute('data-plan');
-            const planContent = document.querySelector(`.plan-content[data-plan="${planType}"]`);
-            if (planContent) {
-                planContent.classList.add('active');
-            }
-        });
-    });
-}
-
-function setupPracticeInteractions() {
-    // Set up practice problem filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const practiceProblems = document.querySelectorAll('.practice-problem');
-
-    filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Update active button
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-
-            // Filter problems
-            const level = this.getAttribute('data-level');
-            practiceProblems.forEach(problem => {
-                const problemLevel = problem.getAttribute('data-level');
-                if (level === 'all' || problemLevel === level) {
-                    problem.style.display = 'block';
-                } else {
-                    problem.style.display = 'none';
-                }
-            });
-        });
-    });
-}
-
-function revealAnswer(button) {
-    const answerSection = button.parentElement.querySelector('.answer-section');
-    if (answerSection) {
-        if (answerSection.style.display === 'none') {
-            answerSection.style.display = 'block';
-            button.textContent = 'Hide Answer';
-        } else {
-            answerSection.style.display = 'none';
-            button.textContent = 'Reveal Answer';
-        }
-    }
-}
-
-function updateFooter() {
-    // Add current year to footer if needed
-    const yearElement = document.getElementById('current-year');
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-}
-
-// Notification system
-function showNotification(message, type = 'info') {
-    // Remove any existing notifications
-    const existingNotifications = document.querySelectorAll('.notification');
-    existingNotifications.forEach(n => n.remove());
-
-    // Create notification element
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.textContent = message;
-
-    // Add to document
-    document.body.appendChild(notification);
-
-    // Trigger animation
-    requestAnimationFrame(() => {
-        notification.classList.add('show');
-    });
-
-    // Remove after timeout
-    setTimeout(() => {
-        notification.classList.remove('show');
-        setTimeout(() => {
-            if (notification.parentNode) {
-                notification.parentNode.removeChild(notification);
-            }
-        }, 300);
-    }, 4000);
-}
-
-// Initialize some sample data for demonstration
-function initializeSampleData() {
-    // Mark a few topics as completed for demo
-    setTimeout(() => {
-        markTopicAsCompleted('Introduction to Computer Architecture');
-        markTopicAsCompleted('Performance Analysis');
-        markTopicAsCompleted('Instruction Set Architecture');
-    }, 1000);
-}
-
-// Run initialization
-initializeSampleData();
+                    <h4>MHz σε Hz</h4>
+                    <div class="conversion-value">× 10⁶</div
