@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Αρχιτεκτονική Υπολογιστών Ι — Οδηγός Εξετάσεων</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --paper:#ffffff; --paper-2:#f6f9fb;
+  --ink:#16273e; --ink-soft:#4b6178; --ink-faint:#8296ab;
+  --grid:#c7d4e0; --grid-soft:#dde6ee;
+  --copper:#c1652f; --copper-soft:#e9c3ac;
+  --teal:#187266; --teal-soft:#cfe9e3;
+  --amber:#9c6b0a; --amber-soft:#f3e0b3;
+  --red:#a52f22; --red-soft:#f0cdc6;
+  --radius:3px;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(22,39,62,.06),0 4px 14px rgba(22,39,62,.05);
+}
+[data-theme="dark"]{
+  --bg:#0c1420; --paper:#121b28; --paper-2:#16202f;
+  --ink:#dbe6f0; --ink-soft:#9fb0c2; --ink-faint:#5f7186;
+  --grid:#233246; --grid-soft:#1b2739;
+  --copper:#e0834a; --copper-soft:#3a2a1e;
+  --teal:#5cc9b8; --teal-soft:#153029;
+  --amber:#e2b559; --amber-soft:#332711;
+  --red:#e5786a; --red-soft:#331815;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:15.5px; line-height:1.6;
+  background-image:
+    linear-gradient(var(--grid-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-soft) 1px,transparent 1px);
+  background-size:28px 28px;
+  transition:background-color .2s,color .2s;
+}
+h1,h2,h3,h4{font-family:var(--mono); font-weight:600; letter-spacing:-.01em; color:var(--ink); margin:0 0 .5em}
+code,pre,.mono{font-family:var(--mono)}
+a{color:var(--copper)}
+::selection{background:var(--copper-soft)}
+
+/* ---------- layout shell ---------- */
+.shell{display:flex; min-height:100vh}
+.sidebar{
+  width:280px; flex:0 0 280px; background:var(--paper); border-right:1px solid var(--grid);
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:18px 14px 40px;
+  z-index:40;
+}
+.sidebar-brand{display:flex; align-items:center; gap:10px; padding:6px 8px 14px; border-bottom:1px solid var(--grid); margin-bottom:12px}
+.chip5{display:flex; gap:2px}
+.chip5 i{width:6px; height:14px; background:var(--grid); border-radius:1px}
+.brand-title{font-family:var(--mono); font-weight:700; font-size:13.5px; line-height:1.25}
+.brand-sub{font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em}
+.side-search{width:100%; padding:8px 10px; border:1px solid var(--grid); border-radius:var(--radius); background:var(--paper-2); color:var(--ink); font-family:var(--sans); font-size:13px; margin-bottom:12px}
+.side-search:focus{outline:2px solid var(--copper); outline-offset:0}
+.navgroup-label{font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint); margin:16px 8px 6px; font-family:var(--mono)}
+.navlink{
+  display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:var(--radius);
+  color:var(--ink-soft); text-decoration:none; font-size:13.3px; cursor:pointer; border-left:2px solid transparent;
+}
+.navlink:hover{background:var(--paper-2); color:var(--ink)}
+.navlink.active{background:var(--copper-soft); color:var(--ink); border-left:2px solid var(--copper); font-weight:600}
+.navlink .num{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); width:20px; flex:0 0 20px}
+.navlink.active .num{color:var(--copper)}
+.nav-progress-dot{margin-left:auto; width:7px; height:7px; border-radius:50%; background:var(--grid); flex:0 0 7px}
+.nav-progress-dot.done{background:var(--teal)}
+.sidebar-bottom{margin-top:20px; padding-top:14px; border-top:1px solid var(--grid); display:flex; gap:8px}
+.theme-btn{flex:1; padding:8px; border:1px solid var(--grid); background:var(--paper-2); color:var(--ink); border-radius:var(--radius); cursor:pointer; font-family:var(--sans); font-size:12px}
+.theme-btn:hover{border-color:var(--copper)}
+
+.main{flex:1; min-width:0; padding:0 0 80px}
+.topbar{
+  position:sticky; top:0; z-index:30; background:var(--paper); border-bottom:1px solid var(--grid);
+  display:none; align-items:center; justify-content:space-between; padding:10px 14px;
+}
+.hamburger{background:none;border:1px solid var(--grid);border-radius:var(--radius);padding:7px 10px;color:var(--ink);font-family:var(--mono);cursor:pointer}
+.container{max-width:920px; margin:0 auto; padding:38px 34px}
+@media (max-width:980px){
+  .sidebar{position:fixed; left:-300px; top:0; transition:left .2s; box-shadow:var(--shadow)}
+  .sidebar.open{left:0}
+  .topbar{display:flex}
+  .container{padding:22px 16px}
+  .overlay{position:fixed;inset:0;background:rgba(10,16,26,.4);z-index:35;display:none}
+  .overlay.show{display:block}
+}
+
+/* ---------- section chrome ---------- */
+.section{scroll-margin-top:14px; margin-bottom:56px}
+.section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:20px}
+.section-eyebrow{font-family:var(--mono); font-size:11px; color:var(--copper); text-transform:uppercase; letter-spacing:.09em; margin-bottom:4px}
+.section-head h2{font-size:22px; margin:0}
+.stagechip{display:flex; gap:3px; align-items:center}
+.stagechip i{width:7px;height:16px;border-radius:1px;background:var(--grid)}
+.stagechip i.on{background:var(--teal)}
+.lead{color:var(--ink-soft); font-size:15px; max-width:70ch; margin-bottom:22px}
+
+.card{background:var(--paper); border:1px solid var(--grid); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow)}
+.card h3{font-size:15.5px; margin-bottom:8px}
+.card h4{font-size:13.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin:14px 0 6px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; padding:2px 7px; border-radius:20px; border:1px solid currentColor; margin-right:5px}
+.tag.p1{color:var(--red); background:var(--red-soft)}
+.tag.p2{color:var(--copper); background:var(--copper-soft)}
+.tag.p3{color:var(--amber); background:var(--amber-soft)}
+.tag.p4{color:var(--teal); background:var(--teal-soft)}
+.tag.neutral{color:var(--ink-soft); background:var(--paper-2)}
+
+table{width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:13.6px}
+th,td{border:1px solid var(--grid); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:var(--paper-2); font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-soft)}
+tr:nth-child(even) td{background:var(--paper-2)}
+
+pre{background:var(--ink); color:#e9eef4; padding:13px 15px; border-radius:var(--radius); overflow-x:auto; font-size:13px; line-height:1.55}
+[data-theme="dark"] pre{background:#050a12}
+code.inline{background:var(--paper-2); border:1px solid var(--grid); padding:1px 5px; border-radius:3px; font-size:.92em}
+
+.formula{
+  background:var(--paper-2); border:1px solid var(--grid); border-left:3px solid var(--copper);
+  padding:12px 16px; border-radius:var(--radius); margin:10px 0; font-family:var(--mono); font-size:15px;
+}
+.formula .sym{font-size:12.5px; color:var(--ink-soft); font-family:var(--sans); margin-top:6px}
+
+.callout{border-radius:var(--radius); padding:12px 16px; margin:14px 0; border:1px solid; font-size:14px}
+.callout.tip{background:var(--teal-soft); border-color:var(--teal); color:var(--ink)}
+.callout.warn{background:var(--amber-soft); border-color:var(--amber); color:var(--ink)}
+.callout.mistake{background:var(--red-soft); border-color:var(--red); color:var(--ink)}
+.callout.mismatch{background:var(--amber-soft); border-color:var(--amber); color:var(--ink); font-size:13.3px}
+.callout b{font-family:var(--mono)}
+
+details.solution{border:1px dashed var(--grid); border-radius:var(--radius); margin:10px 0; background:var(--paper-2)}
+details.solution summary{cursor:pointer; padding:9px 14px; font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--copper); list-style:none; display:flex; align-items:center; gap:8px}
+details.solution summary::-webkit-details-marker{display:none}
+details.solution summary:before{content:"▸"; transition:transform .15s}
+details.solution[open] summary:before{transform:rotate(90deg)}
+details.solution .sol-body{padding:4px 16px 14px; border-top:1px dashed var(--grid)}
+
+.check-row{display:flex; align-items:flex-start; gap:10px; padding:7px 4px; border-bottom:1px solid var(--grid-soft)}
+.check-row:last-child{border-bottom:none}
+.check-row input{margin-top:4px; width:16px; height:16px; accent-color:var(--teal); cursor:pointer}
+.check-row label{font-size:13.8px; cursor:pointer}
+.check-row.done label{color:var(--ink-faint); text-decoration:line-through}
+
+.collapsible .coll-head{cursor:pointer; display:flex; justify-content:space-between; align-items:center}
+.collapsible .coll-head:after{content:"−"; font-family:var(--mono); font-size:18px; color:var(--ink-faint)}
+.collapsible.closed .coll-head:after{content:"+"}
+.collapsible.closed .coll-body{display:none}
+
+.qgrid{display:grid; grid-template-columns:1fr; gap:14px}
+.qcard{border:1px solid var(--grid); border-radius:var(--radius); padding:14px 16px; background:var(--paper)}
+.qcard .qmeta{display:flex; gap:6px; margin-bottom:8px}
+
+.progressbar{height:8px; background:var(--grid-soft); border-radius:5px; overflow:hidden; margin:6px 0}
+.progressbar > div{height:100%; background:var(--teal); width:0%; transition:width .3s}
+
+.hero{display:grid; grid-template-columns:1.3fr 1fr; gap:26px; margin-bottom:34px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero-left{background:var(--paper); border:1px solid var(--grid); border-radius:var(--radius); padding:26px 28px; box-shadow:var(--shadow)}
+.hero-left h1{font-size:26px; line-height:1.25; margin-bottom:10px}
+.hero-left p{color:var(--ink-soft); font-size:14.5px}
+.readiness{font-size:44px; font-weight:700; color:var(--copper); font-family:var(--mono)}
+.quicklinks{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px}
+.qlink{border:1px solid var(--grid); border-radius:var(--radius); padding:9px 11px; font-size:12.7px; text-decoration:none; color:var(--ink); background:var(--paper-2); display:flex; justify-content:space-between}
+.qlink:hover{border-color:var(--copper)}
+
+.today-box{background:var(--ink); color:#eef2f6; border-radius:var(--radius); padding:18px 20px}
+[data-theme="dark"] .today-box{background:#1a2c1f; color:#dbe6f0}
+.today-box h3{color:#fff; font-size:14px}
+[data-theme="dark"] .today-box h3{color:#dbe6f0}
+.today-box .item{font-size:13px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.15)}
+
+footer{text-align:center; color:var(--ink-faint); font-size:12px; padding:30px 0; font-family:var(--mono)}
+
+.priority-list{list-style:none; margin:0; padding:0}
+.priority-list li{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--grid-soft); font-size:13.6px}
+.priority-list li:last-child{border-bottom:none}
+.pbar{flex:0 0 60px; height:6px; background:var(--grid-soft); border-radius:4px; overflow:hidden}
+.pbar>div{height:100%}
+
+.badge-count{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); margin-left:6px}
+mark{background:var(--copper-soft); color:var(--ink); padding:0 2px; border-radius:2px}
+.small{font-size:12.5px; color:var(--ink-faint)}
+hr.thin{border:none; border-top:1px solid var(--grid); margin:22px 0}
+ul,ol{padding-left:22px}
+li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="shell">
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="chip5" id="brandchip"><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <div class="brand-title">ΑΡΧ. ΥΠΟΛΟΓΙΣΤΩΝ Ι</div>
+      <div class="brand-sub">Exam guide · ΔΙΤ ΕΚΠΑ</div>
+    </div>
+  </div>
+  <input class="side-search" id="siteSearch" placeholder="Αναζήτηση στον οδηγό… (π.χ. IEEE754, hazard)">
+  <div id="searchResults"></div>
+
+  <div id="navList">
+  <div class="navgroup-label">Ξεκίνα εδώ</div>
+  <a class="navlink" data-target="dash"><span class="num">·</span>Dashboard</a>
+  <a class="navlink" data-target="roadmap"><span class="num">01</span>Exam Roadmap</a>
+
+  <div class="navgroup-label">Θεωρία &amp; μεθοδολογία</div>
+  <a class="navlink" data-target="numsys"><span class="num">02</span>Αριθμητικά συστήματα</a>
+  <a class="navlink" data-target="intarith"><span class="num">03</span>Ακέραια αριθμητική</a>
+  <a class="navlink" data-target="ieee754"><span class="num">04</span>IEEE 754</a>
+  <a class="navlink" data-target="isa"><span class="num">05</span>RISC-V ISA / Assembly</a>
+  <a class="navlink" data-target="tracing"><span class="num">06</span>Register tracing</a>
+  <a class="navlink" data-target="datapath"><span class="num">07</span>Datapath</a>
+  <a class="navlink" data-target="cpi"><span class="num">08</span>Single vs Multi-cycle</a>
+  <a class="navlink" data-target="pipeline"><span class="num">09</span>Pipeline</a>
+  <a class="navlink" data-target="hazards"><span class="num">10</span>Pipeline Hazards</a>
+  <a class="navlink" data-target="pipecalc"><span class="num">11</span>Pipeline: ασκήσεις</a>
+  <a class="navlink" data-target="perf"><span class="num">12</span>Performance</a>
+  <a class="navlink" data-target="spec"><span class="num">13</span>SPEC</a>
+  <a class="navlink" data-target="power"><span class="num">14</span>Power &amp; Energy</a>
+
+  <div class="navgroup-label">Εξεταστική στρατηγική</div>
+  <a class="navlink" data-target="qtypes"><span class="num">15</span>Τύποι ερωτήσεων</a>
+  <a class="navlink" data-target="formulas"><span class="num">·</span>Formula sheet</a>
+  <a class="navlink" data-target="units"><span class="num">·</span>Unit conversions</a>
+  <a class="navlink" data-target="mistakes"><span class="num">·</span>Common mistakes</a>
+  <a class="navlink" data-target="practice"><span class="num">·</span>Practice mode</a>
+  <a class="navlink" data-target="pastexams"><span class="num">·</span>Past exams analysis</a>
+  <a class="navlink" data-target="strategy"><span class="num">·</span>Πώς γράφω την εξέταση</a>
+  <a class="navlink" data-target="studyplan"><span class="num">·</span>Study plan</a>
+  </div>
+
+  <div class="sidebar-bottom">
+    <button class="theme-btn" id="themeToggle">☾ / ☀ θέμα</button>
+    <button class="theme-btn" id="resetProgress">↺ reset</button>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <button class="hamburger" id="hamburger">☰ menu</button>
+    <div class="brand-title" style="font-size:12px">ΑΡΧ. ΥΠΟΛΟΓΙΣΤΩΝ Ι</div>
+    <div></div>
+  </div>
+  <div class="container">
+<section class="section" id="dash">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="section-eyebrow">Dashboard</div>
+      <h1>Έτοιμος για την εξέταση;</h1>
+      <p>Αυτός ο οδηγός βασίζεται στις διαφάνειες του μαθήματος (Κεφ. 0–4, Παράρτημα Α), στην κάρτα αναφοράς RISC-V, σε δικές σου σημειώσεις εξέτασης, και σε <b>πραγματικά</b> θέματα: Πρόοδος 2026, τελική Ιουνίου 2026 (όλες οι παραλλαγές), και παλαιότερα θέματα 2021 (Μέρος 1 &amp; Μέρος 2 σε δύο παραλλαγές)/2024. Ο στόχος δεν είναι να διαβάσεις θεωρία — είναι να αναγνωρίζεις τον τύπο κάθε άσκησης σε 10 δευτερόλεπτα και να ξέρεις ακριβώς τα βήματα επίλυσης.</p>
+      <div class="readiness" id="readinessPct">0%</div>
+      <div class="small">κάλυψη ενοτήτων (τσεκάρισε τα checkboxes μέσα σε κάθε ενότητα) — αποθηκεύεται αυτόματα σε αυτόν τον browser</div>
+      <div class="progressbar"><div id="readinessBar"></div></div>
+      <div class="quicklinks">
+        <a class="qlink" href="#pipeline">Pipeline <span class="tag p1">🔴 top</span></a>
+        <a class="qlink" href="#perf">Performance/CPI <span class="tag p1">🔴 top</span></a>
+        <a class="qlink" href="#ieee754">IEEE 754 <span class="tag p1">🔴 top</span></a>
+        <a class="qlink" href="#tracing">Register tracing <span class="tag p2">🟠</span></a>
+        <a class="qlink" href="#spec">SPEC ratios <span class="tag p2">🟠</span></a>
+        <a class="qlink" href="#power">Power/Energy <span class="tag p2">🟠</span></a>
+        <a class="qlink" href="#practice">Practice mode <span class="tag neutral">→</span></a>
+        <a class="qlink" href="#pastexams">Past exams <span class="tag neutral">→</span></a>
+      </div>
+    </div>
+    <div class="today-box">
+      <h3>🗓 Τι να διαβάσω σήμερα</h3>
+      <div class="item">1. Δες την <a href="#roadmap" style="color:#fff">Exam Roadmap</a> — 2 λεπτά, δείχνει το «χάρτη» όλης της ύλης.</div>
+      <div class="item">2. Διάλεξε <b>ένα</b> κόκκινο (🔴) θέμα από τη λίστα προτεραιότητας παρακάτω.</div>
+      <div class="item">3. Διάβασε τη μεθοδολογία, όχι μόνο τη θεωρία — κάθε ενότητα έχει «πώς λύνω».</div>
+      <div class="item">4. Λύσε 2-3 ασκήσεις στο <a href="#practice" style="color:#fff">Practice mode</a> με κλειστή λύση πρώτα.</div>
+      <div class="item">5. Πριν κλείσεις, ρίξε μια ματιά στα <a href="#mistakes" style="color:#fff">Common mistakes</a>.</div>
+      <h3 style="margin-top:18px">🎯 Σειρά προτεραιότητας (από πραγματικά θέματα)</h3>
+      <ul class="priority-list" style="color:#dbe6f0">
+        <li><a href="#perf" style="color:#dbe6f0;flex:1">Performance / CPI / execution time</a><div class="pbar"><div style="width:95%;background:#e0834a"></div></div></li>
+        <li><a href="#pipeline" style="color:#dbe6f0;flex:1">Pipeline &amp; hazards</a><div class="pbar"><div style="width:90%;background:#e0834a"></div></div></li>
+        <li><a href="#ieee754" style="color:#dbe6f0;flex:1">IEEE 754</a><div class="pbar"><div style="width:80%;background:#e0834a"></div></div></li>
+        <li><a href="#tracing" style="color:#dbe6f0;flex:1">Register tracing / machine code</a><div class="pbar"><div style="width:75%;background:#e2b559"></div></div></li>
+        <li><a href="#spec" style="color:#dbe6f0;flex:1">SPEC ratios</a><div class="pbar"><div style="width:60%;background:#e2b559"></div></div></li>
+        <li><a href="#power" style="color:#dbe6f0;flex:1">Power / Energy / yield</a><div class="pbar"><div style="width:55%;background:#e2b559"></div></div></li>
+        <li><a href="#datapath" style="color:#dbe6f0;flex:1">Datapath critical path + δομικά σφάλματα</a><div class="pbar"><div style="width:58%;background:#e2b559"></div></div></li>
+        <li><a href="#cpi" style="color:#dbe6f0;flex:1">Single vs Multi-cycle / CPI feasibility</a><div class="pbar"><div style="width:50%;background:#e2b559"></div></div></li>
+        <li><a href="#numsys" style="color:#dbe6f0;flex:1">Αριθμητικά συστήματα</a><div class="pbar"><div style="width:25%;background:#5cc9b8"></div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section" id="roadmap">
+  <div class="section-head"><div><div class="section-eyebrow">01 · Χάρτης</div><h2>Exam Roadmap</h2></div></div>
+  <p class="lead">Το μάθημα εξετάζεται με τρία «στρώματα» ασκήσεων που επαναλαμβάνονται κάθε χρόνο, με διαφορετικές αριθμητικές τιμές: <b>Σωστό/Λάθος</b> (θεωρητικές παγίδες), <b>πολλαπλής επιλογής</b> (υπολογιστικές, με 5 επιλογές όπου η «άλλο» σημαίνει ότι πρέπει να υπολογίσεις μόνος/η σου), και <b>ανάπτυξης</b> (datapath, pipeline, energy — πολλαπλά υποερωτήματα). Αυτό προκύπτει άμεσα από τη δομή του συγκεντρωτικού θέματος Ιουνίου 2026 που έχεις.</p>
+
+  <div class="card">
+    <h3>Η βασική εξίσωση που κυριαρχεί σχεδόν παντού</h3>
+    <div class="formula">Χρόνος(πρόγραμμα) = Εντολές × Κύκλοι/εντολή (CPI) × Δευτερόλεπτα/κύκλο
+      <div class="sym">δηλ. T = IC × CPI × T<sub>clk</sub> = IC × CPI / f. Σχεδόν κάθε άσκηση performance/pipeline/power/SPEC είναι παραλλαγή αυτής της εξίσωσης — αν τη θυμάσαι απέξω και ξέρεις τι είναι CPI σε κάθε περίπτωση, λύνεις το 60% της εξέτασης.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Τι πρέπει να ξέρεις πρώτα (θεμέλιο)</h3>
+      <ol>
+        <li>Δυαδικό/δεκαεξαδικό/δεκαδικό, συμπλήρωμα ως προς 2</li>
+        <li>Βασικές εντολές RISC-V (add/sub/addi/lw/sw/branch) + registers</li>
+        <li>Η εξίσωση απόδοσης (πάνω)</li>
+      </ol>
+      <h3>Ό,τι «βαραίνει» περισσότερο μονάδες</h3>
+      <ol>
+        <li>Pipeline hazards + υπολογισμός stalls/speedup</li>
+        <li>IEEE 754 (encode/decode, εύρος, ακρίβεια, spacing)</li>
+        <li>CPU time, CPI, SPEC, power/energy — όλα παραλλαγές της βασικής εξίσωσης</li>
+        <li>Ανάγνωση κώδικα μηχανής / trace registers</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Δομή μιας τυπικής εξέτασης (Ιούνιος 2026)</h3>
+      <table>
+        <tr><th>Μέρος</th><th>Τι περιέχει</th><th>Βάρος</th></tr>
+        <tr><td>Σωστό/Λάθος</td><td>4 προτάσεις από «δεξαμενή» θεωρητικών παγίδων (pipeline timing, IEEE754 μέγεθος, hex↔dec, lw ακολουθίες)</td><td>χαμηλό/πρόταση, αθροιστικά σημαντικό</td></tr>
+        <tr><td>Πολλαπλής επιλογής</td><td>SPEC ratios, machine-code decode, IEEE754 spacing, pipeline design comparison</td><td>μεσαίο–υψηλό</td></tr>
+        <tr><td>Ανάπτυξης</td><td>Datapath critical path + multicycle speedup, pipeline energy comparison (Design A/B/C)</td><td>υψηλό, πολλά υποερωτήματα</td></tr>
+      </table>
+      <div class="callout tip"><b>Tip:</b> Οι παραλλαγές έχουν <i>ίδια δομή</i>, διαφορετικούς αριθμούς. Άρα η μεθοδολογία μετράει πολύ περισσότερο από την αποστήθιση μιας απάντησης.</div>
+    </div>
+  </div>
+</section>
+<section class="section" id="numsys">
+  <div class="section-head"><div><div class="section-eyebrow">02 · Θεμέλιο</div><h2>Αριθμητικά συστήματα &amp; αναπαράσταση</h2></div><span class="tag p4">🟢 χαμηλότερη προτεραιότητα ως ξεχωριστό θέμα, αλλά προαπαιτούμενο για όλα τα άλλα</span></div>
+  <p class="lead">Σπάνια είναι αυτόνομη μεγάλη άσκηση· εμφανίζεται κυρίως ως μία πρόταση Σωστού/Λάθους (δεκαδικό↔δεκαεξαδικό) και ως προαπαιτούμενο για IEEE754 και machine-code decoding.</p>
+
+  <div class="card">
+    <h3>1. Τι είναι;</h3>
+    <p>Ο υπολογιστής αποθηκεύει τα πάντα σε bits (0/1). Το δεκαεξαδικό (hex) είναι απλά συντομογραφία του δυαδικού — <b>κάθε ψηφίο hex = ακριβώς 4 bits</b>. Γι' αυτό η μετατροπή hex↔binary είναι μηχανική (δεν χρειάζεται διαίρεση με το 2).</p>
+    <h4>Μεθοδολογία: δεκαδικό → δεκαεξαδικό</h4>
+    <ol>
+      <li>Διαίρεσε διαδοχικά με 16, κράτα τα υπόλοιπα.</li>
+      <li>Γράψε τα υπόλοιπα από το τελευταίο προς το πρώτο.</li>
+      <li><b>Sanity check:</b> ξαναμετάτρεψε το hex αποτέλεσμα πίσω σε δεκαδικό — πρέπει να βγει το αρχικό.</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 187654 → hex (θέμα Ιουνίου 2026)</summary>
+      <div class="sol-body">
+      <p>187654 ÷16 = 11728, υπόλοιπο 6<br>
+      11728 ÷16 = 733, υπόλοιπο 0<br>
+      733 ÷16 = 45, υπόλοιπο 13 (D)<br>
+      45 ÷16 = 2, υπόλοιπο 13 (D)<br>
+      2 ÷16 = 0, υπόλοιπο 2<br>
+      Διάβασμα από κάτω προς τα πάνω: <code class="inline">2DD06</code>. ✅ Ταιριάζει με το θέμα.</p>
+      <p class="small">Sanity check: 2·16⁴+13·16³+13·16²+0·16+6 = 131072+53248+3328+0+6 = 187654 ✓</p>
+      </div>
+    </details>
+    <div class="callout tip"><b>Γρήγορος τρόπος (πρακτικός):</b> Μετάτρεψε πρώτα σε δυαδικό ανά ομάδες των 4 bits από hex, ή χρησιμοποίησε τον υπολογιστή χειρός (επιτρέπεται στην εξέταση) — αλλά ξέρε να το κάνεις και με το χέρι για το «γράψε τη λύση» μέρος.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Συμπλήρωμα ως προς 2 (two's complement)</h3>
+      <p>Αντιστρέφεις όλα τα bits και προσθέτεις 1. Το πρώτο (leftmost) bit είναι το bit προσήμου. Για n bits: εύρος <code class="inline">[-2ⁿ⁻¹, 2ⁿ⁻¹-1]</code>.</p>
+      <p><b>Γιατί το χρησιμοποιούμε:</b> ώστε η πρόσθεση αρνητικών να γίνεται με το ίδιο υλικό (τον ίδιο αθροιστή) όπως και η πρόσθεση θετικών — δεν χρειάζεται ξεχωριστό κύκλωμα αφαίρεσης.</p>
+    </div>
+    <div class="card">
+      <h3>Υπερχείλιση (overflow) στην πρόσθεση</h3>
+      <table>
+        <tr><th>Τελεστέοι</th><th>Overflow όταν</th></tr>
+        <tr><td>θετικός + αρνητικός</td><td>ποτέ</td></tr>
+        <tr><td>θετικός + θετικός</td><td>το αποτέλεσμα βγαίνει αρνητικό (sign bit=1)</td></tr>
+        <tr><td>αρνητικός + αρνητικός</td><td>το αποτέλεσμα βγαίνει θετικό (sign bit=0)</td></tr>
+      </table>
+      <p class="small">Κανόνας-μνημονικό: overflow όταν <b>δύο ίδιου προσήμου τελεστέοι</b> δίνουν αποτέλεσμα με <b>διαφορετικό</b> πρόσημο.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="intarith">
+  <div class="section-head"><div><div class="section-eyebrow">03</div><h2>Ακέραια αριθμητική</h2></div><span class="tag p3">🟡 μέτρια προτεραιότητα</span></div>
+  <p class="lead">Βάση για overflow-ερωτήσεις Σωστού/Λάθους, και για τις εντολές <code class="inline">mul/mulh/div/rem</code> του RISC-V. Ο πολλαπλασιασμός/διαίρεση με το χέρι σπάνια ζητούνται αναλυτικά στην εξέταση — προτεραιότητα στο τι κάνει κάθε εντολή, όχι στο εσωτερικό hardware.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Εντολές πολλαπλασιασμού RISC-V (RV32M/RV64M)</h3>
+      <table>
+        <tr><th>Εντολή</th><th>Δίνει</th></tr>
+        <tr><td><code class="inline">mul</code></td><td>τα χαμηλότερα 32 (ή 64) bit του γινομένου</td></tr>
+        <tr><td><code class="inline">mulh</code></td><td>τα υψηλότερα bit — και οι δύο τελεστέοι <b>προσημασμένοι</b></td></tr>
+        <tr><td><code class="inline">mulhu</code></td><td>υψηλότερα bit — και οι δύο <b>μη προσημασμένοι</b></td></tr>
+        <tr><td><code class="inline">mulhsu</code></td><td>υψηλότερα bit — ένας προσημασμένος, ένας όχι</td></tr>
+      </table>
+      <p class="small">Χρήσιμο για έλεγχο υπερχείλισης: αν <code class="inline">mulh</code> δεν είναι 0/-1 (ανάλογα το πρόσημο), το γινόμενο δεν χωράει σε 32 bit.</p>
+    </div>
+    <div class="card">
+      <h3>Διαίρεση</h3>
+      <table>
+        <tr><th>Εντολή</th><th>Σημασία</th></tr>
+        <tr><td><code class="inline">div / rem</code></td><td>προσημασμένη διαίρεση / υπόλοιπο</td></tr>
+        <tr><td><code class="inline">divu / remu</code></td><td>μη προσημασμένη</td></tr>
+      </table>
+      <div class="callout warn"><b>Παγίδα:</b> στο RISC-V, διαίρεση με το 0 <b>δεν</b> προκαλεί exception — επιστρέφει καθορισμένη τιμή (π.χ. -1 για div με 0). Μην υποθέσεις ότι «κολλάει» το πρόγραμμα.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Δεξιά ολίσθηση ≠ πάντα διαίρεση</h3>
+    <p>Λογική δεξιά ολίσθηση (<code class="inline">srli/srl</code>) ισοδυναμεί με διαίρεση /2ᵏ <b>μόνο για μη προσημασμένους</b>. Για προσημασμένους χρησιμοποιείται η <b>αριθμητική</b> δεξιά ολίσθηση (<code class="inline">srai/sra</code>), που αναπαράγει το bit προσήμου — αλλά ακόμα κι αυτή στρογγυλοποιεί <b>προς το −∞</b>, όχι προς το 0 όπως η ακέραια διαίρεση της C. Παράδειγμα: −5 &gt;&gt;&gt; 2 (αριθμητικά) = −2, όχι −1.</p>
+  </div>
+</section>
+<section class="section" id="ieee754">
+  <div class="section-head"><div><div class="section-eyebrow">04</div><h2>IEEE 754 — Κινητή Υποδιαστολή</h2></div><span class="tag p1">🔴 πολύ υψηλή προτεραιότητα</span></div>
+  <p class="lead">Εμφανίζεται σχεδόν σε κάθε εξέταση: encode/decode, εύρος τιμών, spacing/ULP, μη κανονικοποιημένοι αριθμοί. Ό,τι διαβάσεις εδώ αποσβαίνεται με μεγάλη πιθανότητα εμφάνισης.</p>
+
+  <div class="card">
+    <h4>1. Τι είναι — 2. Γιατί υπάρχει</h4>
+    <p>Οι πραγματικοί αριθμοί δεν χωράνε ακριβώς σε πεπερασμένα bits. Το IEEE 754 είναι μια συμφωνημένη «γλώσσα» (πρότυπο 754-1985) για να αναπαρίστανται με σταθερό, φορητό τρόπο — σαν την επιστημονική σημειογραφία (π.χ. -2.34×10⁵⁶) αλλά σε βάση 2.</p>
+    <h4>3. Πώς λειτουργεί — η μορφή</h4>
+    <table>
+      <tr><th>Πεδίο</th><th>Απλή ακρίβεια (float, 32bit)</th><th>Διπλή ακρίβεια (double, 64bit)</th></tr>
+      <tr><td>S (πρόσημο)</td><td>1 bit</td><td>1 bit</td></tr>
+      <tr><td>Εκθέτης (biased)</td><td>8 bit, πόλωση = 127</td><td>11 bit, πόλωση = 1023</td></tr>
+      <tr><td>Κλάσμα (fraction)</td><td>23 bit</td><td>52 bit</td></tr>
+    </table>
+    <div class="formula">x = (−1)<sup>S</sup> × (1 + Κλάσμα) × 2<sup>(Εκθέτης − πόλωση)</sup>
+      <div class="sym">Το «1 +» υπάρχει επειδή το πρώτο bit του κανονικοποιημένου σημαντικού είναι πάντα 1 και <b>δεν αποθηκεύεται</b> (hidden/implicit bit).</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>4-6. Encode: δεκαδικός → IEEE754 (τα βήματα)</h4>
+      <ol>
+        <li>Μετάτρεψε τον αριθμό σε δυαδικό, κανονικοποίησε: <code class="inline">±1.xxxx × 2ⁿ</code></li>
+        <li>S = 0 αν θετικός, 1 αν αρνητικός</li>
+        <li>Κλάσμα = τα ψηφία μετά το «1.» (συμπλήρωσε με 0 μέχρι 23/52 bit)</li>
+        <li>Εκθέτης = n + πόλωση (127 ή 1023), γράψε το σε δυαδικό</li>
+      </ol>
+      <details class="solution"><summary>Λυμένο: αναπαράστησε το −0.75 (single precision)</summary>
+        <div class="sol-body">
+        <p>−0.75 = −(1/2 + 1/4) = −1.1₂ × 2⁻¹<br>
+        S = 1<br>
+        Κλάσμα = 1000...0 (το «1» μετά την υποδιαστολή, τα υπόλοιπα 0)<br>
+        Εκθέτης = −1 + 127 = 126 = 01111110₂<br>
+        Τελικό: <code class="inline">1 01111110 10000000000000000000000</code></p>
+        </div>
+      </details>
+      <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G3.1 (μη τερματίζον δυαδικό κλάσμα, χρειάζεται στρογγυλοποίηση)</summary>
+        <div class="sol-body">
+        <p>Αναπαράστησε το −1.1 (δεκαδικό) σε IEEE754 single precision.</p>
+        <p>Ακέραιο μέρος 1 → «1». Κλασματικό μέρος 0.1: πολλαπλασίασε επί 2 επαναληπτικά — 0.1×2=0.2(0), 0.2×2=0.4(0), 0.4×2=0.8(0), 0.8×2=1.6(1), 0.6×2=1.2(1), 0.2×2=0.4(0)… <b>επαναλαμβάνεται</b> από εδώ (δεν τερματίζει ποτέ, σε αντίθεση με το −0.75 πιο πάνω).</p>
+        <p>1.1 = 1.00011001100110011001100110011...₂ × 2⁰ (ήδη κανονικοποιημένο, εκθέτης=0).</p>
+        <p>Κρατώντας τα πρώτα 23 bit του κλάσματος: <code class="inline">00011001100110011001100</code>, με το bit #24 = 1 (και μη-μηδενικά bit μετά) → <b>στρογγυλοποίηση προς τα πάνω</b>: <code class="inline">00011001100110011001101</code>.</p>
+        <p>S=1, E=0+127=127=<code class="inline">01111111</code>, F=<code class="inline">00011001100110011001101</code><br>
+        Πλήρες: <code class="inline">1 01111111 00011001100110011001101</code> → δεκαεξαδικό <b>0xBF8CCCCD</b></p>
+        <p class="small">✅ Επαληθεύτηκε bit-προς-bit ανεξάρτητα (επαναληπτικός πολλαπλασιασμός επί 2, στρογγυλοποίηση, μετατροπή σε hex ανά nibble) — ταιριάζει με τη λύση. <b>Μάθημα:</b> τα περισσότερα δεκαδικά κλάσματα (π.χ. 0.1, 0.3) <b>δεν τερματίζουν</b> στο δυαδικό — πάντα έλεγξε αν χρειάζεται στρογγυλοποίηση στο bit 24 πριν κλείσεις το αποτέλεσμα, μην κόψεις απλά (truncate) το κλάσμα.</p>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <h4>4-6. Decode: IEEE754 → δεκαδικός</h4>
+      <ol>
+        <li>Διάβασε S, Εκθέτη (δυαδικό→δεκαδικό), Κλάσμα</li>
+        <li>Πραγματικός εκθέτης = Εκθέτης − πόλωση</li>
+        <li>x = (−1)<sup>S</sup> × (1+Κλάσμα) × 2<sup>εκθέτη</sup></li>
+      </ol>
+      <details class="solution"><summary>Λυμένο: 1 10000001 01000...0 (single)</summary>
+        <div class="sol-body">
+        <p>S=1, Εκθέτης=10000001₂=129, Κλάσμα=01₂ → 0.25<br>
+        Πραγματικός εκθέτης = 129−127 = 2<br>
+        x = (−1)×(1+0.25)×2² = −1.25×4 = <b>−5.0</b></p>
+        <p class="small">Αυτό ακριβώς το παράδειγμα (σε αυτή τη μορφή) εμφανίζεται στις διαφάνειες Κεφ.3 — πολύ πιθανό μοτίβο εξέτασης.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>7. Συνηθισμένα λάθη σε αυτό το θέμα</h3>
+    <ul>
+      <li>Ξεχνάς το κρυφό (implicit) bit «1.» πριν το κλάσμα.</li>
+      <li>Μπερδεύεις πόλωση 127 (single) με 1023 (double).</li>
+      <li>Ξεχνάς ότι ο <b>πραγματικός</b> εκθέτης = αποθηκευμένος εκθέτης <b>μείον</b> πόλωση, όχι το ανάποδο.</li>
+      <li>Δεν κανονικοποιείς πριν αποθηκεύσεις (το σημαντικό πρέπει να είναι στο [1.0, 2.0)).</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Εύρος τιμών</h3>
+      <table>
+        <tr><th></th><th>Ελάχιστη κανονικοποιημένη</th><th>Μέγιστη</th></tr>
+        <tr><td>Single</td><td>≈ ±1.2×10⁻³⁸ (εκθέτης field=1, κλάσμα=0)</td><td>≈ ±3.4×10³⁸ (εκθέτης field=254, κλάσμα=όλα 1)</td></tr>
+        <tr><td>Double</td><td>≈ ±2.2×10⁻³⁰⁸</td><td>≈ ±1.8×10³⁰⁸</td></tr>
+      </table>
+      <p class="small">Οι τιμές εκθέτη <code class="inline">000...0</code> και <code class="inline">111...1</code> είναι <b>δεσμευμένες</b> (μη κανονικοποιημένοι / ±άπειρο / NaN) — γι' αυτό ο κανονικοποιημένος εκθέτης πάει μόνο ως 254, όχι 255.</p>
+    </div>
+    <div class="card">
+      <h3>Ειδικές τιμές</h3>
+      <table>
+        <tr><th>Εκθέτης field</th><th>Κλάσμα</th><th>Σημασία</th></tr>
+        <tr><td>000...0</td><td>000...0</td><td>±0 (δύο αναπαραστάσεις του μηδέν!)</td></tr>
+        <tr><td>000...0</td><td>≠0</td><td>μη κανονικοποιημένος (κρυφό bit=0, βαθμιαία ανεπάρκεια)</td></tr>
+        <tr><td>111...1</td><td>000...0</td><td>±άπειρο</td></tr>
+        <tr><td>111...1</td><td>≠0</td><td>NaN (Not a Number, π.χ. 0/0)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ακρίβεια &amp; απόσταση διαδοχικών αριθμών (spacing / ULP)</h3>
+    <p>Η απόσταση μεταξύ δύο διαδοχικών αναπαραστάσιμων αριθμών με τον <b>ίδιο</b> εκθέτη e είναι σταθερή και ίση με το «βήμα» του τελευταίου bit του κλάσματος:</p>
+    <div class="formula">απόσταση = 2<sup>e</sup> × 2<sup>−23</sup> = 2<sup>(e−23)</sup> (single) &nbsp;|&nbsp; 2<sup>(e−52)</sup> (double)
+      <div class="sym">e = ο <b>πραγματικός</b> (μη πολωμένος) εκθέτης. Όσο μεγαλύτερος ο εκθέτης, τόσο πιο «αραιοί» οι αναπαραστάσιμοι αριθμοί — ακριβώς όπως στο παράδειγμα των διαφανειών: με εκθέτη 195−127=68, η απόσταση είναι 2⁴⁵ ≈ 35 τρισεκατομμύρια(!), ενώ με μικρότερο εκθέτη η απόσταση πέφτει σε κλάσματα του 1.</div>
+    </div>
+    <div class="callout mismatch"><b>⚠️ Σημείωση ασυμφωνίας:</b> Στο θέμα 2.3 της εξέτασης Ιουνίου 2026 οι επιλογές πολλαπλής επιλογής εμφανίζονται στο εξαγόμενο αρχείο με φθαρμένους εκθέτες (π.χ. «2^(e+23)», «2^(e+127−23)») — πιθανότατα λόγω απώλειας του πρόσημου μείον (−) κατά την εξαγωγή κειμένου από το PDF. <b>Μην αποστηθίσεις γράμμα επιλογής.</b> Παρήγαγε τον τύπο από την αρχή όπως πάνω (2<sup>e−23</sup> για single, 2<sup>e−52</sup> για double) και σύγκρινε με ό,τι δεις γραμμένο σωστά στο πραγματικό χαρτί της εξέτασης.</div>
+    <p><b>Σχετική ακρίβεια:</b> ≈2⁻²³ για single (≈6 δεκαδικά ψηφία), ≈2⁻⁵² για double (≈16 δεκαδικά ψηφία). Υπολογισμός: 23×log₁₀2 ≈ 23×0.3 ≈ 6.9.</p>
+  </div>
+
+  <div class="card">
+    <h3>Πρόσθεση κινητής υποδιαστολής (τα 4 βήματα)</h3>
+    <ol>
+      <li><b>Ευθυγράμμιση:</b> ολίσθησε το σημαντικό του αριθμού με το μικρότερο εκθέτη ώστε οι εκθέτες να γίνουν ίσοι.</li>
+      <li><b>Πρόσθεση</b> των σημαντικών.</li>
+      <li><b>Κανονικοποίηση</b> αποτελέσματος + έλεγχος overflow/underflow.</li>
+      <li><b>Στρογγυλοποίηση</b> και ενδεχόμενη επανακανονικοποίηση.</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο: 1.000₂×2⁻¹ + (−1.110₂×2⁻²) (δηλ. 0.5 + (−0.4375))</summary>
+      <div class="sol-body">
+      1) Ευθυγράμμιση στον μικρότερο εκθέτη (−1): 1.000×2⁻¹ + (−0.111×2⁻¹)<br>
+      2) Πρόσθεση σημαντικών: 0.001×2⁻¹<br>
+      3) Κανονικοποίηση: 1.000×2⁻⁴ (χωρίς overflow/underflow)<br>
+      4) Καμία στρογγυλοποίηση χρειάζεται → <b>0.0625</b>
+      </div>
+    </details>
+    <p class="small">Πολλαπλασιασμός: πρόσθεσε τους (μη πολωμένους) εκθέτες, πολλαπλασίασε τα σημαντικά, κανονικοποίησε/στρογγυλοποίησε, βρες πρόσημο από XOR των προσήμων.</p>
+  </div>
+</section>
+<section class="section" id="isa">
+  <div class="section-head"><div><div class="section-eyebrow">05</div><h2>RISC-V ISA / Assembly</h2></div><span class="tag p2">🟠 υψηλή προτεραιότητα</span></div>
+  <p class="lead">Το μάθημα χρησιμοποιεί RISC-V (η παλιότερη έκδοση χρησιμοποιούσε MIPS — αν βλέπεις παλιά θέματα με $s0, $t0 κλπ, είναι η ίδια λογική με άλλα ονόματα καταχωρητών). Βάση αυτής της ενότητας: η κάρτα αναφοράς RISC-V και οι δικές σου σημειώσεις εξέτασης.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Καταχωρητές &amp; calling convention</h3>
+      <table>
+        <tr><th>Reg</th><th>Όνομα</th><th>Χρήση</th></tr>
+        <tr><td>x0</td><td>zero</td><td>πάντα 0</td></tr>
+        <tr><td>x1</td><td>ra</td><td>return address</td></tr>
+        <tr><td>x2</td><td>sp</td><td>stack pointer</td></tr>
+        <tr><td>x5–7,x28–31</td><td>t0–t2,t3–t6</td><td>temporary — ΔΕΝ διατηρούνται μετά από call</td></tr>
+        <tr><td>x8–9,x18–27</td><td>s0–s1,s2–s11</td><td>saved — διατηρούνται, callee τα σώζει αν τα αλλάξει</td></tr>
+        <tr><td>x10–11</td><td>a0–a1</td><td>ορίσματα / επιστρεφόμενη τιμή</td></tr>
+        <tr><td>x12–17</td><td>a2–a7</td><td>ορίσματα (a7 = αριθμός syscall)</td></tr>
+      </table>
+      <div class="callout warn"><b>Κανόνας:</b> αν χρησιμοποιείς s-registers μέσα σε συνάρτηση, σώσε τα στη στοίβα (prologue) και επανάφερέ τα (epilogue). Αν καλείς <code class="inline">jal</code>, σώσε και το <code class="inline">ra</code> — αλλιώς χάνεται η διεύθυνση επιστροφής.</div>
+    </div>
+    <div class="card">
+      <h3>Βασικές εντολές — cheat sheet</h3>
+      <table>
+        <tr><th>Εντολή</th><th>Λειτουργία</th></tr>
+        <tr><td><code class="inline">add/sub rd,rs1,rs2</code></td><td>rd = rs1 ± rs2</td></tr>
+        <tr><td><code class="inline">addi rd,rs1,imm</code></td><td>rd = rs1 + imm (μοναδική I-type αριθμητική)</td></tr>
+        <tr><td><code class="inline">lw/sw rd,off(rs1)</code></td><td>φόρτωση/αποθήκευση λέξης 32bit</td></tr>
+        <tr><td><code class="inline">and/or/xor(i)</code></td><td>λογικές πράξεις (μάσκες)</td></tr>
+        <tr><td><code class="inline">slli/srli/srai</code></td><td>ολισθήσεις αριστερά / δεξιά λογική / δεξιά αριθμητική</td></tr>
+        <tr><td><code class="inline">beq/bne/blt/bge</code></td><td>διακλάδωση υπό συνθήκη</td></tr>
+        <tr><td><code class="inline">jal / jalr</code></td><td>άλμα με αποθήκευση PC+4 στο ra / επιστροφή</td></tr>
+        <tr><td><code class="inline">slt(i)(u)</code></td><td>rd = (rs1&lt;rs2) ? 1 : 0</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Μορφές εντολών (πώς «διαβάζεις» κώδικα μηχανής)</h3>
+    <p>Όλες οι εντολές RISC-V είναι 32 bits, με το <b>opcode πάντα στα 7 λιγότερο σημαντικά bits</b>. Αυτό επιτρέπει γρήγορη αποκωδικοποίηση — βασική σχεδιαστική αρχή του pipelining (§09).</p>
+    <table>
+      <tr><th>Τύπος</th><th>Δομή (από MSB σε LSB)</th><th>Χρήση</th></tr>
+      <tr><td>R</td><td>funct7(7) rs2(5) rs1(5) funct3(3) rd(5) opcode(7)</td><td>add, sub, and, or, xor, slt, sll, srl, sra</td></tr>
+      <tr><td>I</td><td>imm[11:0] rs1(5) funct3(3) rd(5) opcode(7)</td><td>addi, lw, jalr — imm προσημασμένο, sign-extend</td></tr>
+      <tr><td>S</td><td>imm[11:5] rs2 rs1 funct3 imm[4:0] opcode</td><td>sw — το imm σπάει σε 2 κομμάτια</td></tr>
+      <tr><td>SB</td><td>imm[12,10:5] rs2 rs1 funct3 imm[4:1,11] opcode</td><td>beq, bne — διεύθυνση σε πολλαπλάσια του 2</td></tr>
+    </table>
+    <div class="callout tip"><b>Πρακτικό tip για αποκωδικοποίηση:</b> Μετάτρεψε το hex σε δυαδικό, βρες πρώτα το opcode (τελευταία 7 bits) — αυτό σου λέει τον τύπο εντολής. Μετά κόψε τα υπόλοιπα πεδία ανάλογα με τον τύπο. Δες τη μεθοδολογία πλήρως λυμένη στην §06.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Πίνακες (arrays) — πρότυπο πρόσβασης</h3>
+      <pre>la  t0, arr      # &amp;arr[0]
+li  t1, i        # δείκτης i
+slli t2, t1, 2    # i*4  (word = 4 bytes!)
+add t3, t0, t2    # &amp;arr[i]
+lw  s0, 0(t3)     # arr[i]</pre>
+      <p class="small">Παγίδα: για <code class="inline">.byte</code> δεν χρειάζεται shift, για <code class="inline">.half</code> shift κατά 1, για λέξη (word) shift κατά 2 (×4), για διπλή λέξη κατά 3 (×8).</p>
+    </div>
+    <div class="card">
+      <h3>Στοίβα (stack) — recursion pattern</h3>
+      <p>Κάθε κλήση συνάρτησης που καλεί άλλη συνάρτηση πρέπει να σώσει <code class="inline">ra</code> (και ό,τι saved register χρησιμοποιεί) <b>πριν</b> την κλήση, και να τα επαναφέρει <b>μετά</b>:</p>
+      <pre>fact: addi sp, sp, -8
+      sw   ra, 4(sp)
+      sw   a0, 0(sp)
+      ...               # αναδρομική κλήση
+      lw   a0, 0(sp)
+      lw   ra, 4(sp)
+      addi sp, sp, 8
+      jalr x0, 0(ra)</pre>
+      <p class="small">Το sp πάντα μειώνεται πριν την αποθήκευση (η στοίβα «μεγαλώνει» προς τις μικρότερες διευθύνσεις) και αυξάνεται μετά την ανάκτηση.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="tracing">
+  <div class="section-head"><div><div class="section-eyebrow">06</div><h2>Register Tracing &amp; Machine-code Decoding</h2></div><span class="tag p2">🟠 υψηλή προτεραιότητα</span></div>
+  <p class="lead">Δύο μοτίβα που επαναλαμβάνονται σε κάθε σχεδόν εξέταση: <b>(α)</b> «βρες την τελική τιμή ενός register» δεδομένου κώδικα assembly (συχνά με βρόχο), <b>(β)</b> «αποκωδικοποίησε τα δεδομένα hex λέξεων μνήμης ως εντολές και βρες την τιμή ενός register».</p>
+
+  <div class="card">
+    <h3>Τύπος Α: «Βρες την τελική τιμή ενός register» (μεθοδολογία)</h3>
+    <ol>
+      <li>Αρχικοποίησε όλους τους σχετικούς registers σε πίνακα.</li>
+      <li>Εκτέλεσε τις εντολές μία-μία, ενημερώνοντας τον πίνακα.</li>
+      <li>Αν υπάρχει βρόχος (branch προς τα πίσω), <b>αναγνώρισε το pattern</b> — μην κάνεις χειροκίνητα εκατομμύρια επαναλήψεις.</li>
+      <li>Αν βλέπεις γεωμετρική/εκθετική συμπεριφορά (π.χ. διαίρεση με 4 κάθε φορά), βρες πόσες επαναλήψεις χρειάζονται μέχρι το register να μηδενιστεί ή να ικανοποιήσει τη συνθήκη εξόδου — αυτό είναι log-scale, όχι γραμμικό.</li>
+      <li>Υπολόγισε την τελική τιμή <b>και</b> (αν ζητείται) το πλήθος κύκλων ρολογιού.</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Πρόοδος 2026, Θέμα 5 (βρόχος με shift)</summary>
+      <div class="sol-body">
+<pre>addi s1, zero, 100
+loop: srai s1, s1, 2
+      bne  s1, zero, loop
+      sw   s1, 0(s4)</pre>
+      <p>Κάθε επανάληψη: s1 = s1 &gt;&gt;&gt; 2 (αριθμητική ολίσθηση, εδώ ισοδύναμη με ακέραια διαίρεση /4 αφού ο αριθμός είναι θετικός).</p>
+      <p>100 → 25 → 6 → 1 → 0. Άρα <b>4 επαναλήψεις</b> μέχρι το s1 να μηδενιστεί και ο βρόχος να σταματήσει.</p>
+      <p>Κύκλοι: δίνεται ότι κάθε αριθμ./λογική εντολή = 1 κύκλος, κάθε διακλάδωση = 2 κύκλοι, κάθε εντολή μνήμης = 3 κύκλοι.<br>
+      addi: 1 &nbsp;+&nbsp; 4×(srai 1 + bne 2) = 1 + 4×3 = 13 &nbsp;+&nbsp; sw: 3 &nbsp;=&nbsp; <b>16 κύκλοι ρολογιού</b> συνολικά.</p>
+      <p class="small">✅ Επαληθεύτηκε με πρόγραμμα προσομοίωσης — 4 επαναλήψεις, 16 κύκλοι.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Τύπος Β: Αποκωδικοποίηση κώδικα μηχανής (μεθοδολογία)</h3>
+    <ol>
+      <li>Μετάτρεψε κάθε λέξη hex σε 32-bit δυαδικό.</li>
+      <li>Απομόνωσε το opcode (bits[6:0]) → βρες τον τύπο εντολής (R/I/S/SB).</li>
+      <li>Ανάλογα τον τύπο, απομόνωσε funct3/funct7/rd/rs1/rs2/imm.</li>
+      <li>Το imm σε I-type είναι <b>sign-extended</b> από 12 σε 32 bit — πρόσεξε το πρόσημο.</li>
+      <li>Εκτέλεσε νοητά την εντολή, ενημέρωσε τον πίνακα registers, προχώρα στην επόμενη.</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — themata Ιουνίου 2026, θέμα 2.2 (σειρά Α)</summary>
+      <div class="sol-body">
+      <p>Εντολές: <code class="inline">0xFFF00293 · 0x01029313 · 0x0102D393 · 0x0063C433</code> — ζητείται η τιμή του x8 (s0).</p>
+      <table>
+        <tr><th>hex</th><th>Αποκωδικοποίηση</th><th>Αποτέλεσμα</th></tr>
+        <tr><td>0xFFF00293</td><td><code class="inline">addi x5, x0, -1</code> (imm=0xFFF sign-extends σε −1)</td><td>x5 = −1</td></tr>
+        <tr><td>0x01029313</td><td><code class="inline">slli x6, x5, 16</code></td><td>x6 = −65536</td></tr>
+        <tr><td>0x0102D393</td><td><code class="inline">srli x7, x5, 16</code></td><td>x7 = 65535 (λογική ολίσθηση: γεμίζει με 0, όχι πρόσημο)</td></tr>
+        <tr><td>0x0063C433</td><td><code class="inline">xor x8, x7, x6</code></td><td>x8 = 65535 XOR (−65536) = <b>−1</b></td></tr>
+      </table>
+      <p>Άρα x8 = <b>−1</b> → αντιστοιχεί στην επιλογή (β) του θέματος. ✅ Επαληθεύτηκε με πρόγραμμα αποκωδικοποιητή.</p>
+      <p class="small">Στην παραλλαγή με <code class="inline">and</code> αντί για <code class="inline">xor</code> στην τελευταία εντολή (0x0063F433), το αποτέλεσμα είναι x8 = 65535 AND (−65536) = <b>0</b>.</p>
+      </div>
+    </details>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G2.2 (κωδικοποίηση S-type, «σπασμένο» immediate)</summary>
+      <div class="sol-body">
+      <p>Ποια τα 12 υψηλότερα bit της εντολής <code class="inline">sw t4, -24(s3)</code> στον παρακάτω κώδικα;</p>
+<pre>loop: xor s0, s1, s2
+      add s3, s0, s4
+      sub t1, t0, s3
+      sw   t4, -24(s3)
+      beq  t1, t3, loop</pre>
+      <p>Η <code class="inline">sw</code> είναι S-type: <code class="inline">imm[11:5] rs2 rs1 funct3 imm[4:0] opcode</code> — το 12-bit immediate <b>δεν</b> είναι συνεχόμενο, σπάει σε δύο κομμάτια γύρω από τα rs1/rs2/funct3 (§05 πίνακας μορφών).</p>
+      <p>rs1 = s3 = x19 = <code class="inline">10011</code>, rs2 = t4 = x29 = <code class="inline">11101</code>, funct3(sw) = <code class="inline">010</code>, opcode = <code class="inline">0100011</code>.<br>
+      Immediate = −24. Σε 12-bit συμπλήρωμα ως προς 2: 24 = <code class="inline">000000011000</code> → αντιστροφή+1 = <code class="inline">111111101000</code>.<br>
+      Σπάσιμο: imm[11:5] = <code class="inline">1111111</code> (τα 7 πιο σημαντικά bit), imm[4:0] = <code class="inline">01000</code> (τα 5 λιγότερο σημαντικά).</p>
+      <p>Πλήρης εντολή: <code class="inline">1111111 11101 10011 010 01000 0100011</code></p>
+      <p>Τα <b>12 υψηλότερα bit</b> = imm[11:5] + rs2 = <code class="inline">1111111 11101</code> = <code class="inline">111111111101</code>.</p>
+      <p class="small">✅ Επαληθεύτηκε bit-προς-bit (two's complement του −24, σπάσιμο σε imm[11:5]/imm[4:0]) — ταιριάζει με τη λύση. <b>Μάθημα:</b> στις S-type (sw) και SB-type (beq) εντολές, το immediate <b>δεν</b> είναι ένα συνεχόμενο πεδίο — πρέπει να το σπάσεις σωστά γύρω από τα rs1/rs2, διαφορετικά βγαίνει λάθος αριθμός.</p>
+      </div>
+    </details>
+    <div class="callout warn"><b>Παγίδα:</b> Η <code class="inline">srli</code> (λογική) και η <code class="inline">srai</code> (αριθμητική) διαφέρουν μόνο σε <b>ένα bit</b> στον κώδικα μηχανής (funct7). Αν μπερδέψεις τη μία με την άλλη σε αρνητικό τελεστέο, βγαίνει τελείως λάθος πρόσημο. Πάντα έλεγξε το funct7/bit[30] πριν αποφασίσεις ποια ολίσθηση είναι.</div>
+    <div class="callout tip"><b>Σημείωση ISA:</b> Το 2021 εξεταζόταν σε <b>MIPS</b> (όχι RISC-V) — η κωδικοποίηση διαφέρει (opcode[31:26], rs[25:21], rt[20:16], rd[15:11], shamt[10:6], funct[5:0] για R-type) αλλά η <b>μεθοδολογία tracing είναι ίδια</b>. Δες παρακάτω παράδειγμα με MIPS <code class="inline">mult/mflo</code> — μοτίβο που δεν εμφανίζεται στα νεότερα RISC-V θέματα.</div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα7 Part2-@ECLASS (MIPS, mult/mflo)</summary>
+      <div class="sol-body">
+      <p>Λέξεις μηχανικού κώδικα MIPS: <code class="inline">0x20110001 · 0x00119140 · 0x00129882 · 0x02530018 · 0x0000a012</code> — ζητείται η τιμή του $s4.</p>
+      <table>
+        <tr><th>hex</th><th>Αποκωδικοποίηση</th><th>Αποτέλεσμα</th></tr>
+        <tr><td>0x20110001</td><td><code class="inline">addi $s1, $zero, 1</code> (opcode=001000, I-type)</td><td>$s1 = 1</td></tr>
+        <tr><td>0x00119140</td><td><code class="inline">sll $s2, $s1, 5</code> (R-type, funct=000000)</td><td>$s2 = 1&lt;&lt;5 = 32</td></tr>
+        <tr><td>0x00129882</td><td><code class="inline">srl $s3, $s2, 2</code> (R-type, funct=000010)</td><td>$s3 = 32&gt;&gt;2 = 8</td></tr>
+        <tr><td>0x02530018</td><td><code class="inline">mult $s2, $s3</code> (funct=011000 — γράφει στο HI:LO, όχι σε GPR)</td><td>LO = 32×8 = 256</td></tr>
+        <tr><td>0x0000a012</td><td><code class="inline">mflo $s4</code> (funct=010010 — μεταφέρει LO → καταχωρητή)</td><td>$s4 = 256</td></tr>
+      </table>
+      <p>Άρα $s4 = <b>256</b>.</p>
+      <p class="small">✅ Επαληθεύτηκε bit-προς-bit (opcode/rs/rt/rd/shamt/funct για κάθε λέξη, ανεξάρτητα με πρόγραμμα) — ταιριάζει με την επιλογή (ε) «$s4 παίρνει την τιμή 256» του πρωτότυπου θέματος.</p>
+      <p class="small"><b>Νέο μοτίβο έναντι των RISC-V παραδειγμάτων:</b> το <code class="inline">mult</code> δεν γράφει απευθείας σε καταχωρητή γενικού σκοπού — το αποτέλεσμα (64-bit σε γενική περίπτωση) πάει σε δύο ειδικούς καταχωρητές HI/LO, και χρειάζεται ξεχωριστή εντολή <code class="inline">mflo</code>/<code class="inline">mfhi</code> για να «τραβήξεις» το αποτέλεσμα σε GPR. Το RISC-V δεν έχει αυτό το ζευγάρι HI/LO — το <code class="inline">mul</code> γράφει απευθείας σε rd.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section" id="datapath">
+  <div class="section-head"><div><div class="section-eyebrow">07</div><h2>Datapath (Single-cycle)</h2></div><span class="tag p3">🟡 μέτρια–υψηλή προτεραιότητα</span></div>
+  <p class="lead">Ερωτήσεις ανάπτυξης με πολλά υποερωτήματα — σχεδόν πάντα ζητείται (α) η κρίσιμη διαδρομή/ελάχιστος κύκλος ρολογιού, και (β) σύγκριση single-cycle με multi-cycle ή pipeline.</p>
+
+  <div class="card">
+    <h3>Πώς βρίσκω την κρίσιμη διαδρομή (μεθοδολογία)</h3>
+    <ol>
+      <li>Γράψε τους λανθάνοντες χρόνους όλων των μονάδων υλικού (δίνονται πάντα στην εκφώνηση).</li>
+      <li>Για <b>κάθε τύπο εντολής</b> (R, load, store, branch), γράψε ποιες μονάδες διασχίζει το σήμα με τη σειρά.</li>
+      <li>Άθροισε τους χρόνους ανά τύπο εντολής.</li>
+      <li>Η <b>εντολή load</b> είναι σχεδόν πάντα η πιο αργή (διασχίζει: μνήμη εντολών → ανάγνωση καταχωρητών → ALU → μνήμη δεδομένων → εγγραφή καταχωρητή).</li>
+      <li>Ο ελάχιστος κύκλος ρολογιού = το <b>max</b> across όλων των τύπων εντολών (γιατί σε single-cycle design όλες οι εντολές μοιράζονται τον ίδιο κύκλο).</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — themata 2026, 3.1(α)</summary>
+      <div class="sol-body">
+      <table>
+        <tr><th>Μονάδα</th><th>Λανθάνων χρόνος</th></tr>
+        <tr><td>Μνήμη εντολών</td><td>250 ps</td></tr>
+        <tr><td>Καταχωρητές (ανάγνωση)</td><td>120 ps</td></tr>
+        <tr><td>Καταχωρητές (εγγραφή)</td><td>100 ps</td></tr>
+        <tr><td>ALU</td><td>180 ps</td></tr>
+        <tr><td>Μνήμη δεδομένων (ανάγνωση)</td><td>250 ps</td></tr>
+        <tr><td>Πολυπλέκτης</td><td>30 ps</td></tr>
+      </table>
+      <p>Διαδρομή εντολής <code class="inline">lw</code>: Μνήμη εντολών (250) + Ανάγνωση καταχ. (120) + ALU (180) + Μνήμη δεδομένων ανάγνωση (250) + πολυπλέκτης πριν την εγγραφή (30) + Εγγραφή καταχ. (100) = <b>930 ps</b>.</p>
+      <p>Αυτή είναι η μεγαλύτερη διαδρομή (τα R-type/sw/beq τη διασχίζουν χωρίς το τελευταίο κομμάτι μνήμης δεδομένων/write), άρα ο ελάχιστος κύκλος ρολογιού είναι <b>930 ps</b>.</p>
+      <p class="small">Η ακριβής τιμή εξαρτάται από το ποιοι πολυπλέκτες μπαίνουν στη διαδρομή στη συγκεκριμένη σχεδίαση της εκφώνησης — πάντα σχεδίασε (έστω νοητά) το διάγραμμα πριν αθροίσεις, μην υποθέσεις τη διαδρομή απ' έξω.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Πολλαπλασιαστικά (structural) «σφάλματα» — παγιδευτικός τύπος ερώτησης</h3>
+    <p>Ένα επαναλαμβανόμενο μοτίβο (εμφανίζεται στο 2021 και στο 2024): «λόγω κατασκευαστικού σφάλματος, μια πύλη AND αντικαταστάθηκε με OR» ή «το σήμα ALUSrc έχει πάντα την τιμή 1» — ρωτάνε ποιες εντολές <b>παρόλα αυτά</b> εκτελούνται σωστά.</p>
+    <h4>Μεθοδολογία</h4>
+    <ol>
+      <li>Εντόπισε ποιο σήμα/πύλη επηρεάζεται και ποιες εντολές το χρησιμοποιούν.</li>
+      <li>Για κάθε υποψήφια εντολή, έλεγξε αν η αλλαγή του σήματος αλλάζει στην πράξη το αποτέλεσμα <b>για αυτή συγκεκριμένα την εντολή</b> (π.χ. αν το σήμα έπρεπε ούτως ή άλλως να είναι 1 σε αυτή την εντολή, το «σφάλμα» δεν την επηρεάζει).</li>
+      <li>Απάντησε μόνο για τις εντολές που παραμένουν ανεπηρέαστες.</li>
+    </ol>
+    <div class="callout tip">Αυτός ο τύπος ερώτησης δεν χρειάζεται υπολογισμό — χρειάζεται να ξέρεις <b>ακριβώς</b> ποιο σήμα ελέγχου χρησιμοποιεί κάθε εντολή (π.χ. ALUSrc=1 σημαίνει «χρησιμοποίησε immediate», που ισχύει ήδη κανονικά για lw/sw/addi — άρα αυτές δεν επηρεάζονται από το «σφάλμα» ALUSrc=πάντα 1, ενώ οι R-type επηρεάζονται).</div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα8 Part2-@ECLASS</summary>
+      <div class="sol-body">
+      <p>Επεξεργαστής MIPS single-cycle, εννέα εντολές (add, sub, and, or, slt, lw, sw, beq — και μία ένατη ισοδύναμη κατηγορία). Λόγω κατασκευαστικού σφάλματος το σήμα ελέγχου <code class="inline">ALUSrc</code> έχει <b>πάντα</b> την τιμή 1 (κανονικά, ALUSrc=1 μόνο σε lw/sw/addi-τύπου εντολές, ALUSrc=0 στις R-type και στη beq). Πόσες από τις εννέα εκτελούνται πάντα σωστά παρά το σφάλμα;</p>
+      <p>Οι εντολές που <b>κανονικά ήδη</b> χρειάζονται ALUSrc=1 είναι lw, sw (και addi, αν συμπεριλαμβάνεται στη λίστα) — αυτές δεν επηρεάζονται καθόλου από το «σφάλμα». Οι R-type (add, sub, and, or, slt) και η beq χρειάζονται κανονικά ALUSrc=0 (δεύτερος τελεστέος = καταχωρητής, όχι immediate) — το σφάλμα τις χαλάει όλες, αφού θα χρησιμοποιήσουν λάθος τελεστέο (τα bits του immediate/funct field αντί του σωστού καταχωρητή).</p>
+      <p>Άρα σωστές παραμένουν μόνο οι <b>3</b> εντολές που ήδη χρησιμοποιούν immediate: <b>3 από τις 9</b>.</p>
+      <p class="small">✅ Επαληθεύτηκε ανεξάρτητα (ίδια λογική με το μοτίβο πιο πάνω) — ταιριάζει με την επιλογή (ε) «3 από τις 9» του πρωτότυπου θέματος.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>«Ποιες εντολές προστίθενται μόνο με αλλαγή στη μονάδα ελέγχου;» — άλλος παγιδευτικός τύπος</h3>
+    <p>Αντίστροφο ερώτημα από το structural fault: δίνεται μια λίστα υποψήφιων νέων εντολών προς προσθήκη στη διαδρομή δεδομένων, και ρωτάνε πόσες μπορούν να προστεθούν <b>μόνο</b> με τροποποίηση της μονάδας ελέγχου (χωρίς νέο υλικό/μονοπάτι).</p>
+    <h4>Μεθοδολογία</h4>
+    <ol>
+      <li>Για κάθε υποψήφια εντολή, ρώτα: «χρησιμοποιεί μόνο λειτουργίες/μονοπάτια που <b>ήδη υπάρχουν</b> στη διαδρομή δεδομένων;»</li>
+      <li>Αν η εντολή χρειάζεται μόνο διαφορετικό συνδυασμό των <b>ίδιων</b> σημάτων ελέγχου (π.χ. ίδιο ALU op, ίδιο μονοπάτι εγγραφής καταχωρητή) → μόνο control-unit αλλαγή.</li>
+      <li>Αν χρειάζεται νέο υλικό (π.χ. shifter μέσα στην ALU, νέο μονοπάτι από καταχωρητή προς τον PC, νέο μονοπάτι εγγραφής PC+4 σε καταχωρητή) → <b>δεν</b> αρκεί η μονάδα ελέγχου.</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα9 Part2-@ECLASS</summary>
+      <div class="sol-body">
+      <p>Υποψήφιες προς προσθήκη: <code class="inline">addi, slti, srl, jr, jal</code>. Πόσες προστίθενται μόνο με τροποποίηση της μονάδας ελέγχου;</p>
+      <ul>
+        <li><b>addi</b> — ίδιο μονοπάτι με τις R-type (ALU add, εγγραφή αποτελέσματος σε καταχωρητή), απλά με ALUSrc=1 (ήδη υπάρχον σήμα, ήδη χρησιμοποιείται από lw/sw) → <b>μόνο control</b>.</li>
+        <li><b>slti</b> — ίδια λογική, ALU op=slt (ήδη υπάρχει για slt) με ALUSrc=1 → <b>μόνο control</b>.</li>
+        <li><b>srl</b> — χρειάζεται shifter, που <b>δεν</b> υπάρχει στην ALU (add/sub/and/or/slt μόνο) → νέο υλικό, όχι μόνο control.</li>
+        <li><b>jr</b> — χρειάζεται νέο μονοπάτι από την έξοδο του register file κατευθείαν στον PC (δεν υπάρχει τέτοιο μονοπάτι) → νέο υλικό.</li>
+        <li><b>jal</b> — χρειάζεται να γραφτεί το PC+4 σε καταχωρητή (νέα είσοδος στον πολυπλέκτη εγγραφής δεδομένων του register file) → νέο υλικό.</li>
+      </ul>
+      <p>Άρα μόνο <b>2</b> (addi, slti) προστίθενται με αλλαγή μόνο στη μονάδα ελέγχου.</p>
+      <p class="small">✅ Επαληθεύτηκε ανεξάρτητα (αρχιτεκτονική συλλογιστική, όχι υπολογισμός) — ταιριάζει με την επιλογή (β) «2» του πρωτότυπου θέματος.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section" id="cpi">
+  <div class="section-head"><div><div class="section-eyebrow">08</div><h2>Single-cycle vs Multi-cycle &amp; CPI</h2></div><span class="tag p2">🟠 υψηλή προτεραιότητα</span></div>
+  <p class="lead">Η βασική ιδέα: σε single-cycle, <b>όλες</b> οι εντολές «πληρώνουν» τον χρόνο της πιο αργής (π.χ. load). Σε multi-cycle, κάθε εντολή χρησιμοποιεί μόνο όσους μικρούς κύκλους χρειάζεται πραγματικά — «επιτάχυνση της πιο κοινής περίπτωσης».</p>
+  <div class="card">
+    <h3>Μεθοδολογία: speedup multi-cycle έναντι single-cycle</h3>
+    <ol>
+      <li>Βρες τον κύκλο single-cycle (μέγιστη διαδρομή, §07).</li>
+      <li>Βρες πόσους «μικρο-κύκλους» χρειάζεται κάθε τύπος εντολής στη multi-cycle σχεδίαση (συνήθως: R-type=4, lw=5, sw=4, beq=3 — αλλά υπολόγισέ το από τα δεδομένα, μην το θεωρήσεις δεδομένο).</li>
+      <li>Υπολόγισε τον μέσο αριθμό κύκλων/εντολή (CPI) της multi-cycle σχεδίασης, σταθμισμένο με τα ποσοστά του προγράμματος.</li>
+      <li>T<sub>single</sub> = 1 × T<sub>clk,single</sub> (CPI πάντα 1 σε single-cycle) &nbsp;&nbsp; T<sub>multi</sub> = CPI<sub>avg</sub> × T<sub>clk,multi</sub></li>
+      <li>Speedup = T<sub>single</sub> / T<sub>multi</sub></li>
+    </ol>
+    <div class="callout warn"><b>Παγίδα:</b> ο κύκλος ρολογιού της multi-cycle σχεδίασης <b>δεν</b> είναι ίδιος με του single-cycle! Είναι πολύ μικρότερος — καθορίζεται από την <b>πιο αργή μονάδα υλικού</b> (π.χ. τη μνήμη ή την ALU), όχι από το άθροισμα όλων.</div>
+  </div>
+  <div class="card">
+    <h3>CPI: ορισμός και ο μέσος όρος με στάθμιση</h3>
+    <div class="formula">CPI<sub>avg</sub> = Σᵢ (fᵢ × CPIᵢ)
+      <div class="sym">fᵢ = ποσοστό (κλάσμα) εντολών κατηγορίας i, CPIᵢ = κύκλοι/εντολή αυτής της κατηγορίας. <b>Ζυγίζεις με βάση πόσες εντολές εκτελούνται δυναμικά, όχι πόσες γραμμές κώδικα υπάρχουν.</b></div>
+    </div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V 1.15 (βιβλίο)</summary>
+      <div class="sol-body">
+      <p>Πρόγραμμα: 50×10⁶ FP (CPI=1), 110×10⁶ ακέραιες (CPI=1), 80×10⁶ load/store (CPI=4), 16×10⁶ branch (CPI=2). Ρολόι 2GHz.</p>
+      <p>Κύκλοι = 50M×1 + 110M×1 + 80M×4 + 16M×2 = 50M+110M+320M+32M = <b>512×10⁶ κύκλοι</b><br>
+      T = κύκλοι/ρολόι = 512×10⁶ / 2×10⁹ = <b>0.256 sec</b></p>
+      <p><b>Ερώτημα-παγίδα:</b> «Πόσο πρέπει να βελτιωθεί το CPI των FP εντολών ώστε το πρόγραμμα να τρέξει 2× ταχύτερα;» Λύνοντας: χρειάζεται CPI<sub>fp,νέο</sub> = (256M − 462M)/50M &lt; 0 → <b>αδύνατο</b>. Δεν φτάνει μόνο η βελτίωση FP — οι υπόλοιπες κατηγορίες «κοστίζουν» ήδη 462M κύκλους από μόνες τους, περισσότερους από τον στόχο των 256M.</p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά. <b>Μάθημα:</b> πριν λύσεις «πόσο πρέπει να βελτιωθεί το CPI», έλεγξε αν είναι μαθηματικά εφικτό — συχνή παγίδα εξέτασης.</p>
+      </div>
+    </details>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα6 Part2-@ECLASS (ίδιο μοτίβο, διαφορετική εκφώνηση)</summary>
+      <div class="sol-body">
+      <p>Επεξεργαστής 2.5GHz, πρόγραμμα Π: 4×10⁹ load/store (CPI=3), 5×10⁹ αριθμ./λογικές (CPI=1), 2×10⁹ διακλαδώσεις (CPI=1.5, όπου το 1.5 περιλαμβάνει επιπλέον 0.5 κύκλο λόγω ατελούς πρόβλεψης). Στόχος: χρόνος εκτέλεσης &lt; 7.5 sec, βελτιώνοντας <b>μόνο</b> το CPI διακλαδώσεων. Εφικτό;</p>
+      <p>Τρέχοντες κύκλοι = 4×10⁹×3 + 5×10⁹×1 + 2×10⁹×1.5 = 12×10⁹+5×10⁹+3×10⁹ = <b>20×10⁹ κύκλοι</b> ⟹ T = 20×10⁹/2.5×10⁹ = <b>8 sec</b> (τρέχον).</p>
+      <p>Κύκλοι από load/store+αριθμητικές (σταθεροί) = 12×10⁹+5×10⁹ = 17×10⁹. Για T&lt;7.5sec χρειάζονται συνολικά κύκλοι &lt; 7.5×2.5×10⁹=18.75×10⁹ ⟹ κύκλοι διακλάδωσης &lt; 1.75×10⁹ ⟹ CPI<sub>branch,νέο</sub> &lt; 1.75×10⁹/2×10⁹ = <b>0.875</b>.</p>
+      <p>Όμως το «καλύτερο δυνατό» CPI διακλάδωσης (με τέλεια πρόβλεψη, χωρίς το επιπλέον 0.5) είναι ήδη 1.0 — δεν μπορεί να πέσει κάτω από 1 κύκλο ανά εντολή σε αυτή τη σχεδίαση. Αφού 0.875 &lt; 1.0, ο στόχος είναι <b>ανέφικτος</b>.</p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά (T=8sec τρέχον, χρειάζεται CPI&lt;0.875 ενώ ο πρακτικός πυθμένας είναι 1.0) — ταιριάζει με την επιλογή «Άλλο (δεν είναι εφικτό)» του πρωτότυπου θέματος. Ίδιο μάθημα με το παραπάνω: πάντα έλεγξε εφικτότητα πριν υπολογίσεις «πόσο».</p>
+      </div>
+    </details>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G4.1 (τριπλή σύγκριση single/multiple/pipeline)</summary>
+      <div class="sol-body">
+      <p>Μονάδες: Μνήμη ανάγνωση=75ps, εγγραφή=115ps, Καταχωρητές=35ps, ALU=55ps. Μίγμα: 45% R-type, 25% load, 15% store, 15% branch. Η pipeline σχεδίαση επιβαρύνεται 20% επιπλέον κύκλους καθυστέρησης. Βρες: Speedup(MULTIPLE/SINGLE) + Speedup(PIPELINE/MULTIPLE).</p>
+      <p><b>T<sub>single</sub></b> = πιο αργή διαδρομή = store: μνήμη(εντολ.,75)+καταχ.ανάγν.(35)+ALU(55)+μνήμη(εγγρ.,115) = <b>280 ps</b><br>
+      <b>T<sub>multi</sub>=T<sub>pipeline</sub></b> = πιο αργή μονάδα = εγγραφή μνήμης = <b>115 ps</b></p>
+      <p>CPI<sub>multi</sub> = 0.45×4(R) + 0.25×5(lw) + 0.15×4(sw) + 0.15×3(beq) = 1.8+1.25+0.6+0.45 = <b>4.1</b><br>
+      CPI<sub>single</sub>=1.00 (πάντα) &nbsp; CPI<sub>pipeline</sub> = 1×1.20 = <b>1.20</b> (η επιβάρυνση 20% δίνεται απευθείας)</p>
+      <p>Speedup(MULTI/SINGLE) = (1×280)/(4.1×115) = 280/471.5 ≈ <b>0.594</b><br>
+      Speedup(PIPE/MULTI) = (4.1×115)/(1.2×115) = 4.1/1.2 ≈ <b>3.417</b><br>
+      Άθροισμα = 0.594+3.417 ≈ <b>4.01</b></p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά (κάθε βήμα ανεξάρτητα) — ταιριάζει με τη λύση. <b>Παρατήρηση:</b> multi-cycle εδώ είναι <b>πιο αργή</b> από single-cycle (speedup&lt;1) — αντιδιαισθητικό αλλά σωστό όταν το CPI<sub>multi</sub> είναι πολύ υψηλό (4.1) σε σχέση με πόσο μικρότερος είναι ο κύκλος της (280→115, μόνο ×2.4, ενώ το CPI αυξήθηκε ×4.1). Μην υποθέτεις αυτόματα ότι multi-cycle &gt; single-cycle σε ταχύτητα.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section" id="pipeline">
+  <div class="section-head"><div><div class="section-eyebrow">09</div><h2>Pipeline (Διοχέτευση)</h2></div><span class="tag p1">🔴 πολύ υψηλή προτεραιότητα</span></div>
+  <p class="lead">Το πιο συχνά εξεταζόμενο κεφάλαιο συνολικά — εμφανίζεται σε σχεδόν κάθε θέμα (proodos 2026, themata 2026, 2021, 2024). Αναλογία: σαν μπουγάδα — πλένεις/στεγνώνεις/διπλώνεις ρούχα με επικάλυψη, όχι το ένα φορτίο μετά το άλλο.</p>
+
+  <div class="card">
+    <h3>Τα 5 στάδια RISC-V</h3>
+    <table>
+      <tr><th>Στάδιο</th><th>Τι κάνει</th></tr>
+      <tr><td><b>IF</b></td><td>Προσκόμιση εντολής από τη μνήμη εντολών</td></tr>
+      <tr><td><b>ID</b></td><td>Αποκωδικοποίηση + ανάγνωση αρχείου καταχωρητών</td></tr>
+      <tr><td><b>EX</b></td><td>Εκτέλεση στην ALU ή υπολογισμός διεύθυνσης</td></tr>
+      <tr><td><b>MEM</b></td><td>Προσπέλαση μνήμης δεδομένων (μόνο lw/sw τη χρειάζονται πραγματικά)</td></tr>
+      <tr><td><b>WB</b></td><td>Εγγραφή αποτελέσματος πίσω στον καταχωρητή</td></tr>
+    </table>
+    <p>Γιατί το RISC-V «κάνει» για pipeline: όλες οι εντολές είναι 32-bit (εύκολη ομοιόμορφη προσκόμιση), λίγες κανονικές μορφές (εύκολη αποκωδικοποίηση+ανάγνωση σε ένα βήμα), το opcode είναι πάντα στα ίδια bits.</p>
+  </div>
+
+  <div class="card">
+    <h3>Επιτάχυνση από pipelining — η ιδανική περίπτωση</h3>
+    <div class="formula">Speedup<sub>ιδανικό</sub> = Αριθμός σταδίων (αν όλα τα στάδια ισορροπημένα, πολλές εντολές)
+      <div class="sym">Ακριβέστερα: Χρόνος/εντολή(pipeline) = Χρόνος/εντολή(χωρίς pipeline) / Αριθμός σταδίων — <b>ΑΝ</b> όλα τα στάδια έχουν ίδια διάρκεια. Η επιτάχυνση προέρχεται από αυξημένη <b>διεκπεραιωτική ικανότητα (throughput)</b>, όχι από μείωση της καθυστέρησης (latency) μίας εντολής — μία μεμονωμένη εντολή χρειάζεται τον ίδιο ή και περισσότερο χρόνο να «διασχίσει» τη διοχέτευση.</div>
+    </div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — σύγκριση 800ps single-cycle vs 200ps pipeline (διαφάνειες Κεφ.4)</summary>
+      <div class="sol-body">
+      <p>Χρόνοι σταδίων: IF=200ps, ID(reg read)=100ps, EX(ALU)=200ps, MEM=200ps, WB(reg write)=100ps.</p>
+      <table><tr><th>Εντολή</th><th>Συνολικός χρόνος (χωρίς pipeline)</th></tr>
+      <tr><td>lw</td><td>200+100+200+200+100 = 800 ps</td></tr>
+      <tr><td>sw</td><td>200+100+200+200 = 700 ps</td></tr>
+      <tr><td>R-type</td><td>200+100+200+100 = 600 ps</td></tr>
+      <tr><td>beq</td><td>200+100+200 = 500 ps</td></tr></table>
+      <p>Single-cycle: κύκλος = max(800,700,600,500) = <b>800 ps</b> για κάθε εντολή.<br>
+      Pipeline: κύκλος = max(200,100,200,200,100) = <b>200 ps</b> (το πιο αργό στάδιο) — 4× μικρότερος κύκλος, δηλ. speedup στη διεκπεραιωτική ικανότητα ≈ 4× (=αριθμός σταδίων), αν και η καθυστέρηση κάθε επιμέρους εντολής παραμένει 5×200=1000ps &gt; 800ps.</p>
+      </div>
+    </details>
+    <div class="callout warn"><b>Χρήσιμο επακόλουθο:</b> το ιδανικό speedup (=T<sub>single</sub>/T<sub>pipeline-ιδανικό</sub>, με CPI<sub>pipeline</sub>=1) είναι το <b>απόλυτο ανώτατο όριο</b> — καμία πραγματική (μη ιδανική) pipeline σχεδίαση δεν μπορεί να το ξεπεράσει, αφού CPI<sub>pipeline</sub>≥1 πάντα. Αν σου δώσουν μια «μετρημένη» επιτάχυνση (από πραγματικούς χρόνους εκτέλεσης) και ξεπερνά αυτό το ανώτατο όριο, το σενάριο είναι <b>ανέφικτο</b> — δες παράδειγμα.</div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G4.2 (έλεγχος εφικτότητας μέσω ανώτατου ορίου speedup)</summary>
+      <div class="sol-body">
+      <p>Μονάδες (RISC-V): Μνήμη ανάγνωση/εγγραφή=120ps, Καταχωρητές=95ps, ALU=100ps. Πρώτος επεξεργαστής: single-cycle. Δεύτερος: pipeline. Πρόγραμμα Π εκτελείται σε 30 sec στον πρώτο, 6.5 sec στον δεύτερο. Τι ποσοστό των εντολών του Π είναι load/store;</p>
+      <p>T<sub>single</sub> = πιο αργή διαδρομή (load): μνήμη(120)+καταχ.ανάγν.(95)+ALU(100)+μνήμη(120)+καταχ.εγγρ.(95) = <b>530 ps</b><br>
+      T<sub>pipeline</sub> = πιο αργή μονάδα = <b>120 ps</b></p>
+      <p>Μέγιστο δυνατό (ιδανικό, CPI<sub>pipeline</sub>=1) speedup = T<sub>single</sub>/T<sub>pipeline</sub> = 530/120 ≈ <b>4.42</b></p>
+      <p>Μετρημένο (δηλωμένο) speedup = 30/6.5 ≈ <b>4.62</b></p>
+      <p>Το μετρημένο (4.62) <b>ξεπερνά</b> το ιδανικό ανώτατο όριο (4.42) — κάτι τέτοιο είναι αδύνατο, αφού καμία pipeline (πραγματική ή ιδανική) δεν ξεπερνά το CPI=1 όριο. <b>Το σενάριο όπως περιγράφεται είναι ανέφικτο</b> — δεν υπάρχει ποσοστό load/store που να το εξηγεί.</p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά (530ps, 120ps, 4.42 ανώτατο όριο έναντι 4.62 μετρημένο) — ταιριάζει με το συμπέρασμα της λύσης «Αυτό δεν είναι εφικτό». <b>Μάθημα:</b> πριν ψάξεις να λύσεις για ένα άγνωστο ποσοστό/παράμετρο, υπολόγισε πρώτα το θεωρητικό ανώτατο όριο του speedup — αν το δοσμένο/μετρημένο speedup το ξεπερνά, η εκφώνηση περιγράφει κάτι αδύνατο και δεν χρειάζεται να προχωρήσεις στον υπολογισμό του ζητούμενου.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Πρόβλεψη διακλάδωσης (branch prediction) — στατική vs δυναμική</h3>
+    <table>
+      <tr><th>Τύπος</th><th>Πώς δουλεύει</th></tr>
+      <tr><td>Στατική</td><td>Σταθερός κανόνας, π.χ. «πρόβλεψε ότι διακλάδωση προς τα πίσω (loop) λαμβάνεται, προς τα εμπρός (if) δεν λαμβάνεται»</td></tr>
+      <tr><td>Δυναμική</td><td>Το υλικό καταγράφει ιστορικό ανά διακλάδωση και προβλέπει βάσει πρόσφατης συμπεριφοράς</td></tr>
+    </table>
+    <p>Κόστος λανθασμένης πρόβλεψης = ακύρωση (flush) των εντολών που είχαν ήδη μπει στη διοχέτευση + επανεκκίνηση προσκόμισης από τη σωστή διεύθυνση.</p>
+  </div>
+</section>
+
+<section class="section" id="hazards">
+  <div class="section-head"><div><div class="section-eyebrow">10</div><h2>Pipeline Hazards</h2></div><span class="tag p1">🔴 πολύ υψηλή προτεραιότητα</span></div>
+
+  <div class="grid3">
+    <div class="card"><h3>Δομικός (structural)</h3><p>Δύο εντολές χρειάζονται τον <b>ίδιο πόρο</b> ταυτόχρονα (π.χ. μία μνήμη για εντολές &amp; δεδομένα). <b>Λύση:</b> ξεχωριστές μνήμες εντολών/δεδομένων (ή cache).</p></div>
+    <div class="card"><h3>Δεδομένων (data)</h3><p>Μια εντολή χρειάζεται αποτέλεσμα που δεν έχει υπολογιστεί ακόμα από προηγούμενη. <b>Λύση:</b> forwarding (προώθηση)· αν δεν αρκεί, stall.</p></div>
+    <div class="card"><h3>Ελέγχου (control)</h3><p>Δεν ξέρουμε ποια εντολή να προσκομίσουμε μετά από branch μέχρι να «λυθεί». <b>Λύση:</b> πρόβλεψη διακλάδωσης, ή stall.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Forwarding (προώθηση) — πότε ενεργοποιείται</h3>
+    <p>Το αποτέλεσμα μιας εντολής προωθείται απευθείας από τον καταχωρητή διοχέτευσης EX/MEM ή MEM/WB στην είσοδο της ALU της επόμενης εντολής, <b>χωρίς</b> να περάσει πρώτα από το αρχείο καταχωρητών.</p>
+    <table>
+      <tr><th>Συνθήκη</th><th>Προέλευση</th></tr>
+      <tr><td>EX/MEM.RegisterRd = ID/EX.RegisterRs1/Rs2 (και RegWrite=1, Rd≠x0)</td><td>Προώθηση από EX/MEM (αποτέλεσμα προηγούμενης εντολής, μόλις βγήκε από ALU)</td></tr>
+      <tr><td>MEM/WB.RegisterRd = ID/EX.RegisterRs1/Rs2 (και RegWrite=1, Rd≠x0)</td><td>Προώθηση από MEM/WB (αποτέλεσμα 2 εντολές πριν)</td></tr>
+    </table>
+    <div class="callout warn"><b>Διπλός κίνδυνος (double hazard):</b> αν και οι δύο συνθήκες ισχύουν ταυτόχρονα (π.χ. <code class="inline">add x1,x1,x2 / add x1,x1,x3 / add x1,x1,x4</code>), προτεραιότητα έχει πάντα η <b>πιο πρόσφατη</b> τιμή — δηλ. η προώθηση από EX/MEM (πιο κοντινή εντολή) υπερισχύει της MEM/WB.</div>
+  </div>
+
+  <div class="card">
+    <h3>Load-use hazard — γιατί το forwarding ΔΕΝ αρκεί πάντα</h3>
+    <p>Η τιμή μιας <code class="inline">lw</code> διατίθεται μόνο <b>μετά</b> το στάδιο MEM. Αν η αμέσως επόμενη εντολή τη χρειάζεται στο δικό της στάδιο EX, δεν προλαβαίνει προώθηση — <b>δεν γίνεται προώθηση προς τα πίσω στον χρόνο</b>. Χρειάζεται 1 κύκλος stall (bubble), ή αναδιάταξη κώδικα ώστε ανάμεσα στη load και τη χρήση της να μπει άλλη ανεξάρτητη εντολή (κάτι που κάνει ο μεταγλωττιστής — «software scheduling»).</p>
+  </div>
+
+  <div class="card">
+    <h3>Ερώτημα «σύγκριση δύο σχεδιάσεων pipeline» — πλήρης μεθοδολογία</h3>
+    <p>Πολύ συχνό μοτίβο (θέμα 2.4 Ιουνίου 2026, θέμα 3.2 proodos 2026): σύγκρινε μια «φτηνή» σχεδίαση (stall σε κάθε data/control hazard) με μια «ακριβή» (πλήρες forwarding + δυναμική πρόβλεψη).</p>
+    <ol>
+      <li>Βρες το ποσοστό εντολών κάθε κατηγορίας (load-use, αριθμ.-χρησιμοποιούμενη αμέσως, branch).</li>
+      <li>Στη «φτηνή» σχεδίαση: κάθε τέτοια περίπτωση κοστίζει πλήρες stall (π.χ. +1 ή +2 κύκλους, όπως ορίζει η εκφώνηση).</li>
+      <li>Στην «ακριβή» σχεδίαση: οι data hazards λύνονται με forwarding (0 κύκλοι), και τα branches κοστίζουν μόνο στο ποσοστό λανθασμένης πρόβλεψης (1 − ακρίβεια).</li>
+      <li>CPI<sub>avg</sub> = 1 + (αναμενόμενοι επιπλέον κύκλοι ανά εντολή, σταθμισμένοι με τα ποσοστά).</li>
+      <li>Speedup = CPI<sub>φτηνή</sub> / CPI<sub>ακριβή</sub> (το ρολόι θεωρείται ίδιο, εκτός αν λέει αλλιώς η εκφώνηση).</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — themata 2026, θέμα 2.4</summary>
+      <div class="sol-body">
+      <p>15% load-use, 25% αριθμ.-χρησιμοποιούμενη αμέσως, 10% branch (90% ακρίβεια πρόβλεψης στη 2η σχεδίαση). Και οι δύο σχεδιάσεις επιλύουν branch στο EX.</p>
+      <p><b>Σχεδίαση 1 (χωρίς forwarding/πρόβλεψη):</b> κάθε load-use ή αριθμ.-αμέσου-χρήσης κοστίζει 1 stall· κάθε branch κοστίζει (καθυστέρηση μέχρι EX, π.χ. 2 stalls — ό,τι ορίζει η εκφώνηση) πάντα (καμία πρόβλεψη).<br>
+      CPI₁ = 1 + 0.15×1 + 0.25×1 + 0.10×2 = 1 + 0.15+0.25+0.20 = 1.60</p>
+      <p><b>Σχεδίαση 2 (πλήρες forwarding + δυναμική πρόβλεψη 90%):</b> load-use/αριθμ. = 0 κύκλοι επιπλέον (πλήρες forwarding τα καλύπτει)· branch κοστίζει μόνο στο 10% λάθος-πρόβλεψης, με ποινή 2 κύκλων.<br>
+      CPI₂ = 1 + 0.10×0.10×2 = 1 + 0.02 = 1.02</p>
+      <p>Speedup = 1.60 / 1.02 ≈ <b>1.57×</b></p>
+      <p class="small">⚠️ Η ακριβής αριθμητική απάντηση εξαρτάται από τις ακριβείς ποινές stall που δίνει η κάθε παραλλαγή του θέματος (π.χ. πόσοι κύκλοι είναι το stall για branch χωρίς πρόβλεψη) — η <b>μέθοδος</b> πάνω είναι αυτή που μετράει· αντικατέστησε τις δικές σου τιμές εκφώνησης στον ίδιο τύπο.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="pipecalc">
+  <div class="section-head"><div><div class="section-eyebrow">11</div><h2>Pipeline: ασκήσεις υπολογισμού stalls</h2></div><span class="tag p1">🔴 πολύ υψηλή προτεραιότητα</span></div>
+  <div class="card">
+    <h3>Μοτίβο: «Δίνεται χρόνος εκτέλεσης πριν/μετά pipelining — βρες stalls»</h3>
+    <ol>
+      <li>Βρες τον κύκλο single-cycle (μέγιστη διαδρομή).</li>
+      <li>Βρες τον κύκλο pipeline (μέγιστη διάρκεια σταδίου — π.χ. το πιο αργό στάδιο, ΜΕΜ συχνά).</li>
+      <li>Βρες πλήθος εντολών Ν = T<sub>single</sub> / T<sub>clk,single</sub> (αφού σε single-cycle, CPI=1).</li>
+      <li>Ιδανικοί κύκλοι pipeline (χωρίς κανένα stall) = N + (στάδια − 1) [pipeline fill], ή απλά ≈N για μεγάλο N.</li>
+      <li>Πραγματικοί κύκλοι pipeline = T<sub>pipeline</sub> / T<sub>clk,pipeline</sub>.</li>
+      <li>Stall κύκλοι = Πραγματικοί − Ιδανικοί.</li>
+      <li>Ποσοστό stall = Stall / Πραγματικοί κύκλοι (ή /ιδανικοί, ανάλογα τι ζητά η εκφώνηση — διάβασέ το προσεκτικά).</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα 5 Μέρος 1</summary>
+      <div class="sol-body">
+      <p>Single-cycle: T<sub>clk</sub>=650ps, πρόγραμμα Π εκτελείται σε 35.75 sec. Redesign με pipeline, πιο αργό στάδιο MEM=150ps. Στο pipeline, το ίδιο Π τρέχει σε 9.16 sec. Ποιο ποσοστό των κύκλων στο pipeline είναι stall cycles;</p>
+      <p>N (πλήθος εντολών) = 35.75s / 650ps = 35.75 / 650×10⁻¹² = 55,000,000,000 εντολές<br>
+      Ιδανικοί κύκλοι pipeline ≈ N = 55×10⁹ (αγνοώντας το μικρό fill overhead σε τόσο μεγάλο Ν)<br>
+      Πραγματικοί κύκλοι pipeline = 9.16s / 150ps = 61,066,666,667<br>
+      Stall = 61,066,666,667 − 55,000,000,000 = 6,066,666,667<br>
+      Ποσοστό = 6.07×10⁹ / 61.07×10⁹ ≈ <b>9.9% ≈ 10%</b></p>
+      <p class="small">✅ Ταιριάζει με τη σωστή απάντηση του πρωτότυπου θέματος (καμία από τις δοσμένες 5 επιλογές αντιστοιχούσε ακριβώς — άλλη μία περίπτωση όπου <b>ο υπολογισμός</b> είναι η ασφαλής διαδρομή, όχι η εικασία μεταξύ επιλογών).</p>
+      </div>
+    </details>
+    <div class="callout mistake"><b>Λάθος που πρέπει να αποφύγεις:</b> Μην υποθέσεις ότι ο κύκλος ρολογιού του pipeline είναι ο ίδιος με του single-cycle διαιρεμένος διά του αριθμού σταδίων — υπολόγισέ τον από το <b>πιο αργό στάδιο</b>, που δίνεται ρητά στην εκφώνηση.</div>
+  </div>
+</section>
+<section class="section" id="perf">
+  <div class="section-head"><div><div class="section-eyebrow">12</div><h2>Performance</h2></div><span class="tag p1">🔴 πολύ υψηλή προτεραιότητα</span></div>
+  <p class="lead">Η πιο συχνή «οικογένεια» ασκήσεων στο μάθημα. Σχεδόν όλα ανάγονται στην ίδια εξίσωση (§01).</p>
+  <div class="callout tip"><b>🟢 Νόμος του Amdahl — υπάρχει στις διαφάνειες, δεν έχει εξεταστεί:</b> ορίζεται στο Κεφάλαιο 1 ως «παγίδα» (η βελτίωση ενός μέρους δεν βελτιώνει την απόδοση αναλογικά — το speedup περιορίζεται από το κλάσμα του χρόνου που <b>δεν</b> βελτιώνεται). Στις διαφάνειες υπάρχει, σε καμία από τις 4 πραγματικές εξετάσεις που έχουμε ελέγξει (proodos 2026, themata 2026, 2021, 2024) δεν έχει εμφανιστεί μέχρι στιγμής — γνώρισε τον ορισμό, μην επενδύσεις χρόνο εξάσκησης εδώ.</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>CPU time</h3>
+      <div class="formula">T = IC × CPI × T<sub>clk</sub> = IC × CPI / f
+        <div class="sym">IC = πλήθος εντολών (instruction count), CPI = κύκλοι/εντολή, f = ρυθμός ρολογιού</div>
+      </div>
+      <h3>Instructions per second (IPS)</h3>
+      <div class="formula">IPS = f / CPI</div>
+    </div>
+    <div class="card">
+      <h3>Speedup</h3>
+      <div class="formula">Speedup = T<sub>παλιό</sub> / T<sub>νέο</sub></div>
+      <h3>Μέσο CPI σταθμισμένο</h3>
+      <div class="formula">CPI<sub>avg</sub> = Σᵢ fᵢ · CPIᵢ</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Τύπος Α: «Υπολόγισε CPU time / πλήθος εντολών» (πλήρης μεθοδολογία)</h3>
+    <ol>
+      <li>Ξεχώρισε ποια από τα IC, CPI, T (ή f) δίνονται και ποιο ζητείται.</li>
+      <li>Αντικατέστησε στην εξίσωση T=IC×CPI/f και λύσε ως προς το άγνωστο.</li>
+      <li><b>Μονάδες πρώτα:</b> μετάτρεψε GHz→Hz, ns/ps→sec πριν κάνεις πράξεις (§ Unit conversions).</li>
+      <li>Sanity check: το αποτέλεσμα βγάζει νόημα τάξης μεγέθους; (π.χ. δισεκατομμύρια εντολές, όχι δεκάδες).</li>
+    </ol>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα6 Part2-OnSite</summary>
+      <div class="sol-body">
+      <p>Ο γεωμετρικός μέσος 4 SPEC ratios είναι 3.38. Τα 3 πρώτα είναι 2.82, 4.65, 3.89. Ρολόι 1.8GHz, CPI 4ου προγράμματος=0.42, χρόνος αναφοράς 4ου=10sec. Βρες το πλήθος εντολών του 4ου προγράμματος.</p>
+      <p>SPECratio₄ = geomean⁴ / (r₁·r₂·r₃) = 3.38⁴ / (2.82×4.65×3.89) ≈ <b>2.559</b><br>
+      SPECratio = t<sub>αναφοράς</sub>/t<sub>εκτέλεσης</sub> ⟹ t<sub>εκτέλεσης</sub> = 10/2.559 ≈ 3.908 sec<br>
+      Εντολές = t<sub>εκτέλεσης</sub> × f / CPI = 3.908 × 1.8×10⁹ / 0.42 ≈ <b>16.75×10⁹ εντολές</b></p>
+      <p class="small">✅ Ταιριάζει με το «16.7 δις» της πρωτότυπης απάντησης.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3>Τύπος Β: «Ποιος επεξεργαστής είναι γρηγορότερος;»</h3>
+    <ol>
+      <li>Υπολόγισε CPI<sub>avg</sub> κάθε επεξεργαστή, σταθμισμένο με τα ποσοστά εντολών <b>του ίδιου προγράμματος</b> (τα ποσοστά είναι κοινά, τα CPI ανά κατηγορία διαφέρουν ανά επεξεργαστή).</li>
+      <li>Υπολόγισε IPS = f/CPI<sub>avg</sub> για κάθε επεξεργαστή (<b>όχι</b> CPU time αν το ερώτημα είναι «ρυθμός εκτέλεσης εντολών» — IPS και CPU time ταξινομούν αντίστροφα!).</li>
+      <li>Ταξινόμησε.</li>
+    </ol>
+    <div class="callout mistake"><b>Λάθος-παγίδα (πολύ συχνό):</b> «Μεγαλύτερο IPS» ≠ «μικρότερο CPU time» πάντα — μόνο αν το IC είναι το ίδιο και για τα δύο συστήματα. Διάβασε προσεκτικά ΤΙ ζητά η ερώτηση: ρυθμό εκτέλεσης εντολών ή συνολικό χρόνο.</div>
+  </div>
+  <div class="card">
+    <h3>Τύπος Γ: «Πόσο ταχύτερη πρέπει να είναι η μία λειτουργία από την άλλη;» (αλγεβρικό word problem)</h3>
+    <p>Διαφορετικό μοτίβο: δεν δίνεται IC/CPI/f απευθείας — δίνεται πόσο <b>ποσοστό του χρόνου</b> καταλαμβάνει μια λειτουργία, και μια αντικατάσταση (π.χ. «κάθε X αντικαθίσταται από N στιγμιότυπα Y»). Λύνεται στήνοντας μια εξίσωση με το ζητούμενο ως άγνωστο λόγο, <b>όχι</b> με την τυπική εξίσωση T=IC×CPI×Tclk.</p>
+    <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G1.3</summary>
+      <div class="sol-body">
+      <p>Το 25% του χρόνου εκτέλεσης καταλαμβάνεται από διαιρέσεις. Κάθε διαίρεση αντικαθίσταται από 2 αφαιρέσεις. Πόσες φορές ταχύτερη πρέπει να είναι μια αφαίρεση από μια διαίρεση ώστε ο νέος χρόνος να είναι 5% μικρότερος;</p>
+      <p>Έστω D = χρόνος μιας διαίρεσης, S = χρόνος μιας αφαίρεσης, ζητείται ο λόγος D/S. Κανονικοποίησε τον αρχικό συνολικό χρόνο σε T<sub>old</sub>=1: οι διαιρέσεις καταλαμβάνουν 0.25, το υπόλοιπο (μη επηρεαζόμενο) 0.75.</p>
+      <p>Νέος χρόνος = 0.75 (αμετάβλητο) + (κομμάτι διαιρέσεων αντικατεστημένο από αφαιρέσεις). Αν #Div = πλήθος διαιρέσεων, τότε 0.25 = #Div×D ⟹ #Div = 0.25/D. Το νέο κομμάτι = #Div×2S = (0.25/D)×2S = 0.5×(S/D).</p>
+      <p>Θέλουμε: 0.75 + 0.5×(S/D) = 0.95 (το 95% του αρχικού) ⟹ 0.5×(S/D) = 0.20 ⟹ S/D = 0.40 ⟹ <b>D/S = 2.5</b></p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά (ανεξάρτητη εξαγωγή, ίδιο αποτέλεσμα με τη λύση) — η αφαίρεση πρέπει να είναι <b>2.5 φορές ταχύτερη</b> από τη διαίρεση. <b>Μάθημα:</b> σε τέτοια «ποσοστό χρόνου + αντικατάσταση» προβλήματα, κανονικοποίησε πάντα τον συνολικό χρόνο σε 1 (ή 100%) πριν στήσεις την εξίσωση — απλοποιεί πολύ την άλγεβρα.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section" id="spec">
+  <div class="section-head"><div><div class="section-eyebrow">13</div><h2>SPEC ratios</h2></div><span class="tag p2">🟠 υψηλή προτεραιότητα</span></div>
+  <p class="lead">Εμφανίζεται σχεδόν σε κάθε εξέταση, πάντα με το ίδιο «κόλπο»: πρέπει να χρησιμοποιήσεις <b>γεωμετρικό</b>, όχι αριθμητικό μέσο.</p>
+  <div class="card">
+    <div class="formula">SPECratio<sub>i</sub> = t<sub>αναφοράς,i</sub> / t<sub>εκτέλεσης,i</sub></div>
+    <div class="formula">SPECmark = ⁿ√(SPECratio₁ × SPECratio₂ × ... × SPECratioₙ) &nbsp;(γεωμετρικός μέσος)
+      <div class="sym">n = πλήθος μετροπρογραμμάτων (benchmarks)</div>
+    </div>
+    <div class="callout mistake"><b>⚠️ Το πιο συχνό λάθος σε όλο το μάθημα:</b> Χρήση αριθμητικού μέσου (Σxᵢ/n) αντί γεωμετρικού. Ο γεωμετρικός μέσος χρησιμοποιείται επειδή δίνει <b>ίση βαρύτητα</b> σε σχετικές (percentage) μεταβολές, ανεξάρτητα από την απόλυτη κλίμακα κάθε benchmark — ο αριθμητικός μέσος θα «έδινε» υπερβολικό βάρος στα benchmarks με μεγάλους απόλυτους χρόνους.</div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — themata Ιουνίου 2026, θέμα 2.1</summary>
+      <div class="sol-body">
+      <p>Χρόνοι εκτέλεσης προγραμμάτων: 5, 2, 6 sec. Χρόνοι αναφοράς: 20, 4, 18 sec. Πόσες φορές ταχύτερος (SPECmark) ο πρώτος επεξεργαστής;</p>
+      <p>SPEC₁=20/5=4, &nbsp;SPEC₂=4/2=2, &nbsp;SPEC₃=18/6=3<br>
+      SPECmark = ∛(4×2×3) = ∛24 ≈ <b>2.884 ≈ 2.88</b></p>
+      <p class="small">✅ Ταιριάζει με την επιλογή (β) 2.88 φορές.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="section" id="power">
+  <div class="section-head"><div><div class="section-eyebrow">14</div><h2>Power &amp; Energy (και οικονομικά τσιπ)</h2></div><span class="tag p2">🟠 υψηλή προτεραιότητα</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Δυναμική ισχύς &amp; ενέργεια</h3>
+      <div class="formula">P = C × V² × f</div>
+      <div class="formula">E = P × t = C × V² × (κύκλοι)
+        <div class="sym">αφού f × t = πλήθος κύκλων. Άρα η ενέργεια εξαρτάται από τον <b>αριθμό κύκλων</b> (=IC×CPI), <b>όχι</b> άμεσα από τη συχνότητα (η συχνότητα επηρεάζει μόνο πόσο γρήγορα «καίγεται» αυτή η ενέργεια, δηλ. την ισχύ).</div>
+      </div>
+      <div class="callout warn"><b>Παγίδα-κλειδί:</b> Αν δύο σχεδιάσεις έχουν ίδια τεχνολογία/τάση/IC αλλά διαφορετικό CPI ή/και ρολόι, η <b>ενέργεια</b> εξαρτάται μόνο από τον λόγο των CPI (ο λόγος κύκλων) — η αλλαγή ρολογιού αλλάζει μόνο τον <b>χρόνο εκτέλεσης</b>, όχι την ενέργεια.</div>
+      <details class="solution"><summary>Λυμένο παράδειγμα — Πρόοδος 2026, Θέμα 1</summary>
+        <div class="sol-body">
+        <p>Πρόγραμμα Π σε R1: CPI=1.5. Στον R2 (ίδια τεχνολογία/τάση): CPI=2, ρολόι 50% υψηλότερο. Πόση περισσότερη ενέργεια στον R2;</p>
+        <p>Ίδιο IC, ίδια τεχνολογία/τάση ⟹ E₂/E₁ = κύκλοι₂/κύκλοι₁ = CPI₂/CPI₁ = 2/1.5 = <b>1.333 → 33.3% περισσότερη ενέργεια</b> (η υψηλότερη συχνότητα του R2 δεν επηρεάζει την ενέργεια, μόνο μειώνει τον χρόνο εκτέλεσης).</p>
+        <p class="small">✅ Επαληθεύτηκε αριθμητικά — ταιριάζει με την τεκμηριωμένη λύση.</p>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <h3>Οικονομικά τσιπ: κόστος, yield (εσοδεία)</h3>
+      <div class="formula">Κόστος τσιπ = Κόστος πλακιδίου (wafer) / (Yield × Τσιπ ανά πλακίδιο)</div>
+      <details class="solution"><summary>Λυμένο παράδειγμα — Πρόοδος 2026, Θέμα 2</summary>
+        <div class="sol-body">
+        <p>Πλακίδιο 30.000€. R1: yield 80%, 100 τσιπ/πλακίδιο, 3500 MIPS. R2: yield 60%, 200 τσιπ/πλακίδιο, 3170 MIPS. Αγοράζεις 70 από κάθε τύπο, πουλάς υπηρεσίες 24ώρες με 1.50€/τρισ.εντολές (R1) και 1.26€/τρισ.εντολές (R2). Πόσο μεγαλύτερο κέρδος δίνει ο R2;</p>
+        <p>Κόστος/τσιπ: R1 = 30000/(0.80×100) = 375€, &nbsp;R2 = 30000/(0.60×200) = 250€<br>
+        Δαπάνη: 70×375=26,250€ (R1), 70×250=17,500€ (R2)<br>
+        Έσοδα/ημέρα (86,400 sec): R1 = 70×1.50×86400×0.0035 = 31,752€ &nbsp;|&nbsp; R2 = 70×1.26×86400×0.00317 ≈ 24,157€<br>
+        Κέρδος: R1 = 5,502€ &nbsp;|&nbsp; R2 = 6,657€ &nbsp;→ ο R2 δίνει <b>21% περισσότερο κέρδος</b> (≈1,155€ παραπάνω).</p>
+        <p class="small">✅ Επαληθεύτηκε αριθμητικά.</p>
+        </div>
+      </details>
+      <details class="solution"><summary>Λυμένο παράδειγμα — Ασκήσεις RISC-V G1.1 (κόστος χωρίς να ξέρεις την τιμή του πλακιδίου)</summary>
+        <div class="sol-body">
+        <p>Τσιπ Α1: yield 85%, 120 τσιπ/πλακίδιο. Διάδοχο τσιπ Α2 (ίδιο πλακίδιο): yield μικρότερο κατά 10 ποσοστιαίες μονάδες (=75%), κόστος/τσιπ 20% μεγαλύτερο απ' του Α1. Πόσα τσιπ Α2 ανά πλακίδιο;</p>
+        <p><b>Κόλπο:</b> δεν χρειάζεται να ξέρεις το κόστος πλακιδίου — διαιρείς κατά μέλη τις δύο εξισώσεις κόστους, αφού είναι <b>ίδιο</b> πλακίδιο (ίδιο κόστος πλακιδίου, απλοποιείται).</p>
+        <p>Κόστος<sub>A1</sub> = Κπλακ/(120×0.85), &nbsp; Κόστος<sub>A2</sub> = Κπλακ/(N×0.75)<br>
+        Κόστος<sub>A2</sub> = 1.20 × Κόστος<sub>A1</sub> ⟹ Κπλακ/(N×0.75) = 1.20 × Κπλακ/(120×0.85)<br>
+        Το Κπλακ απαλείφεται: 1/(N×0.75) = 1.20/(120×0.85) = 1.20/102 ⟹ N×0.75 = 102/1.20 = 85 ⟹ <b>N ≈ 113 τσιπ</b></p>
+        <p class="small">✅ Επαληθεύτηκε αριθμητικά (N=113, ταιριάζει με τη λύση) — <b>μάθημα:</b> όταν συγκρίνεις κόστη πάνω στο <b>ίδιο</b> πλακίδιο, δοκίμασε πρώτα να διαιρέσεις τις εξισώσεις κατά μέλη· συχνά η άγνωστη σταθερά (εδώ το κόστος πλακιδίου) απαλείφεται και γλιτώνεις έναν υπολογισμό.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Ενεργειακή αποδοτικότητα (Performance per Watt)</h3>
+    <p>Ορίζεται ως IPS / P. Αν αλλάζει CPI και ρολόι ταυτόχρονα, υπολόγισε ξεχωριστά το νέο IPS και τη νέα ισχύ (αν δίνεται πώς μεταβάλλεται), μετά πάρε τον λόγο.</p>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα7 Part2-OnSite</summary>
+      <div class="sol-body">
+      <p>Ρολόι 2.6GHz→2.7GHz, CPI αυξάνεται 10%, ισχύς σταθερή (100W). Πώς μεταβάλλεται η ενεργειακή αποδοτικότητα (Perf/Watt);</p>
+      <p>Perf ∝ f/CPI. Λόγος = (2.7/1.10) / (2.6/1.0) = 2.4545/2.6 ≈ 0.944 → <b>μείωση κατά ≈5.6% ≈ 6%</b></p>
+      <p class="small">✅ Ταιριάζει με την επιλογή «Μειώνεται κατά 6%».</p>
+      </div>
+    </details>
+  </div>
+  <div class="card">
+    <h3>Ενέργεια ανά εντολή (given πίνακα ενέργειας ανά μονάδα υλικού) — νέο μοτίβο</h3>
+    <p>Διαφορετική παραλλαγή: δίνεται πίνακας με ενέργεια (σε pJ) ανά «ενέργεια πρόσβασης» κάθε μονάδας (μνήμη εντολών, ανάγνωση/εγγραφή καταχωρητή, ανάγνωση/εγγραφή μνήμης δεδομένων), και ζητείται πόση ενέργεια καταναλώνει μια συγκεκριμένη εντολή. <b>Βασική αρχή:</b> η ενέργεια ενός τύπου εντολής είναι <b>ίδια</b> είτε η σχεδίαση είναι single-cycle είτε pipelined — εξαρτάται μόνο από <b>ποιες μονάδες ενεργοποιούνται</b>, όχι από τον αριθμό κύκλων ή το ρολόι.</p>
+    <div class="callout tip">Το register file στη standard MIPS/RISC-V διαδρομή δεδομένων έχει <b>δύο</b> read ports που ενεργοποιούνται δομικά <b>σε κάθε εντολή</b> (στα πεδία rs/rs1 και rt/rs2), ακόμα κι αν η εντολή χρησιμοποιεί μόνο το ένα ή κανένα (π.χ. στην <code class="inline">lw</code>, το δεύτερο read port «διαβάζει» το πεδίο rt ούτως ή άλλως, παρόλο που εκεί βρίσκεται ο <b>προορισμός</b>, όχι πηγή). Μην ξεχάσεις αυτή την ανάγνωση όταν μετράς ενέργεια εντολών όπως lw.</div>
+    <details class="solution"><summary>Λυμένο παράδειγμα — 2021 Ιούνιος, Θέμα10 Part2-@ECLASS</summary>
+      <div class="sol-body">
+      <p>Ενέργεια ανά πρόσβαση: μνήμη εντολών = 140pJ, ανάγνωση καταχωρητή = 70pJ, εγγραφή καταχωρητή = 60pJ, ανάγνωση μνήμης δεδομένων = 140pJ, εγγραφή μνήμης δεδομένων = 120pJ. <b>(α)</b> Πόση ενέργεια καταναλώνει μια εντολή <code class="inline">add</code>, σε σχεδίαση single-cycle έναντι pipeline; <b>(β)</b> Ποια εντολή MIPS καταναλώνει την περισσότερη ενέργεια σε σχεδίαση με διοχέτευση;</p>
+      <p><b>(α)</b> add: μνήμη εντολών (140) + 2× ανάγνωση καταχωρητή (2×70=140) + 1× εγγραφή καταχωρητή (60) = <b>340 pJ</b>. Η ενέργεια <b>δεν</b> εξαρτάται από το αν η σχεδίαση είναι single-cycle ή pipelined — ίδιες μονάδες ενεργοποιούνται και στις δύο περιπτώσεις, άρα <b>340 pJ και στα δύο</b>.</p>
+      <p><b>(β)</b> Υπολογίζοντας ενέργεια ανά τύπο εντολής (με τη σύμβαση ότι το register file διαβάζει πάντα 2 θέσεις):</p>
+      <table>
+        <tr><th>Εντολή</th><th>Συνιστώσες</th><th>Σύνολο</th></tr>
+        <tr><td>j</td><td>μνήμη εντολών</td><td>140 pJ</td></tr>
+        <tr><td>beq/bne</td><td>μνήμη εντολών + 2× ανάγν. καταχ.</td><td>280 pJ</td></tr>
+        <tr><td>add</td><td>μνήμη εντολών + 2× ανάγν. καταχ. + εγγρ. καταχ.</td><td>340 pJ</td></tr>
+        <tr><td>sw</td><td>μνήμη εντολών + 2× ανάγν. καταχ. + εγγρ. μνήμης δεδ.</td><td>400 pJ</td></tr>
+        <tr><td><b>lw</b></td><td>μνήμη εντολών + 2× ανάγν. καταχ. + ανάγν. μνήμης δεδ. + εγγρ. καταχ.</td><td><b>480 pJ</b></td></tr>
+      </table>
+      <p>Η <code class="inline">lw</code> καταναλώνει τη μεγαλύτερη ενέργεια (480pJ) — περισσότερη κι από την <code class="inline">sw</code>, γιατί εκτός από τις 2 δομικές αναγνώσεις καταχωρητή, κάνει <b>και</b> ανάγνωση μνήμης δεδομένων <b>και</b> εγγραφή καταχωρητή.</p>
+      <p class="small">✅ Επαληθεύτηκε αριθμητικά (340pJ και για τα δύο, lw=480pJ υψηλότερη) — ταιριάζει με το πρωτότυπο θέμα, όπου η lw δεν ήταν καν μία από τις 4 δοσμένες επιλογές (ήταν κάτω από «Άλλο»). <b>Μάθημα:</b> μην υποθέσεις ότι η σωστή απάντηση είναι οπωσδήποτε μία από τις δοσμένες επιλογές — υπολόγισε όλες τις πιθανές εντολές.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section class="section" id="qtypes">
+  <div class="section-head"><div><div class="section-eyebrow">15</div><h2>Κατάλογος τύπων ερωτήσεων</h2></div></div>
+  <p class="lead">Στόχος: να αναγνωρίζεις τον τύπο μέσα σε 10 δευτερόλεπτα βλέποντας μόνο τις λέξεις-κλειδιά της εκφώνησης.</p>
+  <table>
+    <tr><th>#</th><th>Λέξεις-κλειδιά στην εκφώνηση</th><th>Τύπος</th><th>Πάνε σε</th></tr>
+    <tr><td>Α</td><td>«CPU time», «χρόνος εκτέλεσης», «πλήθος εντολών»</td><td>Βασική εξίσωση απόδοσης</td><td>§12</td></tr>
+    <tr><td>Β</td><td>«ποιος επεξεργαστής γρηγορότερος», «IPS», «ρυθμός εκτέλεσης»</td><td>Σύγκριση επεξεργαστών</td><td>§12</td></tr>
+    <tr><td>Γ</td><td>«τελική τιμή register», «μετά την εκτέλεση του κώδικα»</td><td>Register tracing</td><td>§06</td></tr>
+    <tr><td>Δ</td><td>«κώδικας μηχανής», «λέξεις μνήμης», hex αριθμοί εντολών</td><td>Machine-code decoding</td><td>§06</td></tr>
+    <tr><td>Ε</td><td>«single precision / IEEE754 / εκθέτης / κλάσμα»</td><td>Encode/decode FP</td><td>§04</td></tr>
+    <tr><td>ΣΤ</td><td>«ελάχιστη απόσταση διαδοχικών αριθμών», «ULP»</td><td>FP spacing</td><td>§04</td></tr>
+    <tr><td>Ζ</td><td>«SPEC ratio», «μετροπρόγραμμα»</td><td>SPEC γεωμετρικός μέσος</td><td>§13</td></tr>
+    <tr><td>Η</td><td>«κρίσιμη διαδρομή», «λανθάνοντες χρόνοι μονάδων», «single-cycle datapath»</td><td>Critical path</td><td>§07</td></tr>
+    <tr><td>Θ</td><td>«πολλών κύκλων (multicycle)», σύγκριση με single-cycle</td><td>Multi-cycle speedup</td><td>§08</td></tr>
+    <tr><td>Ι</td><td>«διοχέτευση πέντε σταδίων», «forwarding», «στάδιο ΕΧ»</td><td>Pipeline hazards</td><td>§10</td></tr>
+    <tr><td>Κ</td><td>«πριν/μετά pipelining», «stall cycles», «ποσοστό καθυστέρησης»</td><td>Pipeline stalls</td><td>§11</td></tr>
+    <tr><td>Λ</td><td>«ηλεκτρική ισχύς», «ενέργεια», «Watt»</td><td>Power/Energy</td><td>§14</td></tr>
+    <tr><td>Μ</td><td>«yield (εσοδεία)», «πλακίδιο (wafer)», «κόστος τσιπ»</td><td>Οικονομικά τσιπ</td><td>§14</td></tr>
+    <tr><td>Ν</td><td>«κατασκευαστικό σφάλμα», «πύλη αντικαταστάθηκε»</td><td>Structural fault στο datapath</td><td>§07</td></tr>
+  </table>
+</section>
+<section class="section" id="formulas">
+  <div class="section-head"><div><div class="section-eyebrow">Reference</div><h2>Formula Sheet</h2></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Performance</h3>
+      <div class="formula">T = IC × CPI × T<sub>clk</sub> = IC × CPI / f<div class="sym">IC=εντολές, CPI=κύκλοι/εντολή, f=ρυθμός ρολογιού. Λάθος συχνό: μπέρδεμα T<sub>clk</sub> (=1/f) με f.</div></div>
+      <div class="formula">IPS = f / CPI<div class="sym">Ρυθμός εκτέλεσης εντολών. Δεν ισούται πάντα με «γρηγορότερο» αν το IC διαφέρει.</div></div>
+      <div class="formula">CPI<sub>avg</sub> = Σᵢ fᵢ·CPIᵢ<div class="sym">fᵢ = ποσοστό (κλάσμα, όχι %) δυναμικών εντολών κατηγορίας i.</div></div>
+      <div class="formula">Speedup = T<sub>old</sub>/T<sub>new</sub><div class="sym">Πάντα «παλιό προς νέο». &gt;1 σημαίνει βελτίωση.</div></div>
+    </div>
+    <div class="card">
+      <h3>SPEC &amp; Power</h3>
+      <div class="formula">SPECratio = t<sub>αναφοράς</sub>/t<sub>εκτέλεσης</sub><div class="sym">Ανά benchmark.</div></div>
+      <div class="formula">SPECmark = ⁿ√(Π SPECratioᵢ)<div class="sym">Γεωμετρικός μέσος — ΠΟΤΕ αριθμητικός.</div></div>
+      <div class="formula">P = C·V²·f &nbsp;&nbsp; E = P·t = C·V²·(κύκλοι)<div class="sym">Ενέργεια ∝ κύκλοι = IC×CPI, ανεξάρτητη από f όταν IC/CPI/C/V σταθερά.</div></div>
+      <div class="formula">Κόστος τσιπ = Κόστος wafer / (Yield × Τσιπ/wafer)</div>
+    </div>
+    <div class="card">
+      <h3>IEEE 754</h3>
+      <div class="formula">x = (−1)<sup>S</sup>·(1+Κλάσμα)·2<sup>(E−πόλωση)</sup><div class="sym">Πόλωση: 127 (single, 8-bit E), 1023 (double, 11-bit E).</div></div>
+      <div class="formula">απόσταση = 2<sup>(e−23)</sup> (single) / 2<sup>(e−52)</sup> (double)<div class="sym">e = πραγματικός (unbiased) εκθέτης της συγκεκριμένης περιοχής.</div></div>
+    </div>
+    <div class="card">
+      <h3>Pipeline</h3>
+      <div class="formula">Speedup<sub>ιδανικό pipeline</sub> ≈ αριθμός σταδίων<div class="sym">Μόνο αν ισορροπημένα στάδια &amp; πολλές εντολές.</div></div>
+      <div class="formula">Κύκλος pipeline = max(διάρκεια σταδίου)<div class="sym">Όχι το άθροισμα, ούτε ο μέσος όρος.</div></div>
+      <div class="formula">CPI<sub>pipeline,avg</sub> = 1 + επιπλέον κύκλοι/εντολή (stalls)<div class="sym">Ο «ιδανικός» πυρήνας έχει πάντα CPI=1· ό,τι είναι πάνω από 1 είναι κόστος κινδύνων.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="units">
+  <div class="section-head"><div><div class="section-eyebrow">Reference</div><h2>Unit Conversion Cheat Sheet</h2></div></div>
+  <p class="lead">Ο πιο συχνός τρόπος να χάσεις μονάδες σε άσκηση performance/pipeline. Μετάτρεψε <b>πρώτα</b> όλα σε SI (Hz, sec) πριν κάνεις οποιαδήποτε πράξη.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Πολλαπλάσια (συχνότητα)</h3>
+      <table><tr><th>Πρόθεμα</th><th>Τιμή</th></tr>
+      <tr><td>k (kilo)</td><td>10³</td></tr><tr><td>M (mega)</td><td>10⁶</td></tr>
+      <tr><td>G (giga)</td><td>10⁹</td></tr><tr><td>T (tera)</td><td>10¹²</td></tr></table>
+      <p class="small">π.χ. 2.5 GHz = 2.5×10⁹ Hz</p>
+    </div>
+    <div class="card">
+      <h3>Υποπολλαπλάσια (χρόνος)</h3>
+      <table><tr><th>Πρόθεμα</th><th>Τιμή</th></tr>
+      <tr><td>ms (milli)</td><td>10⁻³ s</td></tr><tr><td>μs (micro)</td><td>10⁻⁶ s</td></tr>
+      <tr><td>ns (nano)</td><td>10⁻⁹ s</td></tr><tr><td>ps (pico)</td><td>10⁻¹² s</td></tr></table>
+      <p class="small">π.χ. 650 ps = 650×10⁻¹² s = 6.5×10⁻¹⁰ s</p>
+    </div>
+  </div>
+  <div class="callout warn"><b>Πρακτικός κανόνας:</b> Αν βλέπεις ρολόι σε GHz και χρόνο σε ps/ns στο ίδιο θέμα, μετάτρεψε <b>και τα δύο</b> σε SI πριν διαιρέσεις/πολλαπλασιάσεις — μην μπερδεύεις κύκλο ρολογιού (T<sub>clk</sub>=1/f, σε sec) με ρυθμό ρολογιού (f, σε Hz).</div>
+</section>
+<section class="section" id="mistakes">
+  <div class="section-head"><div><div class="section-eyebrow">Reference</div><h2>Παγίδες που πρέπει να αποφύγεις</h2></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>❌ → ✅ Performance &amp; SPEC</h3>
+      <ul>
+        <li>❌ Αριθμητικός μέσος για SPEC ratios → ✅ πάντα <b>γεωμετρικός</b> μέσος</li>
+        <li>❌ Σύγκριση χρόνων χωρίς να δεις τι ζητά η ερώτηση (χρόνο ή IPS) → ✅ διάβασε ξανά ΤΙ ζητά πριν υπολογίσεις</li>
+        <li>❌ Μπέρδεμα IPS με χρόνο εκτέλεσης όταν το IC διαφέρει μεταξύ συστημάτων → ✅ IPS συγκρίνει ρυθμό, όχι συνολικό χρόνο</li>
+        <li>❌ Χρήση GHz χωρίς ×10⁹ → ✅ μετάτρεψε πρώτα σε Hz</li>
+        <li>❌ Χρήση ps χωρίς ×10⁻¹² → ✅ μετάτρεψε πρώτα σε sec</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>❌ → ✅ Pipeline &amp; Datapath</h3>
+      <ul>
+        <li>❌ Υπόθεση ότι το ρολόι pipeline = ρολόι single-cycle → ✅ το ρολόι pipeline καθορίζεται από το πιο αργό στάδιο</li>
+        <li>❌ Ξέχασμα του load-use hazard (νομίζεις ότι το forwarding λύνει τα πάντα) → ✅ load-use πάντα χρειάζεται τουλάχιστον 1 stall</li>
+        <li>❌ Στη σύγκριση προώθησης/κινδύνων, χρήση παλιότερης τιμής αντί της πιο πρόσφατης σε διπλό κίνδυνο → ✅ πάντα προτεραιότητα στην πιο κοντινή εντολή (EX/MEM πριν MEM/WB)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>❌ → ✅ IEEE 754</h3>
+      <ul>
+        <li>❌ Ξέχασμα του κρυφού bit «1.» → ✅ πάντα (1+κλάσμα)</li>
+        <li>❌ Μπέρδεμα πόλωσης 127/1023 → ✅ 127 single, 1023 double</li>
+        <li>❌ Πρόσθεση αντί αφαίρεσης πόλωσης όταν βρίσκεις τον πραγματικό εκθέτη → ✅ πραγματικός = αποθηκευμένος − πόλωση</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>❌ → ✅ Εν γένει στρατηγική</h3>
+      <ul>
+        <li>❌ Εκτέλεση βρόχου εκατομμύρια φορές στο χαρτί → ✅ βρες το pattern/περιοδικότητα</li>
+        <li>❌ Στρογγυλοποίηση πολύ νωρίς μέσα σε πολυβηματικό υπολογισμό → ✅ κράτα ακρίβεια, στρογγυλοποίησε στο τέλος</li>
+        <li>❌ Θεωρείς δεδομένο ότι μια λύση πρέπει να «βγει» σε μια από τις 4 αριθμητικές επιλογές → ✅ αν ο υπολογισμός σου δεν ταιριάζει, μην αλλάξεις μεθοδολογία απλά για να «χωρέσει» — υπολόγισε προσεκτικά, η επιλογή «άλλο» υπάρχει ακριβώς γι' αυτό</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section" id="practice">
+  <div class="section-head"><div><div class="section-eyebrow">Εξάσκηση</div><h2>Practice Mode</h2></div></div>
+  <p class="lead">Λύσε πρώτα μόνος/η σου στο χαρτί, μετά άνοιξε τη λύση. Οι τιμές είναι δικές, δεν είναι ίδιες με τα πρωτότυπα θέματα — αλλά ο τύπος άσκησης είναι ίδιος με ό,τι έχει εμφανιστεί επανειλημμένα.</p>
+
+  <div class="collapsible card" data-topic="perf">
+  <div class="coll-head"><h3>⚙ Performance / CPI — Easy → Exam-level</h3></div>
+  <div class="coll-body">
+    <div class="qgrid">
+      <div class="qcard"><div class="qmeta"><span class="tag p4">Easy</span></div>
+        <p><b>Ένα πρόγραμμα εκτελεί 2×10⁹ εντολές με CPI=1.5 σε επεξεργαστή 2GHz. Βρες τον χρόνο εκτέλεσης.</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        T = IC×CPI/f = 2×10⁹×1.5 / 2×10⁹ = <b>1.5 sec</b>.
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p3">Medium</span></div>
+        <p><b>Πρόγραμμα με 40% load/store (CPI=4), 45% αριθμητικές (CPI=1), 15% branch (CPI=2). Ρολόι 2.5GHz. Βρες CPI<sub>avg</sub> και το IPS.</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        CPI<sub>avg</sub> = 0.40×4 + 0.45×1 + 0.15×2 = 1.6+0.45+0.30 = <b>2.35</b><br>
+        IPS = f/CPI = 2.5×10⁹/2.35 ≈ <b>1.064×10⁹ εντολές/sec</b>
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p1">Exam-level</span></div>
+        <p><b>Δύο επεξεργαστές Υ1 (1.5GHz, CPI ανά κατηγορία Α,Β,Γ = 1,3,2) και Υ2 (1.8GHz, CPI = 2,3,3) εκτελούν το ίδιο πρόγραμμα με 35% Α, 40% Β, 25% Γ εντολές. Ποιος έχει μεγαλύτερο IPS;</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        CPI(Υ1) = 0.35×1+0.40×3+0.25×2 = 0.35+1.20+0.50 = 2.05 → IPS(Υ1)=1.5×10⁹/2.05≈0.732×10⁹<br>
+        CPI(Υ2) = 0.35×2+0.40×3+0.25×3 = 0.70+1.20+0.75 = 2.65 → IPS(Υ2)=1.8×10⁹/2.65≈0.679×10⁹<br>
+        <b>Ο Υ1 έχει μεγαλύτερο IPS.</b> (Αυτό είναι ακριβώς το θέμα 2 της εξέτασης Ιουνίου 2021, Μέρος1 — με τρεις υπολογιστές αντί για δύο· η μέθοδος είναι ίδια, απλά υπολόγισε CPI &amp; IPS και για τον τρίτο.)
+        </div></details>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="collapsible card" data-topic="ieee754">
+  <div class="coll-head"><h3>🔢 IEEE 754 — Easy → Exam-level</h3></div>
+  <div class="coll-body">
+    <div class="qgrid">
+      <div class="qcard"><div class="qmeta"><span class="tag p4">Easy</span></div>
+        <p><b>Αναπαράστησε το +0.25 σε single precision.</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        0.25 = 1.0×2⁻². S=0, Κλάσμα=000...0, Εκθέτης=−2+127=125=01111101₂.<br>
+        <code class="inline">0 01111101 00000000000000000000000</code>
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p3">Medium</span></div>
+        <p><b>Ποιος δεκαδικός αναπαρίσταται από: 0 10000010 01000000000000000000000 (single);</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        S=0, Εκθέτης=10000010₂=130 → πραγματικός = 130−127=3. Κλάσμα=01000...0₂ = 0.25.<br>
+        x = (1+0.25)×2³ = 1.25×8 = <b>10.0</b>
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p1">Exam-level</span></div>
+        <p><b>Πόση είναι η διαφορά ανάμεσα σε 8.000.000.000 και τον αμέσως επόμενο αναπαραστάσιμο αριθμό σε single precision;</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        8×10⁹ σε δυαδικό ≈ 1.86...×2³³ (2³³≈8.59×10⁹, οπότε ο εκθέτης πραγματικά είναι 32, αφού 2³²≈4.29×10⁹ ≤ 8×10⁹ &lt; 2³³≈8.59×10⁹). Απόσταση διαδοχικών αριθμών = 2<sup>(e−23)</sup> = 2<sup>(32−23)</sup> = 2⁹ = <b>512</b>. (Αυτό είναι ακριβώς το θέμα 4 της εξέτασης Ιουνίου 2021, Μέρος1 — η σωστή απάντηση ήταν 512.)
+        </div></details>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="collapsible card" data-topic="tracing">
+  <div class="coll-head"><h3>🧮 Register Tracing / Machine Code — Easy → Exam-level</h3></div>
+  <div class="coll-body">
+    <div class="qgrid">
+      <div class="qcard"><div class="qmeta"><span class="tag p4">Easy</span></div>
+        <p><b>Ποια η τελική τιμή του x5 μετά από: <code class="inline">addi x5,x0,5 / addi x5,x5,3 / slli x5,x5,1</code>;</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        x5=5 → x5=8 → x5=16. <b>x5=16</b>.
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p3">Medium</span></div>
+        <p><b>Αποκωδικοποίησε: 0xFFF00413 (addi x8,x0,-1) ακολουθούμενο από 0x01E45493. Τι κάνει η δεύτερη, γνωρίζοντας ότι opcode=0x13, funct3=5, funct7 του shamt bit είναι 0 (λογική);</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        Είναι <code class="inline">srli x9, x8, 30</code> (λογική δεξιά ολίσθηση κατά 30 θέσεις). Αφού x8=−1=0xFFFFFFFF, μετά από &gt;&gt;30 λογικά μένουν μόνο τα 2 πιο αριστερά bits, δηλ. <b>x9=3</b>.
+        </div></details>
+      </div>
+      <div class="qcard"><div class="qmeta"><span class="tag p1">Exam-level</span></div>
+        <p><b>Πλήρες παράδειγμα (Πρόοδος 2026, Θέμα4): 0xFFF00413, 0x01E45493, 0x01F45913, 0x412489B3 → τιμή x19 (s3);</b></p>
+        <details class="solution"><summary>Λύση</summary><div class="sol-body">
+        x8=−1 → x9=srli(x8,30)=3 → x18=srli(x8,31)=1 → x19=sub(x9,x18)=3−1=<b>2</b>.
+        <p class="small">✅ Επαληθεύτηκε με πρόγραμμα αποκωδικοποιητή.</p>
+        </div></details>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="section" id="pastexams">
+  <div class="section-head"><div><div class="section-eyebrow">Past exams</div><h2>Τι επαναλαμβάνεται στις εξετάσεις</h2></div></div>
+  <p class="lead">Ανάλυση βασισμένη στα διαθέσιμα θέματα: Πρόοδος 2026, τελική Ιουνίου 2026 (συγκεντρωτικό όλων των παραλλαγών), Ιούνιος 2021 (Μέρος 1, και Μέρος 2 σε <b>δύο</b> ανεξάρτητες παραλλαγές — @ΑΙΘΟΥΣΑ/OnSite και @ECLASS, MIPS — παλαιότερη εκδοχή του μαθήματος), και θέματα 2024. Επιπλέον, επιλεγμένα λυμένα παραδείγματα από το φυλλάδιο ασκήσεων (Ασκήσεις-RISC-V-2026-05-19.pdf) εμπλουτίζουν συγκεκριμένα σημεία όπου τα πραγματικά θέματα εξέτασης ήταν λιγοστά — δες §§08,09,12,04,06,14.</p>
+  <table>
+    <tr><th>Έτος/Θέμα</th><th>Κεφάλαιο</th><th>Pattern</th><th>Τι χρειάζεται να ξέρεις</th></tr>
+    <tr><td>2026 Πρόοδος Θ1</td><td>Power/Energy</td><td>Λόγος ενέργειας ίδιας τεχνολογίας</td><td>E∝κύκλοι, ανεξάρτητο ρολογιού</td></tr>
+    <tr><td>2026 Πρόοδος Θ2</td><td>Οικονομικά τσιπ</td><td>Κόστος/κέρδος από yield</td><td>Κόστος τσιπ = wafer/(yield×πλήθος)</td></tr>
+    <tr><td>2026 Πρόοδος Θ3</td><td>Performance</td><td>Speedup εφικτότητας βελτίωσης CPI</td><td>Έλεγξε αν ο στόχος είναι εφικτός</td></tr>
+    <tr><td>2026 Πρόοδος Θ4-5</td><td>Register tracing</td><td>Machine code decode / loop pattern</td><td>§06 πλήρης μεθοδολογία</td></tr>
+    <tr><td>2026 Ιούνιος Σ/Λ 1.1</td><td>Pipeline</td><td>Χρόνος pipeline από N,f</td><td>T=N×T_clk (+fill overhead)</td></tr>
+    <tr><td>2026 Ιούνιος Σ/Λ 1.3</td><td>IEEE754</td><td>Πλήθος αναπαραστάσιμων αριθμών με σταθερό κλάσμα</td><td>Μεταβάλλεται μόνο ο εκθέτης → 2⁸=256 (single) πιθανές τιμές εκθέτη, ×2 πρόσημο</td></tr>
+    <tr><td>2026 Ιούνιος Σ/Λ 1.4</td><td>Αρ. συστήματα</td><td>Δεκαδικό↔hex</td><td>§02</td></tr>
+    <tr><td>2026 Ιούνιος ΠΕ 2.1</td><td>SPEC</td><td>Γεωμετρικός μέσος</td><td>§13</td></tr>
+    <tr><td>2026 Ιούνιος ΠΕ 2.2</td><td>Machine code</td><td>Decode + shift/xor/and</td><td>§06</td></tr>
+    <tr><td>2026 Ιούνιος ΠΕ 2.3</td><td>IEEE754</td><td>Spacing/ULP</td><td>§04 (⚠ δες σημείωση ασυμφωνίας)</td></tr>
+    <tr><td>2026 Ιούνιος ΠΕ 2.4</td><td>Pipeline</td><td>Σύγκριση δύο σχεδιάσεων</td><td>§10</td></tr>
+    <tr><td>2026 Ιούνιος Αναπτ. 3.1</td><td>Datapath</td><td>Critical path + multicycle speedup</td><td>§07, §08</td></tr>
+    <tr><td>2026 Ιούνιος Αναπτ. 3.2</td><td>Pipeline+Power</td><td>Σύγκριση 3 σχεδιάσεων (A/B/C) ενέργειας</td><td>§10, §14</td></tr>
+    <tr><td>2021 Μέρος1 Θ1-2</td><td>Performance</td><td>Speedup βελτίωσης / IPS ranking</td><td>§12 — ίδιο ακριβώς μοτίβο, MIPS→RISC-V η λογική δεν αλλάζει</td></tr>
+    <tr><td>2021 Μέρος1 Θ3</td><td>Register tracing</td><td>Βρόχος με shift/or</td><td>§06</td></tr>
+    <tr><td>2021 Μέρος1 Θ4</td><td>IEEE754</td><td>Spacing/ULP</td><td>§04</td></tr>
+    <tr><td>2021 Μέρος1 Θ5</td><td>Pipeline stalls</td><td>Ποσοστό stall πριν/μετά</td><td>§11 (η σωστή απάντηση ήταν εκτός λίστας!)</td></tr>
+    <tr><td>2021 Μέρος2 Θ6 <span class="small">(@OnSite)</span></td><td>SPEC</td><td>Βρες πλήθος εντολών από γεωμετρικό μέσο</td><td>§13</td></tr>
+    <tr><td>2021 Μέρος2 Θ7 <span class="small">(@OnSite)</span></td><td>Power</td><td>Ενεργειακή αποδοτικότητα</td><td>§14</td></tr>
+    <tr><td>2021 Μέρος2 Θ8-9 <span class="small">(@OnSite)</span></td><td>Datapath/Pipeline</td><td>Machine code decode, χρόνος load</td><td>§06, §09</td></tr>
+    <tr><td>2021 Μέρος2 Θ10 <span class="small">(@OnSite)</span></td><td>Datapath</td><td>Ποιοι πολυπλέκτες, ποιες τιμές</td><td>§07</td></tr>
+    <tr><td>2021 Μέρος2 Θ6 <span class="small">(@ECLASS — άλλη παραλλαγή)</span></td><td>Performance/CPI</td><td>Εφικτότητα στόχου μειώνοντας CPI διακλάδωσης</td><td>§08</td></tr>
+    <tr><td>2021 Μέρος2 Θ7 <span class="small">(@ECLASS)</span></td><td>Register tracing (MIPS)</td><td>mult/mflo — αποτέλεσμα σε HI:LO, όχι απευθείας GPR</td><td>§06</td></tr>
+    <tr><td>2021 Μέρος2 Θ8 <span class="small">(@ECLASS)</span></td><td>Datapath</td><td>ALUSrc «κολλημένο» σε 1 — ποιες εντολές ανεπηρέαστες</td><td>§07</td></tr>
+    <tr><td>2021 Μέρος2 Θ9 <span class="small">(@ECLASS)</span></td><td>Datapath</td><td>Ποιες νέες εντολές προστίθενται μόνο με control-unit αλλαγή</td><td>§07</td></tr>
+    <tr><td>2021 Μέρος2 Θ10 <span class="small">(@ECLASS)</span></td><td>Power</td><td>Ενέργεια ανά τύπο εντολής (πίνακας pJ ανά μονάδα)</td><td>§14</td></tr>
+    <tr><td>2024 Θ1-5</td><td>Performance/SPEC/Register tracing</td><td>CPU time, IPS ratio, energy/voltage%, register trace, rotate</td><td>§12, §13, §06 <span class="small">(δεν έχουν ενσωματωθεί ακόμα ξεχωριστά — επαναλαμβάνουν ήδη καλυμμένα μοτίβα)</span></td></tr>
+    <tr><td>2024 Θ6-10</td><td>Datapath/Pipeline/IEEE754</td><td>Structural fault, IEEE754 decode, pipeline speedup, control-unit-only extension</td><td>§07, §04, §11, §05</td></tr>
+  </table>
+  <p class="small" style="margin-top:8px">Το φύλλο ασκήσεων <code class="inline">Ασκήσεις-RISC-V-2026-05-19.pdf</code> περιέχει επιπλέον ~10 λυμένες ασκήσεις (G1.1–G4.2 και μία εκτενής άσκηση «εφ' όλης της ύλης»). Επιλέχθηκαν και ενσωματώθηκαν οι 6 που έδειχναν πραγματικά διαφορετικό μοτίβο ή κάλυπταν αραιά σημεία (§§14,12,06,04,08,09) — οι υπόλοιπες παραλείφθηκαν γιατί επαναλάμβαναν ήδη υπάρχοντα μοτίβα με άλλους αριθμούς, εκτός από την G1.4 (πολυπύρηνη επιτάχυνση) που παραλείφθηκε γιατί το θέμα «πολυεπεξεργαστές» δεν έχει καμία τεκμηρίωση σε πραγματική εξέταση του μαθήματος.</p>
+
+  <div class="callout tip">
+    <b>Πηγές που εξετάστηκαν και αποκλείστηκαν σκόπιμα (υπάρχουν στο υλικό, καμία τεκμηρίωση εξέτασης):</b>
+    <ul style="margin:6px 0 0 0">
+      <li><code class="inline">Chapter-A-2026-03-30.pdf</code> (ψηφιακή λογική: πύλες, ALU εσωτερικά, decoders/muxes, parity/error-correcting codes, SRAM/DRAM, μηχανές καταστάσεων) — υπάρχει στις διαφάνειες ως υπόβαθρο, αλλά καμία από τις 4 πραγματικές εξετάσεις που ελέγχθηκαν (proodos 2026, themata 2026, 2021, 2024) δεν την εξέτασε.</li>
+      <li><code class="inline">RARS-101.pdf</code> (οδηγός συστημικών κλήσεων — syscalls: ReadInt/PrintInt/ecall) — αφορά αποκλειστικά το εργαστηριακό εργαλείο RARS, όχι τη γραπτή εξέταση θεωρίας· καμία τεκμηρίωση εξέτασης.</li>
+    </ul>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>🔴 Πολύ υψηλή προτεραιότητα</h3>
+      <ul><li>Performance equation (CPU time, CPI, IPS, speedup)</li><li>Pipeline hazards &amp; υπολογισμός stalls</li><li>IEEE 754 encode/decode</li></ul>
+    </div>
+    <div class="card">
+      <h3>🟠 Υψηλή</h3>
+      <ul><li>Register tracing / machine-code decoding</li><li>SPEC ratios</li><li>Power/Energy &amp; οικονομικά τσιπ</li><li>RISC-V ISA βασικές εντολές</li></ul>
+    </div>
+    <div class="card">
+      <h3>🟡 Μέτρια</h3>
+      <ul><li>Datapath critical path</li><li>Single vs multi-cycle</li><li>Ακέραια αριθμητική (overflow, mul/div εντολές)</li><li>Δομικά σφάλματα (AND↔OR, ALUSrc κολλημένο) — πλέον τεκμηριωμένο σε <b>2 ανεξάρτητες</b> πραγματικές εξετάσεις (2021 @ECLASS, 2024)</li></ul>
+    </div>
+    <div class="card">
+      <h3>🟢 Χαμηλότερη (αλλά προαπαιτούμενο)</h3>
+      <ul><li>Αριθμητικά συστήματα (hex/dec/bin)</li><li>Λεπτομέρειες εσωτερικού hardware πολ/σμού-διαίρεσης</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="strategy">
+  <div class="section-head"><div><div class="section-eyebrow">Στρατηγική</div><h2>Πώς να γράψω την εξέταση</h2></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Πριν ξεκινήσεις να γράφεις</h3>
+      <ul>
+        <li>Διάβασε <b>όλο</b> το θέμα πρώτα, ταξινόμησε νοητά κάθε ερώτηση με τον κατάλογο §15.</li>
+        <li>Ξεκίνα από ό,τι αναγνωρίζεις άμεσα (Σωστό/Λάθος, γνωστά μοτίβα SPEC/CPI) — «κλείδωσε» βαθμούς γρήγορα.</li>
+        <li>Άφησε τελευταία τα datapath/pipeline αναπτύξεως με πολλά υποερωτήματα — θέλουν χρόνο, αλλά δίνουν πολλές μονάδες σταδιακά.</li>
+      </ul>
+      <h3>Αποφυγή αριθμητικών λαθών</h3>
+      <ul>
+        <li>Γράψε ρητά τις μονάδες σε κάθε βήμα (GHz, ps, sec) — μην τις κρατάς «στο μυαλό».</li>
+        <li>Κάνε sanity check τάξης μεγέθους πριν γράψεις τελική απάντηση.</li>
+        <li>Σε πολλαπλής επιλογής: αν ο υπολογισμός σου δεν ταιριάζει με καμία επιλογή, ξαναέλεγξε τις μονάδες πρώτα — αλλά μην φοβηθείς να επιλέξεις «άλλο» αν το ξαναέλεγξες.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Διαχείριση πολλαπλής επιλογής</h3>
+      <ul>
+        <li>Υπολόγισε πρώτα ανεξάρτητα, μετά σύγκρινε με τις επιλογές — μην «ψάχνεις» ποια επιλογή φαίνεται λογική εκ των προτέρων (σε παγιδεύει).</li>
+        <li>Δώσε προσοχή σε λάθος βαθμολόγηση: στις εξετάσεις του τμήματος, λάθος/πολλαπλή/καμία απάντηση = 0 μονάδες (όχι αρνητική βαθμολογία, βάσει των παλιών θεμάτων) — άρα πάντα συμφέρει να απαντήσεις κάτι αν έχεις έστω μερική εκτίμηση.</li>
+      </ul>
+      <h3>Αναγνώριση typo/ασυμφωνίας στο θέμα</h3>
+      <ul>
+        <li>Αν μια δοσμένη επιλογή δεν βγαίνει με κανέναν λογικό υπολογισμό, ξαναδιάβασε την εκφώνηση για πιθανό τυπογραφικό (π.χ. λάθος μονάδα, τυπογραφικό στο πρόσημο).</li>
+        <li>Γράψε στο τετράδιο τι υπολόγισες και γιατί διαφέρει — δείχνει κατανόηση ακόμα κι αν η «επίσημη» επιλογή δεν ταιριάζει.</li>
+      </ul>
+      <h3>Sanity check στο τέλος</h3>
+      <ul>
+        <li>Το πρόσημο βγάζει νόημα (θετική ενέργεια/χρόνος/πλήθος εντολών);</li>
+        <li>Το speedup &gt;1 αν αναμένεις βελτίωση, &lt;1 αν χειροτέρεψε;</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="section" id="studyplan">
+  <div class="section-head"><div><div class="section-eyebrow">Πρόγραμμα</div><h2>Study Plan</h2></div></div>
+
+  <div class="card">
+    <h3>⏱ Minimum viable preparation — «έχω μόνο λίγες ώρες»</h3>
+    <p>Σειρά με βάση την προτεραιότητα των §Past exams analysis: <b>μόνο</b> τα 🔴 και τα πιο βασικά 🟠.</p>
+    <ol>
+      <li>Formula sheet (§ Formula Sheet) + Unit conversions — 20 λεπτά, αποστήθισε τις 6 βασικές εξισώσεις.</li>
+      <li>§12 Performance + §13 SPEC — λύσε 3 ασκήσεις στο Practice Mode.</li>
+      <li>§10 Pipeline Hazards + §11 Pipeline stalls — μεθοδολογία forwarding/load-use.</li>
+      <li>§04 IEEE 754 — encode/decode, ένα παράδειγμα κάθε κατεύθυνσης.</li>
+      <li>§ Common Mistakes — τελευταία ματιά πριν την εξέταση.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>📅 Full preparation — πρόγραμμα ημερών</h3>
+    <table>
+      <tr><th>Ημέρα</th><th>Θέμα</th><th>Ενότητες</th></tr>
+      <tr><td>Day 1</td><td>Θεμέλιο: αριθμητικά συστήματα + ακέραια αριθμητική</td><td>§02, §03</td></tr>
+      <tr><td>Day 2</td><td>IEEE 754 πλήρως (encode/decode/spacing/ειδικές τιμές)</td><td>§04</td></tr>
+      <tr><td>Day 3</td><td>RISC-V ISA + register tracing + machine code decoding</td><td>§05, §06</td></tr>
+      <tr><td>Day 4</td><td>Datapath (single-cycle, critical path) + multi-cycle</td><td>§07, §08</td></tr>
+      <tr><td>Day 5</td><td>Pipeline βασικά + hazards</td><td>§09, §10</td></tr>
+      <tr><td>Day 6</td><td>Pipeline ασκήσεις υπολογισμού stalls (πολλά παραδείγματα)</td><td>§11</td></tr>
+      <tr><td>Day 7</td><td>Performance equation, όλες οι παραλλαγές ερωτήσεων</td><td>§12</td></tr>
+      <tr><td>Day 8</td><td>SPEC + Power/Energy + οικονομικά τσιπ</td><td>§13, §14</td></tr>
+      <tr><td>Day 9</td><td>Practice Mode πλήρες + Past exams table ξανά</td><td>Practice, Past exams</td></tr>
+      <tr><td>Day 10</td><td>Επανάληψη formula sheet + common mistakes + mock εξέταση (χρονομετρημένη)</td><td>Formula sheet, Mistakes</td></tr>
+    </table>
+    <div class="callout tip">Αν έχεις λιγότερες από 10 ημέρες, συγχώνευσε Day 1↔Day 3 και Day 7↔Day 8 — δώσε προτεραιότητα σε pipeline+performance+IEEE754 έναντι datapath internals.</div>
+  </div>
+</section>
+
+  </div><!-- /container -->
+  <footer>Οδηγός μελέτης · βασισμένος στο υλικό μαθήματος, στα δικά σου past papers, και στις σημειώσεις σου · φτιαγμένο για να μάθεις να αναγνωρίζεις τύπους ασκήσεων, όχι να απομνημονεύεις απαντήσεις</footer>
+</div><!-- /main -->
+</div><!-- /shell -->
+<script>
+(function(){
+  // ---------- theme ----------
+  var themeBtn = document.getElementById('themeToggle');
+  var root = document.documentElement;
+  function setTheme(t){ root.setAttribute('data-theme', t); }
+  setTheme('light');
+  themeBtn.addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // ---------- mobile sidebar ----------
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var hamburger = document.getElementById('hamburger');
+  function closeSide(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  hamburger.addEventListener('click', function(){ sidebar.classList.add('open'); overlay.classList.add('show'); });
+  overlay.addEventListener('click', closeSide);
+
+  // ---------- nav active state + smooth scroll ----------
+  var navlinks = Array.prototype.slice.call(document.querySelectorAll('.navlink'));
+  var sections = navlinks.map(function(l){ return document.getElementById(l.getAttribute('data-target')); }).filter(Boolean);
+  navlinks.forEach(function(l){
+    l.addEventListener('click', function(){
+      var id = l.getAttribute('data-target');
+      var el = document.getElementById(id);
+      if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      closeSide();
+    });
+  });
+  function onScroll(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s && s.offsetTop <= pos) current = s; });
+    navlinks.forEach(function(l){
+      l.classList.toggle('active', current && l.getAttribute('data-target') === current.id);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+
+  // ---------- collapsibles ----------
+  document.querySelectorAll('.collapsible .coll-head').forEach(function(h){
+    h.addEventListener('click', function(){
+      h.parentElement.classList.toggle('closed');
+    });
+  });
+
+  // ---------- search ----------
+  var searchInput = document.getElementById('siteSearch');
+  var resultsBox = document.getElementById('searchResults');
+  var navList = document.getElementById('navList');
+  var searchIndex = [];
+  document.querySelectorAll('.section').forEach(function(sec){
+    var headingEl = sec.querySelector('h2');
+    var heading = headingEl ? headingEl.textContent.trim() : sec.id;
+    searchIndex.push({id: sec.id, title: heading, text: sec.textContent.toLowerCase()});
+  });
+  searchInput.addEventListener('input', function(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){ resultsBox.innerHTML=''; navList.style.display='block'; return; }
+    navList.style.display='none';
+    var hits = searchIndex.filter(function(s){ return s.text.indexOf(q) !== -1; }).slice(0,10);
+    resultsBox.innerHTML = hits.map(function(h){
+      return '<a class="navlink" data-jump="'+h.id+'" style="display:flex"><span class="num">→</span>'+h.title+'</a>';
+    }).join('') || '<div class="small" style="padding:8px">Καμία αντιστοιχία</div>';
+    resultsBox.querySelectorAll('[data-jump]').forEach(function(a){
+      a.addEventListener('click', function(){
+        var el = document.getElementById(a.getAttribute('data-jump'));
+        if(el){ el.scrollIntoView({behavior:'smooth'}); }
+        searchInput.value=''; resultsBox.innerHTML=''; navList.style.display='block'; closeSide();
+      });
+    });
+  });
+
+  // ---------- progress: checkboxes on card items, persisted via localStorage ----------
+  // Local-file persistence upgrade: this guide now lives outside the Claude.ai artifact
+  // sandbox (no localStorage restriction here), so "mark as reviewed" survives a reload.
+  // Keys are derived from the section id + the card's own heading text (not DOM index),
+  // so progress survives you adding/removing/reordering cards later without misaligning.
+  var LS_KEY = 'archGuideProgress_v1';
+  var lsAvailable = true;
+  var savedState = {};
+  try {
+    var raw = window.localStorage.getItem(LS_KEY);
+    savedState = raw ? JSON.parse(raw) : {};
+  } catch(e) {
+    lsAvailable = false; // e.g. some browsers restrict localStorage on file:// origins
+    savedState = {};
+  }
+  function saveState(){
+    if(!lsAvailable) return;
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(savedState)); } catch(e) { /* ignore quota/availability errors */ }
+  }
+  function slugify(s){
+    return (s||'').toLowerCase().replace(/[^a-z0-9α-ωίϊΐόάέύϋΰήώ\s-]/gi,'').trim().replace(/\s+/g,'-').slice(0,60);
+  }
+
+  var progressState = {};
+  var totalCheckable = 0, doneCheckable = 0;
+
+  function addChecklist(container, itemsHtml){
+    // no-op helper placeholder
+  }
+
+  // Auto-inject a "mark as reviewed" checkbox into every .card that has an h3 (one per learning card)
+  var reviewCards = document.querySelectorAll('.section .card');
+  var brandChipEls = document.querySelectorAll('#brandchip i');
+  var usedKeys = {}; // guards against duplicate keys if two cards share the exact same heading text
+  reviewCards.forEach(function(card, idx){
+    if(card.querySelector('.mark-reviewed')) return;
+    var sectionEl = card.closest('.section');
+    var sectionId = sectionEl ? sectionEl.id : 'nosection';
+    var headingEl = card.querySelector('h3, h4');
+    var headingText = headingEl ? headingEl.textContent : ('card' + idx);
+    var key = sectionId + '::' + slugify(headingText);
+    if(usedKeys[key]){ key = key + '__' + idx; } // de-dup fallback
+    usedKeys[key] = true;
+
+    var row = document.createElement('div');
+    row.className = 'check-row';
+    row.style.marginTop = '10px';
+    row.style.borderTop = '1px dashed var(--grid)';
+    row.style.paddingTop = '8px';
+    row.innerHTML = '<input type="checkbox" class="mark-reviewed" id="chk'+idx+'" data-key="'+key.replace(/"/g,'')+'"><label for="chk'+idx+'">Το κατάλαβα / το διάβασα</label>';
+    card.appendChild(row);
+    totalCheckable++;
+    var checkbox = row.querySelector('input');
+    if(savedState[key]){
+      checkbox.checked = true;
+      row.classList.add('done');
+    }
+    checkbox.addEventListener('change', function(){
+      row.classList.toggle('done', checkbox.checked);
+      if(checkbox.checked){ savedState[key] = true; } else { delete savedState[key]; }
+      saveState();
+      updateProgress();
+      updateSectionDots();
+    });
+  });
+
+  function updateProgress(){
+    var checked = document.querySelectorAll('.mark-reviewed:checked').length;
+    var pct = totalCheckable ? Math.round(100*checked/totalCheckable) : 0;
+    var pctEl = document.getElementById('readinessPct');
+    var barEl = document.getElementById('readinessBar');
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(barEl) barEl.style.width = pct + '%';
+    // brand chip fills like a 5-stage pipeline register based on quintiles of progress
+    if(brandChipEls && brandChipEls.length){
+      var filled = Math.round(pct/100*5);
+      brandChipEls.forEach(function(i,ix){ i.classList.toggle('on', ix < filled); i.style.background = ix < filled ? 'var(--copper)' : 'var(--grid)'; });
+    }
+  }
+  function updateSectionDots(){
+    navlinks.forEach(function(l){
+      var id = l.getAttribute('data-target');
+      var sec = document.getElementById(id);
+      if(!sec) return;
+      var boxes = sec.querySelectorAll('.mark-reviewed');
+      if(!boxes.length) return;
+      var checked = sec.querySelectorAll('.mark-reviewed:checked').length;
+      var dot = l.querySelector('.nav-progress-dot');
+      if(!dot){
+        dot = document.createElement('span');
+        dot.className = 'nav-progress-dot';
+        l.appendChild(dot);
+      }
+      dot.classList.toggle('done', checked === boxes.length);
+    });
+  }
+  updateProgress();
+  updateSectionDots();
+
+  document.getElementById('resetProgress').addEventListener('click', function(){
+    document.querySelectorAll('.mark-reviewed').forEach(function(c){ c.checked=false; c.closest('.check-row').classList.remove('done'); });
+    savedState = {};
+    saveState();
+    updateProgress(); updateSectionDots();
+  });
+})();
+</script>
+</body>
+</html>
